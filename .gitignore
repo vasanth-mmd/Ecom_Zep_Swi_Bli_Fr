@@ -1,0 +1,54 @@
+# Dependencies & Build
+node_modules/
+.next/
+out/
+dist/
+
+# Environment
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+
+# TypeScript & Logs
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+logs/
+# ...but not the Next.js API routes that happen to be named "logs"
+!src/app/api/agent/logs/
+!src/app/api/automation/logs/
+Verify/
+
+# Media & Videos
+Video/
+*.mp4
+*.mov
+*.avi
+scratch/
+**/scratch/
+
+# Python & Automation
+__pycache__/
+*.py[cod]
+*$py.class
+*.lock
+run.lock
+downloads/
+dashboard_data/
+
+# WhatsApp login for the linked number (acts like a password: never commit)
+.whatsapp-session/
+.whatsapp_auth/
+# Old simulated bot state and generated report files
+bot-session.json
+public/reports/
+*.pdf
+
+# Data_Cleaning_Script: local portal reports, generated workbooks, and the copy of the
+# sheet's Credentials tab (never commit)
+Data_Cleaning_Script/data/
+Data_Cleaning_Script/output/
+Data_Cleaning_Script/credentials.py
+# Blinkit Apps Script with the real token filled in (paste into Apps Script; never commit)
+Blinkit_Script_File/Code_WITH_TOKEN.gs

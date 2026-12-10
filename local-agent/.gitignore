@@ -1,0 +1,4 @@
+# Holds the agent token - never commit
+agent_config.json
+logs/
+__pycache__/

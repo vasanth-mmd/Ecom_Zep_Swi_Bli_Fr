@@ -1,0 +1,2250 @@
+{
+  "asal malabar parota, 450gm": {
+    "code": "PAR0001",
+    "name": "MALABAR PAROTA"
+  },
+  "asal chapathi, 200g": {
+    "code": "CHA0001",
+    "name": "CHAPATHI"
+  },
+  "asal idly dosa batter, 1kg": {
+    "code": "BAT0001",
+    "name": "BATTER 1KG"
+  },
+  "asal coin parota, 180g": {
+    "code": "PAR0002",
+    "name": "COIN PAROTA"
+  },
+  "milky mist asal red rice idly & dosa batter, 1 kg": {
+    "code": "BAT0004",
+    "name": "Milky Mist ASAL Red Rice Idly & Dosa Batter, 1 Kg"
+  },
+  "asal whole wheat parota 450gm": {
+    "code": "PAR0004",
+    "name": "WHEAT PAROTA"
+  },
+  "milky mist sweetend condensed milk, 200gm": {
+    "code": "SCM0001",
+    "name": "SCM 200GM"
+  },
+  "milky mist uht buttermilk, 200 ml.": {
+    "code": "BTM0007",
+    "name": "UHT BUTTER MILK 200ML"
+  },
+  "milky mist spiced buttermilk, 1 ltr": {
+    "code": "BTM0008",
+    "name": "UHT BUTTER MILK 1LIT"
+  },
+  "milky mist farm fresh curd, 1 kg": {
+    "code": "SCD0006",
+    "name": "SET CURD 1KG (BUCKET)"
+  },
+  "milky mist mishti doi, 100 gm": {
+    "code": "MID0002",
+    "name": "MISHTI DOI 100GM"
+  },
+  "milky mist greek yogurt | 7 g protein | 100% natural | low fat | probiotic-rich | creamy & delicious | 100 g": {
+    "code": "GRY0001",
+    "name": "GREEK YOGHURT 100GM"
+  },
+  "milky mist peach yoghurt | made with real fruits | zero preservatives | healthy & delicious | smooth texture | 100 g": {
+    "code": "FYP0001",
+    "name": "YOGHURT PEACH 100GM"
+  },
+  "milky mist pro biotic curd, 1 kg": {
+    "code": "SCD0019",
+    "name": "PRO BIOTIC CURD 1 KG"
+  },
+  "milky mist set curd, 400 g": {
+    "code": "SCD0005",
+    "name": "SET CURD 400GM"
+  },
+  "milkymist peach yogurt 700 gm": {
+    "code": "FYP0005",
+    "name": "FRUIT YOGHURT PEACH 700GM"
+  },
+  "milky mist skyr, 100 gm (pack of 4)": {
+    "code": "SKYR0004",
+    "name": "Skyr Yogurt (Pack of 4)"
+  },
+  "milky mist high protein paneer, 200 gm": {
+    "code": "PAN0032",
+    "name": "HIGH PROTEIN PANEER 200GM"
+  },
+  "milky mist pouch curd, 400 g": {
+    "code": "PCD0010",
+    "name": "POUCH CURD 400GM"
+  },
+  "milky mist icelandic skyr yogurt | 11 g protein | low fat | creamy & delicious | 100 g": {
+    "code": "SKYR0001",
+    "name": "SKYR 100GM"
+  },
+  "milky mist yoghurt blueberry, 100 gm (pack of 4)": {
+    "code": "FYB0006",
+    "name": "Fruit Yogurt Blueberry (Pack of 4)"
+  },
+  "milky mist paneer, 500 g": {
+    "code": "PAN0002",
+    "name": "PANEER 500GM"
+  },
+  "milkymist greek yogurt plain 700 gm": {
+    "code": "GRY0009",
+    "name": "GREEK YOGHURT - 700gm"
+  },
+  "milkymist greek yogurt, 225g": {
+    "code": "GRY0006",
+    "name": "GREEK YOGHURT 225GM"
+  },
+  "milky mist probiotic curd, 400 g": {
+    "code": "SCD0013",
+    "name": "PROBOTIC CURD 400GM"
+  },
+  "milky mist skyr, 700gm": {
+    "code": "SKYR0006",
+    "name": "SKYR - MIXED FRUIT 100GM"
+  },
+  "briyas milky mist tofu paneer,200 g": {
+    "code": "PANTF01",
+    "name": "TOFU PANEER 200GM"
+  },
+  "milkymist high protein paneer 500 gm": {
+    "code": "PAN0040",
+    "name": "HIGH PROTEIN PANEER 500GM"
+  },
+  "milky mist greek yoghurt, 100 gm (pack of 4)": {
+    "code": "GRY0007",
+    "name": "Greek Yogurt (Pack of 4)"
+  },
+  "milky mist paneer, 200 g": {
+    "code": "PAN0003",
+    "name": "PANEER 200GM"
+  },
+  "milky mist black currant 500 ml tub": {
+    "code": "ICBCFT001",
+    "name": "BLACK CURRANT 500 ML TUB"
+  },
+  "milky mist french vanilla ice-cream tub, 1000ml": {
+    "code": "ICVAOV001",
+    "name": "VANILLA 1L"
+  },
+  "milky mist cookies & cream tub 500 ml": {
+    "code": "ICCCFT001",
+    "name": "COOKIES & CREAM 500ML TUB"
+  },
+  "milky mist lactose free milk, 250 ml": {
+    "code": "MKP0018",
+    "name": "LACTOSE FREE TONED MILK 250ML"
+  },
+  "milky mist mango yoghurt | made with real fruits | zero preservatives | healthy & delicious | smooth texture | 100 g": {
+    "code": "FYM0001",
+    "name": "YOGHURT MANGO 100GM"
+  },
+  "milkymist blueberry yogurt 700 gm": {
+    "code": "FYB0007",
+    "name": "FRUIT YOGHURT BLUEBERRY 700GM"
+  },
+  "milky mist blueberry yoghurt | made with real fruits | zero preservatives | healthy & delicious | smooth texture | 100 g": {
+    "code": "FYB0001",
+    "name": "YOGHURT BLUEBERRY 100GM"
+  },
+  "milky mist honey & fig yoghurt, 100 gm": {
+    "code": "GRY0005",
+    "name": "GREEK YOGHURT -HONEY AND FIG 100GM"
+  },
+  "milkymist skyr high protein plain yogurt, 225 gm": {
+    "code": "SKYR0005",
+    "name": "SKYR 225GM"
+  },
+  "milky mist cheese slices, 200 g": {
+    "code": "CSE0001",
+    "name": "CHEESE SLICE 200GM"
+  },
+  "milky mist orange sandwich, 80ml": {
+    "code": "ICORSW001",
+    "name": "RND. SANDWICH - ORANGE 80ML"
+  },
+  "milky mist majectic roasted almond, 125ml": {
+    "code": "ICRACU001",
+    "name": "ROASTED ALMOND 125 ML"
+  },
+  "milky mist vanilla sandwich, 80ml": {
+    "code": "ICVASW005",
+    "name": "RND.SANDWICH - VANILLA 80ML"
+  },
+  "milky mist tender coconut frosty fusion ice-cream tub, 1000ml": {
+    "code": "ICTCSQ001",
+    "name": "TENDER COCONUT 1L"
+  },
+  "milkymist vanilla capella cone 110 ml": {
+    "code": "ICVACO009",
+    "name": "VANILLA CAPELLA CONE - 110ML"
+  },
+  "milkymist paan banaras, 500 ml": {
+    "code": "ICPBFT001",
+    "name": "PAAN BARARAS 500ML"
+  },
+  "milky mist mango frosty fusion ice-cream tub, 1000ml": {
+    "code": "ICMASQ001",
+    "name": "MANGO 1L"
+  },
+  "milky mist italian chocolate ice-cream tub, 1000ml": {
+    "code": "ICCHOV001",
+    "name": "CHOCOLATE 1L"
+  },
+  "milky mist chocolate sandwich, 80ml": {
+    "code": "ICCHSW003",
+    "name": "RND. SANDWICH - CHOCOLATE 80ML"
+  },
+  "milkymist rajbogh, 500 ml": {
+    "code": "ICRAFT001",
+    "name": "RAJBHOG 500ML"
+  },
+  "milkymist chocolate capella cone 110 ml": {
+    "code": "ICCHCO010",
+    "name": "CHOCOLATE CAPELLA CONE - 110ML"
+  },
+  "milky mist black currant capella cone,60 ml": {
+    "code": "ICBCCO001",
+    "name": "BLACK CURRANT 60 ML"
+  },
+  "milky mist tropical jackfruit, 125ml": {
+    "code": "ICJFCU001",
+    "name": "TROPICAL JACKFRUIT 125 ML"
+  },
+  "milky mist dulce de leche tubs 500 ml": {
+    "code": "ICLIFT001",
+    "name": "DULCE DE LECHE 500ML TUB"
+  },
+  "milkymist pista badam capella cone 110 ml": {
+    "code": "ICPBCO007",
+    "name": "PISTA BADAM CAPELLA CONE - 110ML"
+  },
+  "milky mist chocolate capella cone,90 ml": {
+    "code": "ICCHCO002",
+    "name": "CHOCOLATE 90 ML"
+  },
+  "milky mist creamy butter scotch ice-cream tub, 1000ml": {
+    "code": "ICBSOV001",
+    "name": "BUTTER SCOTCH 1L"
+  },
+  "milky mist sweetend condensed milk, 395gm": {
+    "code": "SCM0003",
+    "name": "SCM 395GM"
+  },
+  "milky mist mango sweet lassi, 200 ml": {
+    "code": "LSM0002",
+    "name": "UHT LASSI MANGO 200ML"
+  },
+  "milky mist ghee pet 200 gm": {
+    "code": "GHJ0003",
+    "name": "GHEE 200ML (PETJAR)"
+  },
+  "milky mist ghee pet 500 gm": {
+    "code": "GHJ0004",
+    "name": "GHEE 500ML (PET JAR)"
+  },
+  "milky mist blueberry sweet lassi, 200 ml": {
+    "code": "LSB0003",
+    "name": "UHT LASSI BLUEBERRY 200ML"
+  },
+  "milky mist dairy whitener pouch, 200 g": {
+    "code": "DWR0004",
+    "name": "DAIRY WHITENER 200 GM"
+  },
+  "milky mist uht milk cream pouch, 1 l": {
+    "code": "CRE0009",
+    "name": "UHT CREAM 1000ML"
+  },
+  "milky mist vermicelli palada payasam mix, 300gm": {
+    "code": "VPM0001",
+    "name": "VERMICELLI PAYASAM MIX 300GM"
+  },
+  "milky mist rice palada payasam mix, 300gm": {
+    "code": "RPP0001",
+    "name": "RICE PALADA PAYASAM MIX 300GM"
+  },
+  "milky mist sweet lassi, 200 ml": {
+    "code": "LRS0003",
+    "name": "UHT LASSI ROSE 200ML"
+  },
+  "milky mist chocolate milkshake, 1 ltr": {
+    "code": "MSC0003",
+    "name": "MILK SHAKE CHOCOLATE 1L"
+  },
+  "milky mist ghee, 1l pet jar": {
+    "code": "GHJ0005",
+    "name": "GHEE 1LTR (PET JAR)"
+  },
+  "milky mist dairy whitener powder pouch, 500 g": {
+    "code": "DWR0003",
+    "name": "DAIRY WHITENER 500 GM"
+  },
+  "milkymist ghee pillow pouch, 1l": {
+    "code": "GHP0005",
+    "name": "GHEE 1 L (PILLOW POUCH)"
+  },
+  "milky mist toned milk (uht) pouch, 1 l": {
+    "code": "MKP0014",
+    "name": "TM UHT MILK 1 LTR"
+  },
+  "milky mist ghee, 100 ml": {
+    "code": "GHP0002",
+    "name": "GHEE 100ML (POUCH)"
+  },
+  "milky mist uht milk cream, 250 g tetra pack": {
+    "code": "CRE0010",
+    "name": "UHT CREAM 250ML"
+  },
+  "milky mist roasted almonds fundae tubs 500 ml": {
+    "code": "ICRSFT001",
+    "name": "ROASTED ALMOND 500ML TUB"
+  },
+  "milky mist prime strawberry ice-cream tub, 1000ml": {
+    "code": "ICSBOV001",
+    "name": "STRAWBERRY 1L"
+  },
+  "milky mist doom litchi frosty ice-cream tub, 1000ml": {
+    "code": "ICLISQ001",
+    "name": "LITCHI 1L"
+  },
+  "milky mist cassata 150ml": {
+    "code": "ICCASL001",
+    "name": "CASSATA 150ML"
+  },
+  "milky mist fruit n nut tub 500 ml": {
+    "code": "ICFNFT001",
+    "name": "FRUIT N NUT 500ML TUB"
+  },
+  "milky mist cheese slices 440gm": {
+    "code": "CSE0013",
+    "name": "CHEESE SLICE - 440GM"
+  },
+  "milky mist vanilla milkshake,1 ltr": {
+    "code": "MSV0003",
+    "name": "MILK SHAKE VANILLA 1L"
+  },
+  "milky mist mango milkshake, 1 ltr": {
+    "code": "MSM0001",
+    "name": "MILKSHAKE MANGO 1L"
+  },
+  "milkymist duet capella bar - 80 ml (chocolate & vanilla)": {
+    "code": "ICDUST002",
+    "name": "DUET CAPELLA BAR - 80ML(CHOCOLATE AND VANILLA)"
+  },
+  "milkymist duet capella bar 80 ml (butter scotch & vanilla)": {
+    "code": "ICDUST001",
+    "name": "DUET CAPELLA BAR - 80ML (BUTTER SCOTCH AND VANILLA)"
+  },
+  "milky mist chocolate 60 ml": {
+    "code": "ICCHCO001",
+    "name": "CHOCOLATE 60 ML"
+  },
+  "milkymist butter scotch capella cone 110 ml": {
+    "code": "ICBSCO010",
+    "name": "BUTTER SCOTCH CAPELLA CONE - 110ML"
+  },
+  "milky mist kheer & nuts, 125ml": {
+    "code": "ICKNCU001",
+    "name": "KHEER & NUTS 125 ML"
+  },
+  "milkymist sugar free italian chocolate 500 ml": {
+    "code": "ICSFCFT001",
+    "name": "SUGAR FREE ITALIAN CHOCOLATE 500ML TUB"
+  },
+  "milky mist badam pista 90 ml": {
+    "code": "ICPBCO001",
+    "name": "BADAM PISTA 90 ML"
+  },
+  "milkymist sugar free french vanilla 500 ml": {
+    "code": "ICSFVFT001",
+    "name": "SUGAR FREE FRENCH VANILLA 500 ML TUB"
+  },
+  "milky mist table butter salted, 100 g": {
+    "code": "TAB0001",
+    "name": "TABLE BUTTER 100GM"
+  },
+  "milky mist cooking butter unsalted, 500 gram": {
+    "code": "COB0003",
+    "name": "COOKING BUTTER 500GM"
+  },
+  "milky mist cooking butter unsalted, 200 grams": {
+    "code": "COB0002",
+    "name": "COOKING BUTTER 200GM"
+  },
+  "milky mist butter chiplet, 100 grams": {
+    "code": "TAB0007",
+    "name": "BUTTER CHIPLET SP (10*10g=100g)"
+  },
+  "milky mist capella dark waffer chocolate - tub": {
+    "code": "CHDD002",
+    "name": "DARK WAFER CHOCOLATE - TUB"
+  },
+  "milky mist cheese cheddar, 200 g": {
+    "code": "CHE0001",
+    "name": "CHEDDAR CHEESE 200GM"
+  },
+  "milky mist curd pack, 200 g": {
+    "code": "SCD0004",
+    "name": "SET CURD 200GM"
+  },
+  "milky mist milk chocolate classic 80 gm": {
+    "code": "CHMC004",
+    "name": "MILK CHOCOLATE CLASSIC - 80GM"
+  },
+  "milky mist capella dark chocolate 70% hazelnut - 80gm": {
+    "code": "CHDC008",
+    "name": "DARK CHOCOLATE 70 PER HAZELNUT - 80GM"
+  },
+  "milky mist processed cheese block, 500 g": {
+    "code": "CSB0001",
+    "name": "CHEESE BLOCK 500GM"
+  },
+  "milky mist cheese spread garlic, 200 g": {
+    "code": "CSG0001",
+    "name": "CHEESE SPREAD GARLIC 200GM"
+  },
+  "milky mist skyr blueberry, 225gm": {
+    "code": "SKYR0009",
+    "name": "Milky Mist SKYR Blueberry, 225gm"
+  },
+  "milky mist cheese spread natural, 200 g": {
+    "code": "CSN0001",
+    "name": "CHEESE SPREAD NATURAL 200GM"
+  },
+  "milky mist capella festive collections": {
+    "code": "CHFC002",
+    "name": "CHOCOLATE GIFT BOX"
+  },
+  "milky mist cheese cubes, 200 grams": {
+    "code": "CCS0002",
+    "name": "CHEESE CUBES 200GM"
+  },
+  "milky mist dark chocolate 55% hazelnut 80 gm": {
+    "code": "CHDC004",
+    "name": "DARK CHOCOLATE 55 PER HAZELNUT - 80GM"
+  },
+  "milky mist dark chocolate 70% classic 80 gm": {
+    "code": "CHDC006",
+    "name": "DARK CHOCOLATE 70 PER CLASSIC - 80GM"
+  },
+  "milky mist cheese slices, 765 g": {
+    "code": "CSE0003",
+    "name": "CHEESE SLICE 765GM"
+  },
+  "milky mist shrikhand elaichi, 100 g": {
+    "code": "SHE0002",
+    "name": "SHRIKHAND ELLACHI 100GM"
+  },
+  "milky mist shrikhand mango, 100 g": {
+    "code": "SHM0002",
+    "name": "SHRIKHAND MANGO 100GM"
+  },
+  "milky mist skyr blueberry, 100gm": {
+    "code": "SKYR0008",
+    "name": "Milky Mist SKYR Blueberry, 100gm"
+  },
+  "milky mist cheese block pouch, 200 g": {
+    "code": "CSB0002",
+    "name": "CHEESE BLOCK 200GM"
+  },
+  "milky mist dark chocolate 70% orange 80 gm": {
+    "code": "CHDC009",
+    "name": "DARK CHOCOLATE 70 PER ORANGE - 80 GM"
+  },
+  "milky mist capella dark chocolate 70% fruit and nut - 80gm": {
+    "code": "CHDC007",
+    "name": "DARK CHOCOLATE 70 PER FRUIT AND NUT - 80GM"
+  },
+  "milkymist strawberry yogurt 700 gm": {
+    "code": "FYS0007",
+    "name": "FRUIT YOGHURT STRAWBERRY 700GM"
+  },
+  "milky mist yoghurt strawberry, 100 gm (pack of 4)": {
+    "code": "FYS0006",
+    "name": "Fruit Yogurt Straberry (Pack of 4)"
+  },
+  "milkymist probiotic greek yogurt blueberry 225 gm": {
+    "code": "GRY0010",
+    "name": "GREEK YOGHURT BLUEBERRY 225GM"
+  },
+  "milkymist mango yogurt 700 gm": {
+    "code": "FYM0004",
+    "name": "FRUIT YOGHURT MANGO 700GM"
+  },
+  "milky mist capella single origin chocolate - venezuela - 125gm": {
+    "code": "CHSO002",
+    "name": "SINGLE ORIGIN - VNZL 125GM"
+  },
+  "milky mist cooking butter unsalted, 100 gram": {
+    "code": "COB0001",
+    "name": "COOKING BUTTER 100GM"
+  },
+  "milkymist high protein cheddar cheese 200 gm": {
+    "code": "CHE0012",
+    "name": "HIGH PROTEIN CHEDDAR CHEESE 200GM"
+  },
+  "milkymist greek yogurt blueberry 100 gm": {
+    "code": "GRY0008",
+    "name": "GREEK YOGHURT BLUEBERRY 100GM"
+  },
+  "milky mist spanish orange frosty ice-cream tub, 1000ml": {
+    "code": "ICORSQ001",
+    "name": "ORANGE 1L"
+  },
+  "milky mist butterscotch 90 ml": {
+    "code": "ICBSCO001",
+    "name": "BUTTER SCOTCH 90 ML"
+  },
+  "milkymist table butter tub 200 gm": {
+    "code": "TAB0005",
+    "name": "TABLE BUTTER 200GM"
+  },
+  "milky mist capella milk chocolate hazelnut - 40gm": {
+    "code": "CHMC003",
+    "name": "MILK CHOCOLATE HAZELNUT - 40GM"
+  },
+  "milky mist capella milk chocolate hazelnut - 80gm": {
+    "code": "CHMC005",
+    "name": "MILK CHOCOLATE HAZELNUT - 80GM"
+  },
+  "milky mist capelle milk chocolate classic - 40gm": {
+    "code": "CHMC001",
+    "name": "MILK CHOCOLATE CLASSIC - 40GM"
+  },
+  "milkymist uht vanilla milkshake 170 ml": {
+    "code": "MSV0004",
+    "name": "Milkymist uht vanilla milkshake 170 ml"
+  },
+  "milkymist uht strawberry milkshake 170 ml": {
+    "code": "MSS0003",
+    "name": "Milkymist uht strawberry milkshake 170 ml"
+  },
+  "milkymist uht chocolate milkshake 170 ml": {
+    "code": "MSC0006",
+    "name": "Milkymist uht chocolate milkshake 170 ml"
+  },
+  "milky mist dark chocolate 55% fruit & nut 125 gm": {
+    "code": "CHDC005",
+    "name": "DARK CHOCOLATE FRUIT AND NUT - 125GM"
+  },
+  "milky mist cheese mozzarella, 200 g": {
+    "code": "MOZ0001",
+    "name": "MOZZARELLA CHEESE 200GM"
+  },
+  "milky mist cheese spread pepper, 200 g": {
+    "code": "CSP0001",
+    "name": "CHEESE SPREAD PEPPER 200GM"
+  },
+  "milky mist chocolate sandwich round 80.0 ml": {
+    "code": "ICCHSW003",
+    "name": "RND. SANDWICH - CHOCOLATE 80ML"
+  },
+  "milky mist sugar free french vanilla ice cream tub 500.0 ml": {
+    "code": "ICSFVFT001",
+    "name": "SUGAR FREE FRENCH VANILLA 500 ML TUB"
+  },
+  "milky mist badam pista cone 90.0 ml": {
+    "code": "ICPBCO001",
+    "name": "BADAM PISTA 90 ML"
+  },
+  "milky mist capella almond bar 60.0 ml": {
+    "code": "ICCAST001",
+    "name": "CHOCO BAR - ALMOND 60ML"
+  },
+  "milky mist creamy butter scotch 1.0 ltr": {
+    "code": "ICBSOV001",
+    "name": "BUTTER SCOTCH 1L"
+  },
+  "milky mist butterscotch capella cone 90.0 ml": {
+    "code": "ICBSCO001",
+    "name": "BUTTER SCOTCH 90 ML"
+  },
+  "milky mist italian chocolate 1.0 ltr": {
+    "code": "ICCHOV001",
+    "name": "CHOCOLATE 1L"
+  },
+  "milky mist cassata 150.0 ml": {
+    "code": "ICCASL001",
+    "name": "CASSATA 150ML"
+  },
+  "milky mist mango ice cream tub 1.0 ltr": {
+    "code": "ICMASQ001",
+    "name": "MANGO 1L"
+  },
+  "milky mist french vanilla 1.0 ltr": {
+    "code": "ICVAOV001",
+    "name": "VANILLA 1L"
+  },
+  "milky mist uht cream 250.0 ml": {
+    "code": "CRE0010",
+    "name": "UHT CREAM 250ML"
+  },
+  "milky mist spiced buttermilk 1.0 ltr": {
+    "code": "BTM0008",
+    "name": "UHT BUTTER MILK 1LIT"
+  },
+  "milky mist chocolate milkshake 1.0 ltr": {
+    "code": "MSC0003",
+    "name": "MILK SHAKE CHOCOLATE 1L"
+  },
+  "milky mist sweetend condensed milk 200.0 g": {
+    "code": "SCM0001",
+    "name": "SCM 200GM"
+  },
+  "milky mist cheese slices 480.0 g": {
+    "code": "CSE0005",
+    "name": "CHEESE SLICE 440GM"
+  },
+  "milky mist butter chiplet pack 100.0 g": {
+    "code": "TAB0007",
+    "name": "BUTTER CHIPLET SP (10*10g=100g)"
+  },
+  "milky mist cheese slices 100.0 g": {
+    "code": "CSE0004",
+    "name": "CHEESE SLICE 100GM"
+  },
+  "milky mist cooking unsalted butter 100.0 g": {
+    "code": "COB0001",
+    "name": "COOKING BUTTER 100GM"
+  },
+  "milky mist table salted butter 100.0 g": {
+    "code": "TAB0001",
+    "name": "TABLE BUTTER 100GM"
+  },
+  "milky mist cheddar cheese 200.0 g": {
+    "code": "CHE0001",
+    "name": "CHEDDAR CHEESE 200GM"
+  },
+  "milky mist cooking butter unsalted 200.0 g": {
+    "code": "COB0002",
+    "name": "COOKING BUTTER 200GM"
+  },
+  "milky mist dark chocolate 55% fruit and nut 40.0 g": {
+    "code": "CHDC002",
+    "name": "DARK CHOCOLATE 55 PER FRUIT AND NUT - 40GM"
+  },
+  "milky mist ghee 1.0 ltr": {
+    "code": "GHJ0005",
+    "name": "GHEE 1LTR (PET JAR)"
+  },
+  "milky mist dark chocolate 70% classic 80.0 g": {
+    "code": "CHDC006",
+    "name": "DARK CHOCOLATE 70 PER CLASSIC - 80GM"
+  },
+  "milky mist rose lassi 200.0 ml": {
+    "code": "LRS0003",
+    "name": "UHT LASSI ROSE 200ML"
+  },
+  "milky mist milk chocolate fruit & nut 40 gm": {
+    "code": "CHMC002",
+    "name": "MILK CHOCOLATE FRUIT AND NUT - 40GM"
+  },
+  "milky mist cream cheese 200.0 g": {
+    "code": "CCM0003",
+    "name": "CREAM CHEESE 200GM"
+  },
+  "milky mist mango milkshake 1.0 ltr": {
+    "code": "MSM0001",
+    "name": "MILKSHAKE MANGO 1L"
+  },
+  "milky mist chocolate milkshake 220.0 ml": {
+    "code": "MSC0002",
+    "name": "MILK SHAKE CHOCOLATE 220ML"
+  },
+  "milky mist strawberry milkshake 220.0 ml": {
+    "code": "MSS0002",
+    "name": "MILK SHAKE STRAWBERRY 220ML"
+  },
+  "milky mist vanilla milkshake 220.0 ml": {
+    "code": "MSV0002",
+    "name": "MILK SHAKE VANILLA 220ML"
+  },
+  "milky mist uht lactose free tonned milk 250.0 ml": {
+    "code": "MKP0018",
+    "name": "LACTOSE FREE TONED MILK 250ML"
+  },
+  "milky mist toned milk 1.0 ltr": {
+    "code": "MKP0014",
+    "name": "TM UHT MILK 1 LTR"
+  },
+  "milky mist mango lassi 200.0 ml": {
+    "code": "LSM0002",
+    "name": "UHT LASSI MANGO 200ML"
+  },
+  "milky mist coffee milkshake 220.0 ml": {
+    "code": "MSC0004",
+    "name": "MILK SHAKE COFFEE 220ML"
+  },
+  "milky mist processed cheese block 200.0 g": {
+    "code": "CSB0002",
+    "name": "CHEESE BLOCK 200GM"
+  },
+  "milky mist cheese slice 200.0 g": {
+    "code": "CSE0001",
+    "name": "CHEESE SLICE 200GM"
+  },
+  "milky mist elaichi shrikhand 100.0 g": {
+    "code": "SHE0002",
+    "name": "SHRIKHAND ELLACHI 100GM"
+  },
+  "milky mist pasteurised cooking butter 500.0 g": {
+    "code": "COB0003",
+    "name": "COOKING BUTTER 500GM"
+  },
+  "milky mist processed cheese cubes 200.0 g": {
+    "code": "CCS0002",
+    "name": "CHEESE CUBES 200GM"
+  },
+  "milky mist shrikhand mango, 400 g": {
+    "code": "SHM0001",
+    "name": "SHRIKHAND MANGO 400GM"
+  },
+  "milky mist gheenei 500.0 ml": {
+    "code": "GHJ0004",
+    "name": "GHEE 500ML (PET JAR)"
+  },
+  "milky mist agmark ghee 200.0 ml": {
+    "code": "GHJ0003",
+    "name": "GHEE 200ML (PETJAR)"
+  },
+  "milky mist blueberry lassi 200.0 ml": {
+    "code": "LSB0003",
+    "name": "UHT LASSI BLUEBERRY 200ML"
+  },
+  "milky mist cow ghee-1 ltr pouch 1.0 ltr": {
+    "code": "GHP0005",
+    "name": "GHEE 1 L (PILLOW POUCH)"
+  },
+  "milky mist fusion shake mango 200.0 ml": {
+    "code": "FSM0001",
+    "name": "UHT FUSION SHAKE - MANGO 200ML"
+  },
+  "milky mist fusion shake badam & pista 200.0 ml": {
+    "code": "FSB0001",
+    "name": "UHT FUSION SHAKE - BADAM AND PISTA MILKSHAKE"
+  },
+  "milky mist dairy whitener pouch, 1000 g": {
+    "code": "DWR0002",
+    "name": "DAIRY WHITENER 1 KG"
+  },
+  "milky mist sweetend condensed milk 400.0 g": {
+    "code": "SCM0003",
+    "name": "SCM 395GM"
+  },
+  "milky mist duet butterscotch & vanilla ice cream stick bar 80.0 ml": {
+    "code": "ICDUST001",
+    "name": "DUET CAPELLA BAR - 80ML (BUTTER SCOTCH AND VANILLA)"
+  },
+  "milky mist mozzarella diced 200.0 g": {
+    "code": "MOZ0025",
+    "name": "MOZZARELLA DICED 200GM"
+  },
+  "milky mist duet chocolate & vanilla ice cream stick bar 80.0 ml": {
+    "code": "ICDUST002",
+    "name": "DUET CAPELLA BAR - 80ML(CHOCOLATE AND VANILLA)"
+  },
+  "milky mist khova unsweetened powder, 200 g": {
+    "code": "KHO0001",
+    "name": "KHOVA 200GM"
+  },
+  "milky mist farm fresh curd 400.0 g": {
+    "code": "SCD0005",
+    "name": "SET CURD 400GM"
+  },
+  "milky mist greek yoghurt blueberry 100.0 g": {
+    "code": "GRY0008",
+    "name": "GREEK YOGHURT BLUEBERRY 100GM"
+  },
+  "milky mist skyr cup 100.0 g": {
+    "code": "SKYR0001",
+    "name": "SKYR 100GM"
+  },
+  "milky mist skyr cup 225.0 g": {
+    "code": "SKYR0005",
+    "name": "SKYR 225GM"
+  },
+  "milky mist greek yogurt cup 100.0 g": {
+    "code": "GRY0001",
+    "name": "GREEK YOGHURT 100GM"
+  },
+  "milky mist high protein low fat paneer 200.0 g": {
+    "code": "PAN0032",
+    "name": "HIGH PROTEIN PANEER 200GM"
+  },
+  "milky mist paneer 500.0 g": {
+    "code": "PAN0002",
+    "name": "PANEER 500GM"
+  },
+  "milky mist curd 2.0 kg": {
+    "code": "SCD0016",
+    "name": "SET CURD 2KG (BUCKET)"
+  },
+  "milky mist yoghurt peach 100.0 g": {
+    "code": "FYP0001",
+    "name": "YOGHURT PEACH 100GM"
+  },
+  "milky mist probiotic curd 1.0 kg": {
+    "code": "SCD0019",
+    "name": "PRO BIOTIC CURD 1 KG"
+  },
+  "milky mist probiotic curd 400.0 g": {
+    "code": "SCD0013",
+    "name": "PROBOTIC CURD 400GM"
+  },
+  "milky mist yoghurt blueberry 700.0 g": {
+    "code": "FYB0007",
+    "name": "FRUIT YOGHURT BLUEBERRY 700GM"
+  },
+  "milky mist greek yogurt blueberry 225.0 g": {
+    "code": "GRY0010",
+    "name": "GREEK YOGHURT BLUEBERRY 225GM"
+  },
+  "milky mist paneer 200.0 g": {
+    "code": "PAN0003",
+    "name": "PANEER 200GM"
+  },
+  "milky mist greek yoghurt 225.0 g": {
+    "code": "GRY0006",
+    "name": "GREEK YOGHURT 225GM"
+  },
+  "milky mist high protein paneer 500.0 g": {
+    "code": "PAN0040",
+    "name": "HIGH PROTEIN PANEER 500GM"
+  },
+  "milky mist set curd 1.0 kg": {
+    "code": "SCD0006",
+    "name": "SET CURD 1KG (BUCKET)"
+  },
+  "milky mist mozarella shredded 500.0 g": {
+    "code": "MOZ0005",
+    "name": "MOZZARELLA SHREDDED 500GM"
+  },
+  "milky mist capella vanilla ice cream stick bar 60.0 ml": {
+    "code": "ICCVST003",
+    "name": "CHOCO BAR - VANILLA 60ML"
+  },
+  "milky mist cheddar cheese 1.0 kg": {
+    "code": "CHE0002",
+    "name": "CHEDDAR CHEESE 1KG"
+  },
+  "milky mist table butter chiplet 1.0 kg": {
+    "code": "TAB0006",
+    "name": "BUTTER CHIPLET IP (100*10g=1kg)"
+  },
+  "milky mist cream cheese 1.0 kg": {
+    "code": "CCM0004",
+    "name": "CREAM CHEESE 1KG"
+  },
+  "milky mist cheese block 500.0 g": {
+    "code": "CSB0001",
+    "name": "CHEESE BLOCK 500GM"
+  },
+  "milky mist 60g high protein cheddar cheese 200.0 g": {
+    "code": "CHE0012",
+    "name": "HIGH PROTEIN CHEDDAR CHEESE 200GM"
+  },
+  "milky mist curd pouch 400.0 g": {
+    "code": "PCD0010",
+    "name": "POUCH CURD 400GM"
+  },
+  "milky mist greek yogurt honey and fig 100.0 g": {
+    "code": "GRY0005",
+    "name": "GREEK YOGHURT -HONEY AND FIG 100GM"
+  },
+  "milky mist greek yogurt cerals 100.0 g": {
+    "code": "GRY0004",
+    "name": "GREEK YOGHURT -CEREALS 100GM"
+  },
+  "milky mist fruit yogurt - mango 100.0 ml": {
+    "code": "FYM0001",
+    "name": "YOGHURT MANGO 100GM"
+  },
+  "milky mist fruit yogurt - blueberry 100.0 g": {
+    "code": "FYB0001",
+    "name": "YOGHURT BLUEBERRY 100GM"
+  },
+  "milky mist briyas tofu soya paneer 200.0 g": {
+    "code": "PANTF01",
+    "name": "TOFU PANEER 200GM"
+  },
+  "milky mist set curd 200.0 g": {
+    "code": "SCD0004",
+    "name": "SET CURD 200GM"
+  },
+  "milky mist yoghurt strawberry 700.0 g": {
+    "code": "FYS0007",
+    "name": "FRUIT YOGHURT STRAWBERRY 700GM"
+  },
+  "milky mist greek yogurt mango 100.0 g": {
+    "code": "GRY0011",
+    "name": "GREEK YOGHURT MANGO 100GM"
+  },
+  "milky mist greek yoghurt 700.0 g": {
+    "code": "GRY0009",
+    "name": "GREEK YOGHURT - 700gm"
+  },
+  "milky mist skyr 700.0 g": {
+    "code": "SKYR0007",
+    "name": "SKYR 700GM"
+  },
+  "milky mist mishti doi 200 gm 200.0 g": {
+    "code": "MID0007",
+    "name": "MISHTI DOI 200GM"
+  },
+  "asal malabar parota ready to eat 450.0 g": {
+    "code": "PAR0001",
+    "name": "MALABAR PAROTA"
+  },
+  "milky mist mishti doi 100.0 g": {
+    "code": "MID0002",
+    "name": "MISHTI DOI 100GM"
+  },
+  "milky mist skyr yogurt blueberry 225.0 g": {
+    "code": "SKYR0009",
+    "name": "SKYR BLUEBERRY 225GM"
+  },
+  "asal coin parota 150 gm 150.0 g": {
+    "code": "PAR0002",
+    "name": "COIN PAROTA"
+  },
+  "asal milky mist idly & dosa batter 1.0 kg": {
+    "code": "BAT0001",
+    "name": "BATTER 1KG"
+  },
+  "milky mist unsweetened khova 200.0 g": {
+    "code": "KHO0001",
+    "name": "KHOVA 200GM"
+  },
+  "asal idli & dosa batter 2.0 kg": {
+    "code": "BAT0002",
+    "name": "BATTER 2KG"
+  },
+  "milky mist asal red rice idly & dosa batter 1.0 kg": {
+    "code": "BAT0004",
+    "name": "RED RICE BATTER-1 KG"
+  },
+  "milky mist fruit yogurt - strawberry 100.0 ml": {
+    "code": "FYS0001",
+    "name": "YOGHURT STRAWBERRY 100GM"
+  },
+  "milky mist pouch curd 1ltr 1.0 kg": {
+    "code": "PCD0003",
+    "name": "POUCH CURD 1KG"
+  },
+  "milky mist greek yogurt natural pack of 4 400.0 g": {
+    "code": "GRY0007",
+    "name": "Greek Yogurt (Pack of 4)"
+  },
+  "asal whole wheat parota 450 gm 450.0 g": {
+    "code": "PAR0004",
+    "name": "WHEAT PAROTA"
+  },
+  "asal wheat chapati 200 gm 200.0 g": {
+    "code": "CHA0001",
+    "name": "CHAPATHI"
+  },
+  "milky mist skyr pack of 4 400.0 g": {
+    "code": "SKYR0004",
+    "name": "Skyr Yogurt (Pack of 4)"
+  },
+  "milky mist mango shrikhand 100.0 g": {
+    "code": "SHM0002",
+    "name": "SHRIKHAND MANGO 100GM"
+  },
+  "milky mist rabadi milk cake, 500 ml": {
+    "code": "ICRCFT001",
+    "name": "RABADI AND MILK CAKE 500ML"
+  },
+  "milky mist paneer 1.0 kg": {
+    "code": "PAN0001",
+    "name": "PANEER 1KG"
+  },
+  "milky mist shrikhand mango 400.0 g": {
+    "code": "SHM0001",
+    "name": "SHRIKHAND MANGO 400GM"
+  },
+  "milky mist dark chocolate 70% fruit and nut 80.0 g": {
+    "code": "CHDC007",
+    "name": "DARK CHOCOLATE 70 PER FRUIT AND NUT - 80GM"
+  },
+  "milky mist milk chocolate fruit and nut 40.0 g": {
+    "code": "CHMC002",
+    "name": "MILK CHOCOLATE FRUIT AND NUT - 40GM"
+  },
+  "milky mist mozzarella & cheddar cheese blend diced 200.0 g": {
+    "code": "MOZ0026",
+    "name": "MOZZARELLA DICED BLEND 200GM"
+  },
+  "milky mist pizza cheese mozzarella 200.0 g": {
+    "code": "MOZ0001",
+    "name": "MOZZARELLA CHEESE 200GM"
+  },
+  "milky mist shrikhand elachi 400.0 g": {
+    "code": "SHE0001",
+    "name": "SHRIKHAND ELLACHI 400GM"
+  },
+  "milky mist shrikhand badam & pista 100.0 g": {
+    "code": "SHB0004",
+    "name": "SHRIKHAND BADAM PISTA 100GM"
+  },
+  "milky mist vanilla ice cream cone 120.0 ml": {
+    "code": "ICVACO001",
+    "name": "VANILLA 120 ML"
+  },
+  "milky mist cookies o cream ice cream cup 125.0 ml": {
+    "code": "ICCCCU001",
+    "name": "COOKIES & CREAM 125ML"
+  },
+  "milky mist doom litchi frosty 100.0 ml": {
+    "code": "ICLICU001",
+    "name": "LITCHI 100 ML"
+  },
+  "milky mist mozarella sheredded 1.0 kg": {
+    "code": "MOZ0012",
+    "name": "MOZZARELLA SHREDDED 1KG"
+  },
+  "milky mist milk chocolate classic 40.0 g": {
+    "code": "CHMC001",
+    "name": "MILK CHOCOLATE CLASSIC - 40GM"
+  },
+  "milky mist dark chocolate 55% hazelnut 40.0 g": {
+    "code": "CHDC003",
+    "name": "DARK CHOCOLATE 55 PER HAZELNUT - 40GM"
+  },
+  "milky mist vanilla milkshake 1.0 ltr": {
+    "code": "MSV0003",
+    "name": "MILK SHAKE VANILLA 1L"
+  },
+  "milky mist dark chocolate 55% classic 40.0 g": {
+    "code": "CHDC001",
+    "name": "DARK CHOCOLATE 55 PER CLASSIC - 40GM"
+  },
+  "milky mist dark chocolate 70% orange 80.0 g": {
+    "code": "CHDC009",
+    "name": "DARK CHOCOLATE 70 PER ORANGE - 80 GM"
+  },
+  "milky mist mozarella diced 1.0 kg": {
+    "code": "MOZ0021",
+    "name": "MOZZARELLA DICED 1KG"
+  },
+  "milkymist single origin peru 125 gm": {
+    "code": "CHSO001",
+    "name": "SINGLE ORIGIN - PERU 125GM"
+  },
+  "milky mist capella milk chocolate fruit and nut - 125gm": {
+    "code": "CHMC006",
+    "name": "MILK CHOCOLATE FRUIT AND NUT - 125GM"
+  },
+  "milky mist capella dark chocolate 55% classic, 40": {
+    "code": "CHDC001",
+    "name": "Milky mist capella dark chocolate 55% classic, 40 gm (pk of 20)"
+  },
+  "milky mist capella milk chocolate fruit & nut, 40": {
+    "code": "CHMC002",
+    "name": "Milky mist capella milk chocolate fruit & nut, 40 gm (pk of 20)"
+  },
+  "milkymist skyr mixed fruit 100 gm": {
+    "code": "SKYR0006",
+    "name": "Milkymist SKYR Mixed Fruit 100 gm"
+  },
+  "milkymist uht butterscotch milkshake 170 ml": {
+    "code": "MSB0002",
+    "name": "Milkymist uht butterscotch milkshake 170 ml"
+  },
+  "milky mist capella dark chocolate 55% fruit and nu": {
+    "code": "CHDC002",
+    "name": "DARK CHOCOLATE 55 PER FRUIT AND NUT - 40GM"
+  },
+  "milky mist lactose free milk, 750 ml": {
+    "code": "MKP0019",
+    "name": "Milky mist Lactose free milk, 750 ml"
+  },
+  "bh milkymist skyr blueberry yogurt 225 gm": {
+    "code": "SKYR0009",
+    "name": "SKYR BLUEBERRY 225GM"
+  },
+  "bh-milky mist paneer, 200 gm": {
+    "code": "PAN0003",
+    "name": "PANEER 200GM"
+  },
+  "bhmilkymist skyr blueberry yogurt 100 gm": {
+    "code": "SKYR0008",
+    "name": "SKYR BLUEBERRY 100GM"
+  },
+  "bh-milky mist strawberry flavoured yogurt (cup), 100 gm": {
+    "code": "FYS0001",
+    "name": "YOGHURT STRAWBERRY 100GM"
+  },
+  "bh milky mist mango greek yogurt 100 g": {
+    "code": "GRY0011",
+    "name": "GREEK YOGHURT MANGO 100GM"
+  },
+  "bh-milky mist curd polypack (referigerated), 400 gm": {
+    "code": "PCD0010",
+    "name": "POUCH CURD 400GM"
+  },
+  "bh milky mist skyr yogurt original greek 700 g": {
+    "code": "SKYR0007",
+    "name": "SKYR 700GM"
+  },
+  "bh-milky mist mango flavoured yogurt (cup), 100 gm": {
+    "code": "FYM0001",
+    "name": "YOGHURT MANGO 100GM"
+  },
+  "bh-milkymist greek yogurt blueberry, 100 gm": {
+    "code": "GRY0008",
+    "name": "GREEK YOGHURT BLUEBERRY 100GM"
+  },
+  "bh-milkymist greek yogurt blueberry, 225 gm": {
+    "code": "GRY0010",
+    "name": "GREEK YOGHURT BLUEBERRY 225GM"
+  },
+  "bh-milky mist greek yogurt, 225 gm": {
+    "code": "GRY0006",
+    "name": "GREEK YOGHURT 225GM"
+  },
+  "bh-milky mist skyr, 225 gm": {
+    "code": "SKYR0005",
+    "name": "BH-Milky Mist Skyr, 225 gm"
+  },
+  "bh-milky mist blueberry flavoured yogurt (cup), 100 gm": {
+    "code": "FYB0001",
+    "name": "YOGHURT BLUEBERRY 100GM"
+  },
+  "bh-milky mist natural greek yogurt (cup), 100 gm": {
+    "code": "GRY0001",
+    "name": "GREEK YOGHURT 100GM"
+  },
+  "bh-milky mist farm fresh curd, 1 kg": {
+    "code": "SCD0006",
+    "name": "SET CURD 1KG (BUCKET)"
+  },
+  "bh-milky mist khoya, 200 gm": {
+    "code": "KHO0001",
+    "name": "KHOVA 200GM"
+  },
+  "bh-milky mist high protein paneer, 200 gm": {
+    "code": "PAN0032",
+    "name": "HIGH PROTEIN PANEER 200GM"
+  },
+  "bh-milky mist curd cup, 400 gm": {
+    "code": "SCD0005",
+    "name": "SET CURD 400GM"
+  },
+  "bh-milky mist skyr high protein plain yogurt (cup), 100 gm": {
+    "code": "SKYR0001",
+    "name": "SKYR 100GM"
+  },
+  "bh-milky mist paneer, 500 gm": {
+    "code": "PAN0002",
+    "name": "PANEER 500GM"
+  },
+  "bh-milkymist greek yogurt cereals, 100 gm": {
+    "code": "GRY0004",
+    "name": "GREEK YOGHURT -CEREALS 100GM"
+  },
+  "bh-milky mist mishti doi (cup), 100 gm": {
+    "code": "MID0002",
+    "name": "MISHTI DOI 100GM"
+  },
+  "bh-milky mist probiotic curd (cup), 400 gm": {
+    "code": "SCD0013",
+    "name": "PROBOTIC CURD 400GM"
+  },
+  "bh-milky mist farm fresh curd, 200 gm": {
+    "code": "SCD0004",
+    "name": "SET CURD 200GM"
+  },
+  "bh-milkymist greek yogurt honey & fig, 100 gm": {
+    "code": "GRY0005",
+    "name": "GREEK YOGHURT -HONEY AND FIG 100GM"
+  },
+  "bh-milky mist pizza mozzarella shredded cheese (pouch), 200 gm": {
+    "code": "MOZ0024",
+    "name": "MOZZARELLA SHREDDED 200GM"
+  },
+  "bh-milky mist diced cheese (mozzarella & cheddar blend)(packet), 200 gm": {
+    "code": "MOZ0026",
+    "name": "MOZZARELLA DICED BLEND 200GM"
+  },
+  "bh-milky mist - duet capella bar butterscotch & vanilla ice cream stick (pouch), 80 ml": {
+    "code": "ICDUST001",
+    "name": "DUET CAPELLA BAR - 80ML (BUTTER SCOTCH AND VANILLA)"
+  },
+  "bh-milky mist - duet capella bar chocolate & vanilla ice cream stick (pouch), 80 ml": {
+    "code": "ICDUST002",
+    "name": "DUET CAPELLA BAR - 80ML(CHOCOLATE AND VANILLA)"
+  },
+  "bh-milky mist - creamy butter scotch ice cream tub, 1 l": {
+    "code": "ICBSOV001",
+    "name": "BUTTER SCOTCH 1L"
+  },
+  "milky mist cooking butter unsalted": {
+    "code": "COB0001",
+    "name": "COOKING BUTTER 100GM"
+  },
+  "milky mist table butter": {
+    "code": "TAB0001",
+    "name": "TABLE BUTTER 100GM"
+  },
+  "milky mist butter chiplet": {
+    "code": "TAB0007",
+    "name": "BUTTER CHIPLET SP (10*10g=100g)"
+  },
+  "milky mist table butter tub": {
+    "code": "TAB0023",
+    "name": "TABLE BUTTER TUB 200GM"
+  },
+  "milky mist cheese- slices": {
+    "code": "CSE0001",
+    "name": "CHEESE SLICE 200GM"
+  },
+  "milky mist cheese- cubes": {
+    "code": "CCS0002",
+    "name": "CHEESE CUBES 200GM"
+  },
+  "milky mist processed cheese- block": {
+    "code": "CSB0002",
+    "name": "CHEESE BLOCK 200GM"
+  },
+  "milky mist high protein cheddar cheese": {
+    "code": "CHE0012",
+    "name": "HIGH PROTEIN CHEDDAR CHEESE 200GM"
+  },
+  "milky mist cream cheese spread- tub": {
+    "code": "CCM0003",
+    "name": "CREAM CHEESE 200GM"
+  },
+  "milky mist curd pouch - 1 pack (400 g)": {
+    "code": "PCD0010",
+    "name": "POUCH CURD 400GM"
+  },
+  "milky mist set curd tub": {
+    "code": "SCD0006",
+    "name": "SET CURD 1KG (BUCKET)"
+  },
+  "milky mist plain curd cup": {
+    "code": "SCD0005",
+    "name": "SET CURD 400GM"
+  },
+  "milky mist curd pouch - 1 pack (200 g)": {
+    "code": "PCD0001",
+    "name": "POUCH CURD 200GM"
+  },
+  "milky mist probiotic curd cup": {
+    "code": "SCD0013",
+    "name": "PROBOTIC CURD 400GM"
+  },
+  "milky mist high protein paneer": {
+    "code": "PAN0032",
+    "name": "HIGH PROTEIN PANEER 200GM"
+  },
+  "milky mist paneer": {
+    "code": "PAN0002",
+    "name": "PANEER 500GM"
+  },
+  "milky mist fruit yogurt strawberry": {
+    "code": "FYS0001",
+    "name": "YOGHURT STRAWBERRY 100GM"
+  },
+  "milky mist greek yogurt": {
+    "code": "GRY0001",
+    "name": "GREEK YOGHURT 100GM"
+  },
+  "milky mist mango shrikhand": {
+    "code": "SHM0002",
+    "name": "SHRIKHAND MANGO 100GM"
+  },
+  "milky mist fruit yogurt mango": {
+    "code": "FYM0001",
+    "name": "YOGHURT MANGO 100GM"
+  },
+  "milky mist fruit yogurt blueberry": {
+    "code": "FYB0001",
+    "name": "YOGHURT BLUEBERRY 100GM"
+  },
+  "milky mist skyr": {
+    "code": "SKYR0001",
+    "name": "SKYR 100GM"
+  },
+  "milky mist mishti doi cup": {
+    "code": "MID0002",
+    "name": "MISHTI DOI 100GM"
+  },
+  "milky mist briyas tofu paneer": {
+    "code": "PANTF01",
+    "name": "TOFU PANEER 200GM"
+  },
+  "milky mist pure cream": {
+    "code": "CRE0010",
+    "name": "UHT CREAM 250ML"
+  },
+  "milky mist skyr blueberry yogurt": {
+    "code": "SKYR0009",
+    "name": "SKYR BLUEBERRY - 225 GM"
+  },
+  "milky mist probiotic curd tub": {
+    "code": "SCD0019",
+    "name": "PRO BIOTIC CURD 1 KG"
+  },
+  "milky mist greek yogurt blueberry": {
+    "code": "GRY0008",
+    "name": "GREEK YOGHURT BLUEBERRY 100GM"
+  },
+  "milky mist mozzarella diced pizza cheese": {
+    "code": "MOZ0025",
+    "name": "MOZZARELLA DICED 200GM"
+  },
+  "milky mist shredded mozzarella pizza cheese": {
+    "code": "MOZ0024",
+    "name": "MOZZARELLA SHREDDED 200GM"
+  },
+  "milky mist khova mawa": {
+    "code": "KHO0001",
+    "name": "KHOVA 200GM"
+  },
+  "milky mist greek yogurt cereals": {
+    "code": "GRY0004",
+    "name": "GREEK YOGHURT -CEREALS 100GM"
+  },
+  "milky mist fruit yogurt peach": {
+    "code": "FYP0001",
+    "name": "YOGHURT PEACH 100GM"
+  },
+  "milky mist elaichi shrikhand": {
+    "code": "SHE0002",
+    "name": "SHRIKHAND ELLACHI 100GM"
+  },
+  "milky mist plain cheese spread": {
+    "code": "CSN0001",
+    "name": "CHEESE SPREAD NATURAL 200GM"
+  },
+  "milky mist paneer - 1 pack (1 kg)": {
+    "code": "PAN0001",
+    "name": "PANEER 1KG"
+  },
+  "milky mist honey & fig yogurt": {
+    "code": "GRY0005",
+    "name": "GREEK YOGHURT -HONEY AND FIG 100GM"
+  },
+  "milky mist mozzarella pizza cheese": {
+    "code": "MOZ0001",
+    "name": "MOZZARELLA CHEESE 200GM"
+  },
+  "milky mist lactose free milk": {
+    "code": "MKP0018",
+    "name": "LACTOSE FREE TONED MILK 250ML"
+  },
+  "milky mist toned milk": {
+    "code": "MKP0014",
+    "name": "UHT TONED MILK - 1LTR (MMD)"
+  },
+  "milky mist sweetened condensed milk | smooth & delicious - 1 pc (200 g)": {
+    "code": "SCM0001",
+    "name": "SCM 200GM"
+  },
+  "milky mist sweetened condensed milk | smooth & delicious - 1 pc (400 g)": {
+    "code": "SCM0003",
+    "name": "SCM 395GM"
+  },
+  "milky mist chocolate cone | ice cream cone - 1 pc (120 ml or 110 ml)": {
+    "code": "ICCHCO005",
+    "name": "CHOCOLATE 120 ML"
+  },
+  "milky mist badam pista ice cream cone - 1 pc (110 ml)": {
+    "code": "ICPBCO003",
+    "name": "BADAM PISTA 120 ML"
+  },
+  "milky mist banana caramel cone | creamy & sweet - 1 pc (90 ml)": {
+    "code": "ICBACO001",
+    "name": "BANANA CARAMEL 90 ML"
+  },
+  "milky mist round sandwich chocolate - 1 pc (80 ml)": {
+    "code": "ICCHSW003",
+    "name": "RND. SANDWICH - CHOCOLATE 80ML"
+  },
+  "milky mist alphonso mango delight ice cream tub - 1 pack (500 ml)": {
+    "code": "ICMAFT001",
+    "name": "MANGO 500ML TUB"
+  },
+  "milky mist almond choco bar - 1 pc (60 ml)": {
+    "code": "ICCAST001",
+    "name": "CHOCO BAR - ALMOND 60ML"
+  },
+  "milky mist high protein paneer - 1 pack (500 g)": {
+    "code": "PAN0040",
+    "name": "HIGH PROTEIN PANEER 500GM"
+  },
+  "milky mist greek yogurt blueberry - 1 pc (225 g)": {
+    "code": "GRY0010",
+    "name": "GREEK YOGHURT BLUEBERRY 225GM"
+  },
+  "milky mist shredded mozzarella pizza cheese - 1 pack (500 g)": {
+    "code": "MOZ0005",
+    "name": "MOZZARELLA SHREDDED 500GM"
+  },
+  "asal batter - 1 pack (1 kg)": {
+    "code": "BAT0001",
+    "name": "BATTER 1KG"
+  },
+  "asal malabar parota - 1 pack (450 g)": {
+    "code": "PAR0001",
+    "name": "MALABAR PAROTA"
+  },
+  "asal red rice idly & dosa batter - 1 pack (1 kg)": {
+    "code": "BAT0004",
+    "name": "RED RICE BATTER-1 KG"
+  },
+  "milky mist pure cream (pack of 32) pa - 1 pc": {
+    "code": "CRE0010",
+    "name": "Milky Mist Pure Cream (Pack of 32) PA - 1 pc"
+  },
+  "bh-milky mist dulce de leche ice cream tub - 500 ml": {
+    "code": "ICLIFT001",
+    "name": "DULCE DE LECHE 500ML TUB"
+  },
+  "bh-milky mist black currant splash ice cream tub - 500 ml": {
+    "code": "ICBCFT001",
+    "name": "BLACK CURRANT 500 ML TUB"
+  },
+  "bh-milky mist alphonso mango delight ice cream tub - 500 ml": {
+    "code": "ICMAFT001",
+    "name": "MANGO 500ML TUB"
+  },
+  "bh-milky mist tender coconut ice cream tub - 1 ltr": {
+    "code": "ICTCSQ001",
+    "name": "TENDER COCONUT 1L"
+  },
+  "bh-milky mist - french vanilla ice cream tub, 1 l": {
+    "code": "ICVAOV001",
+    "name": "VANILLA 1L"
+  },
+  "bh-milky mist - chocolate ice cream cone, 110 ml": {
+    "code": "ICCHCO005",
+    "name": "CHOCOLATE 120 ML"
+  },
+  "milky mist double toned milk": {
+    "code": "MKP0013",
+    "name": "UHT DOUBLE TONED MILK-1 LTR (MMD)"
+  },
+  "milky mist ghee pure | jar - 1 pc (200 ml)": {
+    "code": "GHJ0003",
+    "name": "GHEE 200ML (PETJAR)"
+  },
+  "milky mist ghee | pouch - 1 pack (500 ml)": {
+    "code": "GHP0004",
+    "name": "GHEE 500ML (POUCH)"
+  },
+  "milky mist cow ghee | pouch - 1 pack (1 l)": {
+    "code": "GHP0005",
+    "name": "GHEE 1 L (PILLOW POUCH)"
+  },
+  "milky mist double toned milk(pack)": {
+    "code": "MKP0013",
+    "name": "DTM UHT MILK 1 LTR"
+  },
+  "milky mist sweetened condensed milk(tin)": {
+    "code": "SCM0001",
+    "name": "SCM 200GM"
+  },
+  "milky mist cheese slices(pack)": {
+    "code": "CSE0001",
+    "name": "CHEESE SLICE 200GM"
+  },
+  "milky mist dairy whitener": {
+    "code": "DWR0003",
+    "name": "DAIRY WHITNER 500 GM"
+  },
+  "milky mist cow ghee | pet jar - 1 pc (1 l)": {
+    "code": "GHJ0005",
+    "name": "GHEE 1LTR (PET JAR)"
+  },
+  "milky mist agmark ghee | jar - 1 pc (500 ml)": {
+    "code": "GHJ0004",
+    "name": "GHEE 500ML (PET JAR)"
+  },
+  "milky mist capella bar duet | chocolate & vanilla - 1 pc (80 ml)": {
+    "code": "ICDUST002",
+    "name": "DUET CAPELLA BAR - 80ML(CHOCOLATE AND VANILLA)"
+  },
+  "milky mist badam & pista shrikhand(cup)": {
+    "code": "SHB0004",
+    "name": "SHRIKHAND BADAM PISTA 100GM"
+  },
+  "milky mist uht sterilized lactose free toned milk(pack)": {
+    "code": "MKP0018",
+    "name": "LACTOSE FREE TONED MILK 250ML"
+  },
+  "milky mist cow ghee(jar)": {
+    "code": "GHJ0003",
+    "name": "GHEE 200ML (PETJAR)"
+  },
+  "milky mist fresh cream(pack)": {
+    "code": "CRE0010",
+    "name": "UHT CREAM 250ML"
+  },
+  "milky mist mango shrikhand(cup)": {
+    "code": "SHM0002",
+    "name": "SHRIKHAND MANGO 100GM"
+  },
+  "milky mist cooking unsalted butter(pouch)": {
+    "code": "COB0002",
+    "name": "COOKING BUTTER 200GM"
+  },
+  "milky mist elaichi shrikhand(cup)": {
+    "code": "SHE0002",
+    "name": "SHRIKHAND ELLACHI 100GM"
+  },
+  "milky mist cow ghee(pouch)": {
+    "code": "GHP0005",
+    "name": "GHEE 1 L (PILLOW POUCH)"
+  },
+  "milky mist cheese blend diced, 200gm": {
+    "code": "MOZ0026",
+    "name": "MOZZARELLA DICED BLEND 200GM"
+  },
+  "milky mist capella single origin chocolate - camer": {
+    "code": "CHSO003",
+    "name": "SINGLE ORIGIN - CAMR 125GM"
+  },
+  "milky mist double toned milk uht pouch, 500 ml": {
+    "code": "MKP0015",
+    "name": "DTM UHT MILK 500 ML"
+  },
+  "milky mist milk shake vanilla tetra pack, 170 ml.": {
+    "code": "MSV0004",
+    "name": "UHT MILKSHAKE VANILLA 170ML (MMD)"
+  },
+  "milky mist milk shake strawberry tetra pack, 170 m": {
+    "code": "MSS0003",
+    "name": "UHT MILKSHAKE STRAWBERRY 170ML (MMD)"
+  },
+  "milky mist milk shake chocolate tetra pack , 220 m": {
+    "code": "MSC0006",
+    "name": "UHT MILKSHAKE CHOCOLATE 170ML (MMD)"
+  },
+  "milky mist uht toned milk, 135ml": {
+    "code": "MKP0022",
+    "name": "TM UHT MILK 135 ML"
+  },
+  "milky mist capella dark chocolate 55% hazelnut - 4": {
+    "code": "CHDC003",
+    "name": "DARK CHOCOLATE 55 PER HAZELNUT - 40GM"
+  },
+  "milky mist fresh malai paneer cubes": {
+    "code": "PAN0008",
+    "name": "PANEER CUBES FROZEN 200GM"
+  },
+  "milky mist capella milk chocolate classic - 1 pack (80 g)": {
+    "code": "CHMC004",
+    "name": "MILK CHOCOLATE CLASSIC - 80GM"
+  },
+  "milky mist capella dark chocolate 55 per fruit and nut - 1 pack (125 g)": {
+    "code": "CHDC005",
+    "name": "DARK CHOCOLATE FRUIT AND NUT - 125GM"
+  },
+  "milky mist capella dark chocolate 70 per fruit and nut - 1 pack (80 g)": {
+    "code": "CHDC007",
+    "name": "DARK CHOCOLATE 70 PER FRUIT AND NUT - 80GM"
+  },
+  "milky mist capella dark chocolate 70 per hazelnut - 1 pack (80 g)": {
+    "code": "CHDC008",
+    "name": "DARK CHOCOLATE 70 PER HAZELNUT - 80GM"
+  },
+  "milky mist capella dark chocolate 70 per classic - 1 pack (80 g)": {
+    "code": "CHDC006",
+    "name": "DARK CHOCOLATE 70 PER CLASSIC - 80GM"
+  },
+  "milky mist capella dark chocolate 55 per classic - 1 pack (40 g)": {
+    "code": "CHDC001",
+    "name": "DARK CHOCOLATE 55 PER CLASSIC - 40GM"
+  },
+  "milky mist plain curd cup - 1 pc (200 g)": {
+    "code": "SCD0004",
+    "name": "SET CURD 200GM"
+  },
+  "milky mist probiotic curd cup - 1 pc (200 g)": {
+    "code": "SCD0012",
+    "name": "PROBOTIC CURD 200GM"
+  },
+  "milky mist toned milk(pack)": {
+    "code": "MKP0014",
+    "name": "TM UHT MILK 1 LTR"
+  },
+  "milky mist cheese cubes(pack)": {
+    "code": "CCS0002",
+    "name": "CHEESE CUBES 200GM"
+  },
+  "milky mist pizza cheese mozzarella 1.0 kg": {
+    "code": "MOZ0009",
+    "name": "MOZZARELLA CHEESE 1KG (TUBE)"
+  },
+  "milky mist table salted butter(pouch)": {
+    "code": "TAB0005",
+    "name": "TABLE BUTTER 200GM"
+  },
+  "milky mist cheddar cheese block(pack)": {
+    "code": "CHE0001",
+    "name": "CHEDDAR CHEESE 200GM"
+  },
+  "milky mist chiplet salted butter(pouch)": {
+    "code": "TAB0007",
+    "name": "BUTTER CHIPLET SP (10*10g=100g)"
+  },
+  "milky mist cooking butter unsalted - 1 pack (500 g)": {
+    "code": "COB0003",
+    "name": "COOKING BUTTER 500GM"
+  },
+  "milky mist greek yogurt - 1 pc (225 g)": {
+    "code": "GRY0006",
+    "name": "GREEK YOGHURT 225GM"
+  },
+  "milky mist greek yogurt - 1 pc (700 g)": {
+    "code": "GRY0009",
+    "name": "GREEK YOGHURT - 700gm"
+  },
+  "milky mist skyr - 1 pc (700 g)": {
+    "code": "SKYR0007",
+    "name": "SKYR 700GM"
+  },
+  "milky mist skyr - 1 pc (225 g)": {
+    "code": "SKYR0005",
+    "name": "SKYR 225GM"
+  },
+  "milky mist skyr blueberry yogurt - 1 pack (100 g)": {
+    "code": "SKYR0008",
+    "name": "SKYR BLUEBERRY - 100 GM"
+  },
+  "milky mist dulce de leche tub | smooth & sweet - 1 pack (500 ml)": {
+    "code": "ICLIFT001",
+    "name": "DULCE DE LECHE 500ML TUB"
+  },
+  "milky mist strawberry milkshake 170.0 ml": {
+    "code": "MSS0003",
+    "name": "UHT MILKSHAKE STRAWBERRY 170ML (MMD)"
+  },
+  "milky mist vanilla milkshake 170.0 ml": {
+    "code": "MSV0004",
+    "name": "UHT MILKSHAKE VANILLA 170ML (MMD)"
+  },
+  "milky mist chocolate milkshake 170.0 ml": {
+    "code": "MSC0006",
+    "name": "UHT MILKSHAKE CHOCOLATE 170ML (MMD)"
+  },
+  "bh-milky mist - cassata ice cream, 150 ml": {
+    "code": "ICCASL001",
+    "name": "CASSATA 150ML"
+  },
+  "milky mist capella bar duet | butterscotch & vanilla - 1 pc (80 ml)": {
+    "code": "ICDUST001",
+    "name": "DUET CAPELLA BAR - 80ML (BUTTER SCOTCH AND VANILLA)"
+  },
+  "milky mist milk chocolate hazelnut 40.0 g": {
+    "code": "CHMC003",
+    "name": "MILK CHOCOLATE HAZELNUT - 40GM"
+  },
+  "milky mist skyr-high-protein-plain-yogurt-probiotic 100 g": {
+    "code": "SKYR0001",
+    "name": "SKYR HIGH PROTEIN PLAIN YOGHURT 100GM"
+  },
+  "milky mist farm-fresh-curddahi 200 g cup": {
+    "code": "SCD0004",
+    "name": "SET CURD 200GM"
+  },
+  "milky mist probiotic-curd 1 kg": {
+    "code": "SCD0019",
+    "name": "PROBIOTIC CURD 1 KG"
+  },
+  "milky mist fruit-yoghurt-strawberry 100 g": {
+    "code": "FYS0001",
+    "name": "YOGHURT STRAWBERRY 100GM"
+  },
+  "milky mist curd 400 g pouch": {
+    "code": "PCD0010",
+    "name": "POUCH CURD 400GM"
+  },
+  "milky mist cheddar-cheese 200 g pouch": {
+    "code": "CHE0001",
+    "name": "CHEDDAR CHEESE 200GM"
+  },
+  "milky mist cooking-butter-unsalted 200 g carton": {
+    "code": "COB0002",
+    "name": "COOKING BUTTER 200GM"
+  },
+  "milky mist paneer 500 g pouch": {
+    "code": "PAN0002",
+    "name": "PANEER 500GM"
+  },
+  "milky mist blueberry-fruit-yogurt 700 g tub": {
+    "code": "FYB0007",
+    "name": "YOGURT BLUEBERRY 700GM"
+  },
+  "milky mist fruit-yoghurt-peach 100 g": {
+    "code": "FYP0001",
+    "name": "YOGHURT PEACH 100 GM"
+  },
+  "milky mist toned-milk 1 l": {
+    "code": "MKP0014",
+    "name": "UHT TONED MILK - 1LTR (MMD)"
+  },
+  "milky mist probiotic-curd 200 g cup": {
+    "code": "SCD0012",
+    "name": "PROBIOTIC CURD 200GM"
+  },
+  "milky mist mishti-doi 100 g cup": {
+    "code": "MID0002",
+    "name": "MISHTI DOI 100GM"
+  },
+  "milky mist greek-yogurt 100 g": {
+    "code": "GRY0001",
+    "name": "GREEK YOGHURT - 100 GM"
+  },
+  "milky mist paneer 200 g pouch": {
+    "code": "PAN0003",
+    "name": "PANEER 200GM"
+  },
+  "milky mist fruit-yoghurt-blueberry 100 g": {
+    "code": "FYB0001",
+    "name": "YOGHURT BLUEBERRY 100GM"
+  },
+  "milky mist probiotic-curd 400 g cup": {
+    "code": "SCD0013",
+    "name": "PROBIOTIC CURD 400GM"
+  },
+  "milky mist fruit-yoghurt-mango 100 g": {
+    "code": "FYM0001",
+    "name": "YOGHURT MANGO 100GM"
+  },
+  "milky mist lactose-free-toned-milk-uht-sterilized 250 ml": {
+    "code": "MKP0018",
+    "name": "UHT LACTOSE FREE TONED MILK - 250ML (MMD)"
+  },
+  "milky mist lassi-rose 200 ml": {
+    "code": "LRS0003",
+    "name": "UHT LASSI ROSE 200ML (MMD)"
+  },
+  "milky mist skyr-high-protein-plain-yogurt-probiotic 225 g": {
+    "code": "SKYR0005",
+    "name": "SKYR HIGH PROTEIN PLAIN YOGHURT 250GM"
+  },
+  "milky mist farm-fresh-curddahi 400 g cup": {
+    "code": "SCD0005",
+    "name": "SET CURD 400GM"
+  },
+  "milky mist paneer 1 kg pouch": {
+    "code": "PAN0001",
+    "name": "PANEER 1KG"
+  },
+  "milky mist strawberry-fruit-yogurt 700 g tub": {
+    "code": "FYS0007",
+    "name": "YOGURT STRAWBERRY 700GM"
+  },
+  "milky mist farm-fresh-curddahi 1 kg tub": {
+    "code": "SCD0006",
+    "name": "SET CURD 1KG (BUCKET)"
+  },
+  "milky mist fresh-cream 250 ml": {
+    "code": "CRE0010",
+    "name": "UHT CREAM 250ML"
+  },
+  "milky mist mishti-doi 200 g cup": {
+    "code": "MID0007",
+    "name": "MISHTI DOI 200GM"
+  },
+  "milky mist curd 1 kg pouch": {
+    "code": "PCD0003",
+    "name": "POUCH CURD 1KG"
+  },
+  "milky mist blueberry-greek-yogurt 100 g cup": {
+    "code": "GRY0008",
+    "name": "GREEK YOGHURT BLUEBERRY - 100 GM"
+  },
+  "milky mist farm-fresh-curddahi 2 kg tub": {
+    "code": "SCD0016",
+    "name": "SET CURD 2KG (BUCKET)"
+  },
+  "milky mist khova-unsweetened 200 g pouch": {
+    "code": "KHO0001",
+    "name": "KHOVA 200GM"
+  },
+  "milky mist high-protein-low-fat-paneer 200 g": {
+    "code": "PAN0032",
+    "name": "HP PANEER 200GM"
+  },
+  "milky mist skyr-yogurt 700 g tub": {
+    "code": "SKYR0007",
+    "name": "SKYR 700GM"
+  },
+  "milky mist natural-greek-yoghurt 225 g": {
+    "code": "GRY0006",
+    "name": "GREEK YOGHURT-225 GM"
+  },
+  "milky mist greek-yogurt 700 g tub": {
+    "code": "GRY0009",
+    "name": "GREEK YOGHURT 700GM"
+  },
+  "milky mist asal-half-cooked-methi-chapati 200 g pouch (6 pcs)": {
+    "code": "CHA0005",
+    "name": "Milky Mist asal-half-cooked-methi-chapati 200 g Pouch (6 pcs)"
+  },
+  "milky mist honey-fig-greek-yogurt 100 g": {
+    "code": "GRY0005",
+    "name": "GREEK YOGHURT HONEY AND FIG - 100GM"
+  },
+  "milky mist cream-cheese 200 g": {
+    "code": "CCM0003",
+    "name": "CREAM CHEESE 200GM"
+  },
+  "milky mist processed-cheese-cubes 200 g carton (10x20 g)": {
+    "code": "CCS0002",
+    "name": "CHEESE CUBES 200GM"
+  },
+  "milky mist cream-cheese 1 kg": {
+    "code": "CCM0004",
+    "name": "CREAM CHEESE 1KG"
+  },
+  "milky mist cream-uht-sterilized-low-fat-dairy-25-milk-fat 1 l": {
+    "code": "CRE0009",
+    "name": "UHT CREAM 1 LTR"
+  },
+  "milky mist strawberry-milkshake 220 ml": {
+    "code": "MSS0002",
+    "name": "UHT MILKSHAKE STRAWBERRY 220ML (MMD)"
+  },
+  "milky mist cereals-greek-yogurt 100 g": {
+    "code": "GRY0004",
+    "name": "GREEK YOGHURT CEREALS-100 GM"
+  },
+  "milky mist pasteurised-table-butter-chiplet 100 g (10x10 g each)": {
+    "code": "TAB0007",
+    "name": "BUTTER CHIPLET SP (10*10G=100G)"
+  },
+  "milky mist cream-cheese 400 g": {
+    "code": "CCM0002",
+    "name": "CREAM CHEESE 400GM"
+  },
+  "milky mist pizza-cheese-mozzarella-diced 200 g pouch": {
+    "code": "MOZ0025",
+    "name": "MOZZARELLA DICED 200GM"
+  },
+  "milky mist french-vanilla-ice-cream 100 ml cup": {
+    "code": "ICVACU001",
+    "name": "FRENCH VANILLA - CUPS - 100ML"
+  },
+  "milky mist black-current-splash-ice-cream 500 ml": {
+    "code": "ICBCFT001",
+    "name": "BLACK CURRANT SPLASH - FUNDAE TUBS - 500ML"
+  },
+  "milky mist pista-badam-ice-cream-cone 90 ml": {
+    "code": "ICPBCO001",
+    "name": "PISTA BADAM CONE - 90ML"
+  },
+  "milky mist chocolate-capella-cone-ice-cream 120 ml": {
+    "code": "ICCHCO005",
+    "name": "CHOCOLATE CONE - 120ML"
+  },
+  "milky mist almond-ice-cream-capella-bar 60 ml": {
+    "code": "ICCAST001",
+    "name": "CAPELLA ALMOND 60ML"
+  },
+  "milky mist chocolate-sandwich-ice-cream 80 ml": {
+    "code": "ICCHSW003",
+    "name": "CHOCOLATE SANDWICH ROUND - 80ML"
+  },
+  "milky mist majestic-roasted-almond-ice-cream 500 ml": {
+    "code": "ICRSFT001",
+    "name": "MAJESTIC ROASTED ALMOND - FUNDAE TUBS - 500ML"
+  },
+  "milky mist cookies-o-cream-ice-cream 500 ml": {
+    "code": "ICCCFT001",
+    "name": "COOKIES O CREAMIE - FUNDAE TUBS - 500ML"
+  },
+  "milky mist italian-chocolate-ice-cream 1 l tub": {
+    "code": "ICCHOV001",
+    "name": "ITALIAN CHOCOLATE - OVAL - 1LTR"
+  },
+  "milky mist cheese-slices 100 g pouch (5 slices)": {
+    "code": "CSE0004",
+    "name": "CHEESE SLICE 100GM"
+  },
+  "milky mist mango-frosty-fusion-ice-cream 1 l tub": {
+    "code": "ICMASQ001",
+    "name": "MANGO - FROSTY FUSION- SQUARE - 1LTR"
+  },
+  "milky mist cow-ghee 1 l pet jar": {
+    "code": "GHJ0005",
+    "name": "GHEE 1LTR (PET JAR)"
+  },
+  "milky mist cheese-slices 200 g pouch": {
+    "code": "CSE0001",
+    "name": "CHEESE SLICE 200GM"
+  },
+  "milky mist prime-strawberry-ice-cream 1 l tub": {
+    "code": "ICSBOV001",
+    "name": "PRIME STRAWBERRY - OVAL - 1LTR"
+  },
+  "milky mist french-vanilla-ice-cream 1 l tub": {
+    "code": "ICVAOV001",
+    "name": "FRENCH VANILLA - OVAL - 1LTR"
+  },
+  "milky mist shrikhand-mango 400 g": {
+    "code": "SHM0001",
+    "name": "SHRIKHAND MANGO 400GM"
+  },
+  "milky mist vanilla-milkshake 1 l": {
+    "code": "MSV0003",
+    "name": "UHT MILKSHAKE VANILLA 1LTR (MMD)"
+  },
+  "milky mist pasteurised-table-butter-salted 500 g carton": {
+    "code": "TAB0002",
+    "name": "TABLE BUTTER 500GM"
+  },
+  "milky mist creamy-butterscotch-ice-cream 1 l tub": {
+    "code": "ICBSOV001",
+    "name": "BUTTER SCOTCH 1LIT"
+  },
+  "milky mist cheese-blend-diced-mozzarella-cheddar-cheese 200 g": {
+    "code": "MOZ0026",
+    "name": "MOZZARELLA DICED BLEND 200GM"
+  },
+  "milky mist double-toned-milk 1 l": {
+    "code": "MKP0013",
+    "name": "UHT DOUBLE TONED MILK-1 LTR (MMD)"
+  },
+  "milky mist salted-table-butter 200 g tub": {
+    "code": "TAB0023",
+    "name": "TABLE BUTTER 200GM(TUB)"
+  },
+  "milky mist mango-fruit-yogurt 700 g tub": {
+    "code": "FYM0001",
+    "name": "YOGHURT MANGO 100GM"
+  },
+  "milky mist cheese-slices 480 g pouch": {
+    "code": "CSE0005",
+    "name": "CHEESE SLICE 480GM"
+  },
+  "milky mist chocolate-vanilla-capella-duet-bar 80 ml": {
+    "code": "ICDUST002",
+    "name": "DUET CAPELLA BAR -CHOCOLATE AND VANILLA - 80ML"
+  },
+  "milky mist shrikhand-elachi 400 g cup": {
+    "code": "SHE0001",
+    "name": "SHRIKHAND ELLACHI 400GM"
+  },
+  "milky mist butterscotch-vanilla-capella-duet-bar 80 ml": {
+    "code": "ICDUST001",
+    "name": "DUET CAPELLA BAR - BUTTER SCOTCH AND VANILLA - 80ML"
+  },
+  "milky mist vanilla-sandwich-ice-cream 80 ml": {
+    "code": "ICVASW005",
+    "name": "VANILLA SANDWICH ROUND - 80ML"
+  },
+  "milky mist pizza-cheese-mozzarella-shredded 200 g pouch": {
+    "code": "MOZ0024",
+    "name": "MOZZARELLA SHREDDED 200GM"
+  },
+  "milky mist dulce-de-leche-ice-cream 500 ml": {
+    "code": "ICLIFT001",
+    "name": "DULCE DE LECHE - FUNDAE TUBS - 500ML"
+  },
+  "milky mist sweetened-condensed-milk 395 g": {
+    "code": "SCM0003",
+    "name": "SWEETEND CONDENSED MILK - 395GM"
+  },
+  "milky mist cooking-butter-unsalted 500 g carton": {
+    "code": "COB0003",
+    "name": "COOKING BUTTER 500GM"
+  },
+  "milky mist banana-caramel-ice-cream-capella-cone 90 ml": {
+    "code": "ICBACO001",
+    "name": "BANANA CARAMEL CAPELLA CONE - 90ML"
+  },
+  "milky mist pizza-mozzarella-cheese 1 kg pouch": {
+    "code": "MOZ0002",
+    "name": "MOZZARELLA CHEESE 1KG"
+  },
+  "milky mist pepper-cheese-spread 200 g cup": {
+    "code": "CSP0001",
+    "name": "CHEESE SPREAD PEPPER 200GM"
+  },
+  "asal idly-dosa-batter 1 kg": {
+    "code": "BAT0001",
+    "name": "IDLY & DOSA BATTER 1KG"
+  },
+  "milky mist mango-greek-yogurt-7-g-protein 100 g cup": {
+    "code": "GRY0011",
+    "name": "Milky Mist mango-greek-yogurt-7-g-protein 100 g Cup"
+  },
+  "milky mist skyr-blueberry-icelandic-yogurt-9-g-protein 100 g cup": {
+    "code": "SKYR0008",
+    "name": "Milky Mist skyr-blueberry-icelandic-yogurt-9-g-protein 100 g Cup"
+  },
+  "asal wheat-chapathi-soft-tasty-highly-nutritious-just-heat 200 g": {
+    "code": "CHA0001",
+    "name": "CHAPATHI 200GM"
+  },
+  "milky mist skyr-blueberry-icelandic-yogurt-20-g-protein 225 g cup": {
+    "code": "SKYR0009",
+    "name": "Milky Mist skyr-blueberry-icelandic-yogurt-20-g-protein 225 g Cup"
+  },
+  "milky mist blueberry-greek-yogurt 225 g cup": {
+    "code": "GRY0010",
+    "name": "GREEK YOGURT BLUEBERRY 225GM"
+  },
+  "asal whole-wheat-parota-soft-delicious-ready-to-cook 450 g": {
+    "code": "PAR0001",
+    "name": "MALABAR PAROTA 490 GM"
+  },
+  "asal malabar-parota 450 g": {
+    "code": "PAR0004",
+    "name": "WHEAT PAROTA 450GM"
+  },
+  "milky mist italian-chocolate-delight-ice-cream 750 ml": {
+    "code": "ICCHFP002",
+    "name": "ITALIAN CHOCOLATE DELIGHT - FAMILY PACK - 700ML"
+  },
+  "milky mist french-vanilla-ice-cream 750 ml": {
+    "code": "ICVAFP002",
+    "name": "Milky Mist french-vanilla-ice-cream 750 ml"
+  },
+  "milky mist high-protein-paneer 500 g": {
+    "code": "PAN0040",
+    "name": "HP PANEER 500GM"
+  },
+  "milky mist asal-red-rice-idly-dosa-batter 1 kg pouch": {
+    "code": "BAT0004",
+    "name": "Milky Mist asal-red-rice-idly-dosa-batter 1 kg Pouch"
+  },
+  "milky mist prime-strawberry-ice-cream 750 ml": {
+    "code": "ICSBFP002",
+    "name": "PRIME STRAWBERRY - 700ML"
+  },
+  "milky mist mango-pulpy-delight-ice-cream 750 ml": {
+    "code": "ICMAFP002",
+    "name": "MANGO PULPY DELIGHT - 700ML"
+  },
+  "milky mist creamy-butterscotch-ice-cream 750 ml": {
+    "code": "ICBSFP002",
+    "name": "CREAMY BUTTER SCOTCH - FAMILY PACK - 700ML"
+  },
+  "milky mist frosty-cookies-o-creamie-ice-cream 750 ml": {
+    "code": "ICCAST001",
+    "name": "CAPELLA BAR VANILLA - 60ML"
+  },
+  "milky mist sweetened-condensed-milk 200 g": {
+    "code": "SCM0001",
+    "name": "SWEETEND CONDENSED MILK - 200GM"
+  },
+  "milky mist cow-ghee 200 ml pet jar": {
+    "code": "GHJ0003",
+    "name": "GHEE 200ML (PETJAR)"
+  },
+  "milky mist capella-cameroon-single-origin-55-dark-chocolate 125 g": {
+    "code": "CHSO003",
+    "name": "SINGLE ORIGIN - CAMR 125GM"
+  },
+  "milky mist shrikhand-mango 100 g cup": {
+    "code": "SHM0002",
+    "name": "SHRIKHAND MANGO 100GM"
+  },
+  "milky mist cow-ghee 475 ml": {
+    "code": "GHJ0019",
+    "name": "GHEE 475ml GLASS JAR"
+  },
+  "milky mist mango-milkshake 1 l": {
+    "code": "MSM0001",
+    "name": "UHT MILKSHAKE MANGO 1LTR (MMD)"
+  },
+  "milky mist lassi-mango 200 ml": {
+    "code": "LSM0002",
+    "name": "UHT LASSI MANGO 200ML (MMD)"
+  },
+  "milky mist chocolate-milkshake 220 ml": {
+    "code": "MSC0002",
+    "name": "UHT MILKSHAKE CHOCOLATE 220ML (MMD)"
+  },
+  "milky mist garlic-cheese-spread 180 g cup": {
+    "code": "CSG0001",
+    "name": "CHEESE SPREAD GARLIC 200GM"
+  },
+  "milky mist cheese-block 200 g carton": {
+    "code": "CSB0002",
+    "name": "CHEESE BLOCK 200GM"
+  },
+  "milky mist cow-ghee 500 ml pet jar": {
+    "code": "GHJ0004",
+    "name": "GHEE 500ML (PET JAR)"
+  },
+  "milky mist pizza-mozzarella-cheese 200 g pouch": {
+    "code": "MOZ0001",
+    "name": "MOZZARELLA CHEESE 200GM"
+  },
+  "milky mist shrikhand-elachi 100 g cup": {
+    "code": "SHE0002",
+    "name": "SHRIKHAND ELLACHI 100GM"
+  },
+  "milky mist high-protein-cheddar-cheese 200 g": {
+    "code": "CHE0012",
+    "name": "HP CHEDDAR CHEESE 200GM"
+  },
+  "asal idly-dosa-batter 2 kg": {
+    "code": "BAT0002",
+    "name": "IDLY & DOSA BATTER 2KG"
+  },
+  "asal coin-parota-half-cooked-soft-delicious-ready-to-cook 180 g": {
+    "code": "PAR0002",
+    "name": "COIN PAROTA 150GM"
+  },
+  "milky mist spiced-butter-milk 200 ml": {
+    "code": "BTM0007",
+    "name": "UHT SPICED BUTTER MILK - 200ML (MMD)"
+  },
+  "milky mist cooking-butter-unsalted 100 g": {
+    "code": "COB0001",
+    "name": "COOKING BUTTER 100GM"
+  },
+  "milky mist plain-cheese-spread 180 g cup": {
+    "code": "CSN0001",
+    "name": "CHEESE SPREAD NATURAL 200GM"
+  },
+  "milky mist pasteurised-table-butter-salted 100 g": {
+    "code": "TAB0001",
+    "name": "TABLE BUTTER 100GM"
+  },
+  "milky mist cheese-slices 765 g pouch (51 pcs)": {
+    "code": "CSE0003",
+    "name": "CHEESE SLICE 765GM"
+  },
+  "milky mist tender-coconut-frosty-fusion-ice-cream 1 l tub": {
+    "code": "ICVACO002",
+    "name": "VANILLA CONE - 90ML"
+  },
+  "milky mist spanish-orange-frosty-ice-cream 1 l tub": {
+    "code": "ICORSQ001",
+    "name": "SPANISH TANGY ORANGE - SQUARE - 1LTR"
+  },
+  "milky mist vanilla-flavoured-toned-milkshake 170 ml": {
+    "code": "MSV0002",
+    "name": "UHT MILKSHAKE VANILLA 220ML (MMD)"
+  },
+  "milky mist cheddar-cheese 1 kg carton": {
+    "code": "CHE0002",
+    "name": "CHEDDAR CHEESE 1KG"
+  },
+  "milky mist capella-55-dark-chocolate-fruit-nut 125 g": {
+    "code": "CHDC005",
+    "name": "DARK CHOCOLATE FRUIT AND NUT - 125GM"
+  },
+  "milky mist capella-70-dark-chocolate-classic 80 g": {
+    "code": "CHDC006",
+    "name": "DARK CHOCOLATE 70 PER CLASSIC - 80GM"
+  },
+  "milky mist processed-cheese 400 g tin": {
+    "code": "PCT0001",
+    "name": "PROCESSED CHEESE TIN 400GM"
+  },
+  "milky mist lassi-blueberry 200 ml": {
+    "code": "LSB0003",
+    "name": "UHT LASSI BLUEBERRY 200ML (MMD)"
+  },
+  "milky mist mozzarella-cheese-shredded 500 g pouch": {
+    "code": "MOZ0005",
+    "name": "MOZZARELLA SHREDDED 500GM"
+  },
+  "milky mist pasteurised-table-butter-salted 200 g": {
+    "code": "TAB0005",
+    "name": "TABLE BUTTER 200GM"
+  },
+  "milky mist spanish-tangy-orange-ice-cream 500 ml": {
+    "code": "ICORFT001",
+    "name": "SPANISH TANGY ORANGE - FUNDAE TUBS - 500ML"
+  },
+  "milky mist capella-70-dark-chocolate-orange 80 g": {
+    "code": "CHDC009",
+    "name": "DARK CHOCOLATE 70 PER ORANGE - 80 GM"
+  },
+  "milky mist butterscotch-capella-cone-ice-cream 90 ml": {
+    "code": "ICBSCO001",
+    "name": "BUTTER SCOTCH CONE - 90ML"
+  },
+  "milky mist cassata-slice-ice-cream 150 ml": {
+    "code": "ICCASL001",
+    "name": "CASSATA"
+  },
+  "milky mist capella-venezuela-single-origin-55-dark-chocolate 125 g": {
+    "code": "CHSO002",
+    "name": "SINGLE ORIGIN - VNZL 125GM"
+  },
+  "milky mist alphonso-mango-delight-ice-cream 100 ml cup": {
+    "code": "ICMACU001",
+    "name": "ALPHONSO MANGO DELIGHT - CUPS - 100ML"
+  },
+  "milky mist doom-litchi-frosty-ice-cream 1 l tub": {
+    "code": "ICLISQ001",
+    "name": "DOOM LITICHI - SQUARE - 1LTR"
+  },
+  "milky mist capella-milk-chocolate-fruit-nut 125 g": {
+    "code": "CHMC006",
+    "name": "MILK CHOCOLATE FRUIT AND NUT - 125GM"
+  },
+  "milky mist capella-70-dark-chocolate-fruit-nut 80 g": {
+    "code": "CHDC007",
+    "name": "DARK CHOCOLATE 70 PER FRUIT AND NUT - 80GM"
+  },
+  "milky mist capella-55-dark-chocolate-hazelnut 80 g": {
+    "code": "CHDC004",
+    "name": "DARK CHOCOLATE 55 PER HAZELNUT - 80GM"
+  },
+  "milky mist cow-ghee 500 ml pouch": {
+    "code": "GHP0004",
+    "name": "GHEE 500ML (POUCH)"
+  },
+  "milky mist cream-cheese-italian 200 g": {
+    "code": "CCM0005",
+    "name": "CREAM CHEESE ITALIAN 200 GM"
+  },
+  "milky mist cow-ghee 200 ml pouch": {
+    "code": "GHP0003",
+    "name": "GHEE 200ML (POUCH)"
+  },
+  "milky mist smart-chef-paneer-tikka-pan-fry 200 g (12 pcs)": {
+    "code": "PAT0001",
+    "name": "Milky Mist smart-chef-paneer-tikka-pan-fry 200 g  (12 pcs)"
+  },
+  "milky mist unsalted cooking butter": {
+    "code": "COB0001",
+    "name": "Milky Mist Unsalted Cooking Butter"
+  },
+  "milky mist salted butter": {
+    "code": "TAB0001",
+    "name": "Milky Mist Salted Butter"
+  },
+  "milky mist paneer-crunchies-deep-fry 200 g (14 pcs)": {
+    "code": "PAC0001",
+    "name": "PANEER CRUNCHIES 200GM"
+  },
+  "milky mist table butter salted tub 200.0 g": {
+    "code": "TAB0023",
+    "name": "TABLE BUTTER TUB 200GM"
+  },
+  "milky mist high protein 25g pro milk 250.0 ml": {
+    "code": "MKP0024",
+    "name": "HP MILK"
+  },
+  "milky mist high protein 25g pro milk 250ml": {
+    "code": "MKP0024",
+    "name": "HP MILK"
+  },
+  "milky mist high protein 25g pro milk 250 ml": {
+    "code": "MKP0024",
+    "name": "HP MILK"
+  },
+  "milky mist high protein pro milk 250.0 ml": {
+    "code": "MKP0024",
+    "name": "HP MILK"
+  },
+  "milky mist pro milk 250 ml": {
+    "code": "MKP0024",
+    "name": "HP MILK"
+  }
+}

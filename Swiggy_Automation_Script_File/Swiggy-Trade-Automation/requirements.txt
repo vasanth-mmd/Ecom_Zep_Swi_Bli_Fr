@@ -1,0 +1,8 @@
+playwright==1.49.1
+requests==2.32.3
+
+# pywin32 is only needed if you still use the old Outlook-Desktop-COM
+# otp_reader.py. The default OTP path is now otp_reader_web.py
+# (Outlook on the web via a saved Playwright session), which doesn't
+# need it.
+# pywin32==312

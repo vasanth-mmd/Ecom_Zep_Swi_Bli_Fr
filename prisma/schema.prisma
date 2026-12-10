@@ -1,0 +1,81 @@
+// Zepto Trade Automation Auth & Dataset Database Schema
+// Prisma schema for the Trade FR Dashboard auth database.
+// Works with any Postgres host (Neon, Supabase, Vercel Postgres, Railway, etc).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Dataset {
+  id        Int      @id
+  json      String
+  updatedAt DateTime @updatedAt
+}
+
+// ---------------------------------------------------------------
+// Local Agent (Option C): the website queues jobs here, and the Python
+// agent on the automation laptop polls for them, runs main.py locally,
+// and streams logs/results back. See local-agent/README.md.
+// ---------------------------------------------------------------
+
+model AutomationJob {
+  id              Int       @id @default(autoincrement())
+  portal          String // "zepto" | "swiggy"
+  args            String // JSON array of CLI args for main.py
+  label           String
+  status          String // QUEUED | RUNNING | SUCCESS | FAILED | CANCELLED
+  cancelRequested Boolean   @default(false)
+  afterJobId      Int? // sequential mode: wait for this job to finish first
+  requestedBy     String?
+  createdAt       DateTime  @default(now())
+  startedAt       DateTime?
+  finishedAt      DateTime?
+  exitCode        Int?
+  durationSec     Float?
+
+  @@index([portal, status])
+}
+
+model AutomationLog {
+  id        Int      @id @default(autoincrement())
+  portal    String
+  time      String
+  level     String // INFO | PRIMARY | WARNING | ERROR | SUCCESS | HEADER | CLEAR (marker)
+  text      String
+  createdAt DateTime @default(now())
+
+  @@index([portal, id])
+}
+
+model AgentCommand {
+  id        Int      @id @default(autoincrement())
+  type      String // "unlock" | "read_log"
+  payload   String   @default("{}")
+  status    String   @default("PENDING") // PENDING | SENT | DONE | ERROR
+  result    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AgentHeartbeat {
+  id          String   @id // single agent: "default"
+  hostname    String
+  version     String
+  lastSeen    DateTime
+  diagnostics String   @default("[]") // JSON DiagnosticCheck[]
+  locks       String   @default("{}") // JSON lock status
+  logFiles    String   @default("[]") // JSON saved .log files on the laptop
+}

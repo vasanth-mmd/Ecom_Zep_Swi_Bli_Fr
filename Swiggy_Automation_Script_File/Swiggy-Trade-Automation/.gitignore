@@ -1,0 +1,20 @@
+# Secrets - config.py holds APPSCRIPT_URL/APPSCRIPT_TOKEN
+config.py
+
+# Outlook Web session (cookies/local storage for the mailbox that
+# receives OTP emails) - never commit this, it's equivalent to a
+# logged-in session for that mailbox.
+credentials/outlook_session.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs
+logs/*.log
+
+# Playwright
+playwright-report/
+test-results/

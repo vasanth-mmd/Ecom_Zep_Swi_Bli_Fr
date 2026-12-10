@@ -1,0 +1,15 @@
+# Secrets - config.py holds APPSCRIPT_URL/APPSCRIPT_TOKEN
+config.py
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs
+logs/*.log
+
+# Playwright
+playwright-report/
+test-results/

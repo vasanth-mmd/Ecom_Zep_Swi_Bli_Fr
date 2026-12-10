@@ -1,0 +1,19 @@
+# Vercel Ignore - Exclude Python automation scripts and local data from Next.js cloud builds
+Swiggy_Automation_Script_File/
+Zep_Automation_Script_File/
+Blinkit_Script_File/
+scripts/
+Verify/
+*.py
+*.py[cod]
+requirements.txt
+dashboard_data/
+downloads/
+Video/
+*.mp4
+*.xlsx
+local-agent/
+# Data_Cleaning_Script: the site imports Data_Cleaning_Script/mappings/*.json, so only its
+# local inputs and outputs are left out (its .py files are already covered by *.py)
+Data_Cleaning_Script/data/
+Data_Cleaning_Script/output/

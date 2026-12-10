@@ -1,0 +1,9 @@
+{
+  "server_url": "https://YOUR-APP.vercel.app",
+  "agent_token": "PASTE-THE-SAME-AGENT_TOKEN-YOU-SET-ON-VERCEL",
+  "python_path": "C:/Users/Vasanth/AppData/Local/Programs/Python/Python313/python.exe",
+  "zepto_dir": "../Zep_Automation_Script_File/Direct-Trade-Automation",
+  "swiggy_dir": "../Swiggy_Automation_Script_File/Swiggy-Trade-Automation",
+  "poll_seconds_idle": 5,
+  "poll_seconds_active": 2
+}
