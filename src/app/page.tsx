@@ -38,12 +38,12 @@ const MODULES: ModuleItem[] = [
     href: "/dashboard/automation-hub",
   },
   {
-    icon: "▦",
-    title: "Executive Overview",
+    icon: "🧮",
+    title: "FR % Summary",
     category: "analytics",
     badge: "Health Summary",
-    body: "Headline fill-rate health, trade performance comparisons, and trajectory analytics upon sign in.",
-    href: "/dashboard",
+    body: "Fill-rate % summary across channels, categories and cities: the first screen after sign in.",
+    href: "/dashboard/fry-summary",
   },
   {
     icon: "🚨",
@@ -538,7 +538,6 @@ export default function HomePage() {
             <div>
               <div className="font-bold text-white mb-3 text-xs uppercase tracking-wider">Dashboards</div>
               <ul className="space-y-2 text-[#94A3B8] text-xs">
-                <li><Link href="/dashboard" className="hover:text-white transition-colors">Executive Overview</Link></li>
                 <li><Link href="/dashboard/priority-po" className="hover:text-white transition-colors">Priority PO Dispatch</Link></li>
                 <li><Link href="/dashboard/reports" className="hover:text-white transition-colors">Fill Rate Reports</Link></li>
                 <li><Link href="/dashboard/fry-summary" className="hover:text-white transition-colors">FR Summary Matrix</Link></li>

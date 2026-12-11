@@ -32,7 +32,7 @@ export default function LoginPage() {
       setError("Incorrect email or password. Please verify your credentials.");
       return;
     }
-    router.push("/dashboard");
+    router.push("/dashboard/fry-summary");
     router.refresh();
   }
 

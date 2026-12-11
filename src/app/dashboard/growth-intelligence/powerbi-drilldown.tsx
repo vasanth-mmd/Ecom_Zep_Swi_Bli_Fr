@@ -184,6 +184,11 @@ export interface PowerBiDrilldownProps {
   onSelectSkuPopup?: (sku: { icon: string | null; name: string; stats: SkuStat[] }) => void;
   onSwitchToMoM?: () => void;
   onBackToSummary?: () => void;
+  /** When given, the drill-down follows the parent page's City / Month
+   *  filters and hides its own City, Month and Status slicers, so the page
+   *  doesn't show the same filters twice. Empty array = all. */
+  syncedCities?: string[];
+  syncedMonths?: string[];
 }
 
 const L = (n: number, d = 1) =>
@@ -1025,7 +1030,11 @@ export default function PowerBiDrilldown({
   onSelectSkuPopup,
   onSwitchToMoM,
   onBackToSummary,
+  syncedCities,
+  syncedMonths,
 }: PowerBiDrilldownProps) {
+  // Driven by the parent page's filters: local City/Month/Status slicers hidden.
+  const filtersFromPage = syncedCities !== undefined || syncedMonths !== undefined;
   // Active Primary Drill Dimension
   const [primaryDimension, setPrimaryDimension] = useState<DrillDimension>(initialDimension);
 
@@ -1049,10 +1058,25 @@ export default function PowerBiDrilldown({
   const deferredStatusFilters = useDeferredValue(selectedStatusFilters);
 
   useEffect(() => {
+    if (filtersFromPage) return;
     if (initialCity && initialCity !== "ALL") {
       setSelectedCityFilters([initialCity]);
     }
-  }, [initialCity]);
+  }, [initialCity, filtersFromPage]);
+
+  // Mirror the parent page's City / Month filters into the local ones.
+  // Keyed on the joined values so a new-but-equal array doesn't re-run it.
+  const syncedCitiesKey = (syncedCities ?? []).join("|");
+  const syncedMonthsKey = (syncedMonths ?? []).join("|");
+  useEffect(() => {
+    if (!filtersFromPage) return;
+    setSelectedCityFilters(syncedCities ?? []);
+    // A month window covering every month means "no month filter".
+    const months = syncedMonths ?? [];
+    setSelectedMonthFilters(months.length >= allMonthsList.length ? [] : months);
+    setSelectedStatusFilters([]); // status comes from the page's PO Status filter
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filtersFromPage, syncedCitiesKey, syncedMonthsKey, allMonthsList.length]);
 
   const [startDate, setStartDate] = useState<string>(initialStartDate || "");
   const [endDate, setEndDate] = useState<string>(initialEndDate || "");
@@ -2447,24 +2471,10 @@ export default function PowerBiDrilldown({
     <div className="space-y-6 animate-fadeIn">
       {/* ── Top Header Option Banner ── */}
       <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-xl shrink-0 text-indigo-600">
-            🌳
-          </div>
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-base font-bold text-slate-800 tracking-tight">
-                Power BI Unified Hierarchical Drill-Down Matrix
-              </h2>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
-                All Dashboard Options Supported
-              </span>
-            </div>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Explore drilldowns across SKU, City, Category, Drop Alerts, or Near-City gaps with calendar day-of-week detail.
-            </p>
-          </div>
-        </div>
+        <h2 className="text-base font-bold text-slate-800 tracking-tight flex items-center gap-2">
+          <span>🌳</span>
+          <span>Power BI Drill-Down</span>
+        </h2>
 
         {/* Global Action Buttons */}
         <div className="flex flex-wrap items-center gap-2">
@@ -2590,7 +2600,7 @@ export default function PowerBiDrilldown({
       </div>
 
       {/* ── KPI Summary Cards ── */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
             <span>Total PO Demand</span>
@@ -2662,38 +2672,6 @@ export default function PowerBiDrilldown({
           </div>
         </div>
 
-        <div className="col-span-2 sm:col-span-1 bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
-            <span>Active View Scope</span>
-            <span>🌐</span>
-          </div>
-          <div className="text-lg sm:text-xl font-bold text-slate-800 capitalize">
-            {primaryDimension} Mode
-          </div>
-          <div className="text-[11px] font-medium text-indigo-700 mt-0.5 space-y-0.5">
-            <div>{displayItems.length} primary nodes</div>
-            {selectedStatusFilters.length > 0 && selectedStatusFilters.length < allStatuses.length && (
-              <span className="block text-[10px] text-amber-700 font-bold">
-                ⚡ Status: {selectedStatusFilters.length === 1 ? formatStatusDisplay(selectedStatusFilters[0]) : `${selectedStatusFilters.length} active`}
-              </span>
-            )}
-            {selectedCityFilters.length > 0 && selectedCityFilters.length < allCitiesList.length && (
-              <span className="block text-[10px] text-sky-700 font-bold">
-                🏙️ Cities: {selectedCityFilters.length === 1 ? formatCityDisplay(selectedCityFilters[0]) : `${selectedCityFilters.length} selected`}
-              </span>
-            )}
-            {selectedMonthFilters.length > 0 && selectedMonthFilters.length < allMonthsList.length && (
-              <span className="block text-[10px] text-indigo-700 font-bold">
-                📅 Months: {selectedMonthFilters.length === 1 ? selectedMonthFilters[0] : `${selectedMonthFilters.length} selected`}
-              </span>
-            )}
-            {(startDate || endDate) && (
-              <span className="block text-[10px] text-slate-500 font-medium">
-                🗓️ {startDate && endDate ? `${startDate} → ${endDate}` : startDate ? `From ${startDate}` : `To ${endDate}`}
-              </span>
-            )}
-          </div>
-        </div>
       </div>
 
       {/* ── Toolbar: Power BI Drill Controls & Filters ── */}
@@ -2749,6 +2727,8 @@ export default function PowerBiDrilldown({
         {/* Slicers & Unit Toggle */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-white/5">
           <div className="flex flex-wrap items-center gap-2 text-xs">
+            {/* City / Month / Status: hidden when the page's own filters drive this view */}
+            {!filtersFromPage && (<>
             {/* City Selector (Multi-Select with Checkboxes) */}
             <MultiSelectFilter
               label="City:"
@@ -2791,6 +2771,7 @@ export default function PowerBiDrilldown({
               allLabel={`All Statuses (${allStatuses.length})`}
               extraQuickActions={statusQuickActions}
             />
+            </>)}
 
             {/* Sort Dropdown (Checkbox Format) */}
             <SingleSelectCheckboxDropdown

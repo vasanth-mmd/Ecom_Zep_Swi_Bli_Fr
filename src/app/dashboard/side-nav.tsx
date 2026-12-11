@@ -30,7 +30,7 @@ const navSections: NavSection[] = [
     shortTitle: "Intelligence",
     icon: "⊞",
     items: [
-      { href: "/dashboard", label: "Overview", icon: "▦" },
+      // { href: "/dashboard", label: "Overview", icon: "▦" },
       { href: "/dashboard/automation-hub", label: "Trade Automation Hub", icon: "⚡", badge: "LIVE", badgeColor: "emerald" },
       { href: "/dashboard/priority-po", label: "Priority PO Dispatch", icon: "🚨", badge: "URGENT", badgeColor: "rose" },
       { href: "/dashboard/growth-intelligence", label: "City & SKU Growth Intel", icon: "🌐", badge: "NEW", badgeColor: "amber" },
@@ -417,7 +417,7 @@ export default function SideNav({ email }: { email: string }) {
             /* Collapsed View: Centered Milky Mist Logo Badge */
             <div className="flex flex-col items-center gap-1 pt-1">
               <Link
-                href="/dashboard"
+                href="/dashboard/fry-summary"
                 className="w-11 h-11 rounded-2xl bg-white p-1.5 border border-white/80 shadow-md flex items-center justify-center cursor-pointer hover:scale-110 active:scale-95 transition-transform"
                 title="Milky Mist · Quick Commerce Trade"
               >
@@ -434,7 +434,7 @@ export default function SideNav({ email }: { email: string }) {
             /* Expanded View: Prominent Milky Mist Brand Card at the Top */
             <div className="space-y-2 pt-1">
               <Link
-                href="/dashboard"
+                href="/dashboard/fry-summary"
                 className="flex items-center gap-3 p-2 rounded-2xl bg-white border border-white/80 shadow-md hover:shadow-lg transition-all group"
                 title="Milky Mist Home Dashboard"
               >

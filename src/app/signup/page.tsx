@@ -41,7 +41,7 @@ export default function SignupPage() {
       router.push("/login");
       return;
     }
-    router.push("/dashboard");
+    router.push("/dashboard/fry-summary");
     router.refresh();
   }
 

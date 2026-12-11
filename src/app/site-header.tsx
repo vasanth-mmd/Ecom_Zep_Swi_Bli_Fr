@@ -67,7 +67,7 @@ export default function SiteHeader() {
             Home
           </Link>
           <Link
-            href="/dashboard"
+            href="/dashboard/fry-summary"
             className="px-3.5 py-1.5 rounded-lg hover:text-[#1D4ED8] hover:bg-[#1D4ED8]/[0.06] transition-colors"
           >
             Dashboards

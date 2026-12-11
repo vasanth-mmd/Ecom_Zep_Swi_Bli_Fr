@@ -7,6 +7,14 @@ const nextConfig = {
     // auto-send timer when the site runs on the automation laptop.
     instrumentationHook: true,
   },
+  async redirects() {
+    return [
+      // The Overview page (src/app/dashboard/page.tsx) is disabled: /dashboard
+      // now opens the FR % Summary. Delete this entry to bring Overview back.
+      // permanent: false so browsers don't cache it if that ever happens.
+      { source: "/dashboard", destination: "/dashboard/fry-summary", permanent: false },
+    ];
+  },
   async rewrites() {
     return {
       // beforeFiles is REQUIRED here: these paths exist as physical files in

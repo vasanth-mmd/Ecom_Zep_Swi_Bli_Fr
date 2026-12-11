@@ -1226,7 +1226,7 @@ export default function CustomReportStudioPage() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#0a1238] border border-white/10 rounded-2xl p-4 md:p-5 shadow-xl">
         <div>
           <div className="flex items-center gap-2.5 text-xs text-slate-400 font-semibold mb-1">
-            <Link href="/dashboard" className="hover:text-white transition">Dashboard</Link>
+            <Link href="/dashboard/fry-summary" className="hover:text-white transition">Dashboard</Link>
             <span>/</span>
             <span className="text-orange-400">Report Download Studio</span>
             <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-black tracking-wider uppercase">

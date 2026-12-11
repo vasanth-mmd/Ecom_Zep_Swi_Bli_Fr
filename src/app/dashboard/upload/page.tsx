@@ -106,7 +106,7 @@ function ResultBox({ msg }: { msg: NonNullable<Msg> }) {
         <div>{msg.text}</div>
         {msg.ok && (
           <div className="mt-1 text-[11px] opacity-80">
-            Open the <a href="/dashboard" className="underline font-bold">Overview</a> or{" "}
+            Open the <a href="/dashboard/fry-summary" className="underline font-bold">FR % Summary</a> or{" "}
             <a href="/dashboard/growth-intelligence" className="underline font-bold">City & SKU Growth Intel</a> to see the updated figures.
           </div>
         )}

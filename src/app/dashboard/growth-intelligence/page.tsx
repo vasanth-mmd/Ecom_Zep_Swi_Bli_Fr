@@ -1792,13 +1792,12 @@ Action Requested: Please allocate and raise POs for ${opp.canonicalName} in ${op
             <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
               City &amp; SKU Growth Intelligence
             </h1>
-            <span className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider rounded-full bg-gradient-to-r from-orange-500 to-indigo-600 text-white shadow-xs">
-              {filteredMonthsWindow.length} Months Full History Timeline
+            <span className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+              {filteredMonthsWindow.length > 0
+                ? `${filteredMonthsWindow[0]} – ${filteredMonthsWindow[filteredMonthsWindow.length - 1]}`
+                : "No data"}
             </span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-            Full longitudinal multi-month matrix: Track month-by-month demand &amp; quantity for all {filteredMonthsWindow.join(", ")}, with low growth city diagnostics, near-city white space &amp; drop alerts.
-          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -1815,78 +1814,34 @@ Action Requested: Please allocate and raise POs for ${opp.canonicalName} in ${op
         </div>
       </div>
 
-      {/* ── IN-PROGRESS MONTH ACTIVE TRACKER BANNER ── */}
+      {/* ── In-progress month: one compact line (formula is in the cell tooltips) ── */}
       {inProgressMonthInfo.isPartial && (
-        <div className="bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-indigo-500/15 p-4 rounded-3xl border-2 border-amber-500/30 shadow-md space-y-3 text-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-800 dark:text-amber-300 grid place-items-center text-xl shrink-0">
-                ⏳
-              </div>
-              <div>
-                <div className="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-                  <span>Active In-Progress Month: {inProgressMonthInfo.monthName}</span>
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] bg-amber-500 text-white font-black animate-pulse">
-                    {inProgressMonthInfo.daysRemaining} DAYS REMAINING
-                  </span>
-                </div>
-                <p className="text-slate-600 dark:text-slate-300 font-medium mt-0.5">
-                  {inProgressMonthInfo.monthName} is on <strong>Day {inProgressMonthInfo.daysElapsed} of {inProgressMonthInfo.totalDays}</strong> ({inProgressMonthInfo.daysRemaining} days left). Showing actual orders accumulated to date alongside run-rate prediction assumptions.
-                </p>
-              </div>
-            </div>
-            <div className="px-3.5 py-2 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-800 dark:text-amber-300 font-black text-xs shrink-0 flex items-center gap-2">
-              <span>📅</span>
-              <span>{inProgressMonthInfo.daysRemaining} Days Left in {inProgressMonthInfo.monthName}</span>
-            </div>
-          </div>
-
-          {/* Formula Script Callout Box */}
-          <div className="bg-white/80 dark:bg-black/30 backdrop-blur-md rounded-2xl p-3 border border-amber-500/20 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div className="flex items-start sm:items-center gap-2.5">
-              <span className="text-base">📐</span>
-              <div>
-                <div className="font-black text-slate-800 dark:text-slate-200 text-[11px] flex flex-wrap items-center gap-1.5">
-                  <span>Formula Script:</span>
-                  <code className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-900 dark:text-amber-300 font-mono text-[10px] font-black border border-amber-500/30">
-                    {inProgressMonthInfo.monthName} Month Close = Current Qty / {inProgressMonthInfo.daysElapsed} Passed Days × {inProgressMonthInfo.daysRemaining} Remaining Days + Current Qty
-                  </code>
-                </div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
-                  Prediction of remaining {inProgressMonthInfo.daysRemaining} days added to current month column to calculate overall month achievement assumption.
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-              <div className="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300">
-                Network MTD: <span className="font-black text-slate-900 dark:text-white">{L(networkMonthPrediction.totalActualQty)} u</span> (₹{L(networkMonthPrediction.totalActualVal / 100000, 1)}L)
-              </div>
-              <span className="text-amber-500 font-black">+</span>
-              <div className="px-2.5 py-1 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
-                Pred Rem: <span className="font-black">+{L(networkMonthPrediction.totalPredRemQty)} u</span>
-              </div>
-              <span className="text-indigo-500 font-black">=</span>
-              <div className="px-2.5 py-1 rounded-xl bg-indigo-500/15 text-indigo-800 dark:text-indigo-300 border border-indigo-500/30">
-                🎯 Est Close: <span className="font-black">{L(networkMonthPrediction.totalEstCloseQty)} u</span> (₹{L(networkMonthPrediction.totalEstCloseVal / 100000, 1)}L)
-              </div>
-            </div>
-          </div>
+        <div
+          className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 text-xs"
+          title={`${inProgressMonthInfo.monthName} Month Close = Current Qty / ${inProgressMonthInfo.daysElapsed} passed days × ${inProgressMonthInfo.daysRemaining} remaining days + Current Qty`}
+        >
+          <span className="font-extrabold text-slate-900 dark:text-white">
+            ⏳ {inProgressMonthInfo.monthName} in progress
+          </span>
+          <span className="text-slate-600 dark:text-slate-300 font-semibold">
+            Day {inProgressMonthInfo.daysElapsed}/{inProgressMonthInfo.totalDays} · {inProgressMonthInfo.daysRemaining} days left
+          </span>
+          <span className="text-slate-700 dark:text-slate-300 font-bold">
+            MTD {L(networkMonthPrediction.totalActualQty)} u (₹{L(networkMonthPrediction.totalActualVal / 100000, 1)}L)
+            <span className="text-amber-600 mx-1">+</span>
+            Pred {L(networkMonthPrediction.totalPredRemQty)} u
+            <span className="text-indigo-500 mx-1">=</span>
+            <span className="text-indigo-700 dark:text-indigo-300">
+              🎯 Est Close {L(networkMonthPrediction.totalEstCloseQty)} u (₹{L(networkMonthPrediction.totalEstCloseVal / 100000, 1)}L)
+            </span>
+          </span>
         </div>
       )}
 
       {/* ── Filter & Display Control Deck ── */}
       <div className="bg-white/80 dark:bg-[#000d38]/80 backdrop-blur-xl p-4 sm:p-5 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-lg space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-white/10 pb-3">
-          <div className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
-            <span>⚙️</span>
-            <span>Historical Timeline Window &amp; Dimensions</span>
-            <span className="text-sky-600 dark:text-sky-400 font-bold ml-1">
-              ({filteredMonthsWindow.join(" ➔ ")})
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Show In Columns:</span>
             <div className="flex bg-slate-100 dark:bg-white/10 p-1 rounded-xl text-xs font-bold gap-1">
               <button
@@ -2276,54 +2231,6 @@ Action Requested: Please allocate and raise POs for ${opp.canonicalName} in ${op
           ========================================================================= */}
       {activeTab === "city-growth" && (
         <div className="space-y-6">
-          {/* Option Switcher: City Growth Matrix vs PowerBI Hierarchical Tree */}
-          <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="text-xl">⚡</span>
-              <div>
-                <div className="text-xs font-bold text-slate-800 flex items-center gap-2">
-                  <span>DRILL-DOWN DISPLAY OPTION</span>
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/60">
-                    PowerBI Feature Added
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-500 mt-0.5">
-                  Choose how to view City Growth: All-Months comparison matrix OR PowerBI hierarchical tree (City ➔ SKU ➔ Month ➔ Day with calendar day names).
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1 shrink-0">
-              <button
-                type="button"
-                onClick={() => setCityGrowthOption("matrix")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  cityGrowthOption === "matrix"
-                    ? "bg-white text-slate-900 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <span>📊</span>
-                <span>City Growth Matrix</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setCityGrowthOption("powerbi-tree")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  cityGrowthOption === "powerbi-tree"
-                    ? "bg-indigo-600 text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <span>🌳</span>
-                <span>PowerBI Drill-Down (City ➔ SKU ➔ Day)</span>
-                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-amber-100 text-amber-800">
-                  NEW
-                </span>
-              </button>
-            </div>
-          </div>
-
           {cityGrowthOption === "powerbi-tree" ? (
             <PowerBiDrilldown
               dims={dims}
@@ -2346,14 +2253,6 @@ Action Requested: Please allocate and raise POs for ${opp.canonicalName} in ${op
                   <h2 className="text-sm font-black uppercase tracking-wider text-slate-900 dark:text-white">
                     All Available Months City Growth &amp; Trajectory Matrix
                   </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Displaying full history progression for each month ({filteredMonthsWindow.join(", ")}).
-                    {inProgressMonthInfo.isPartial && (
-                      <strong className="text-amber-600 dark:text-amber-400 ml-1">
-                        ({inProgressMonthInfo.monthName} shows actuals with {inProgressMonthInfo.daysRemaining}d left; growth evaluates completed closed months).
-                      </strong>
-                    )}
-                  </p>
                 </div>
                 <div className="text-xs font-bold text-slate-500 dark:text-slate-400">
                   Showing {cityFullHistoryList.length} Cities across {filteredMonthsWindow.length} Months
@@ -2674,54 +2573,6 @@ Action Requested: Please allocate and raise POs for ${opp.canonicalName} in ${op
           ========================================================================= */}
       {activeTab === "city-sku" && (
         <div className="space-y-6">
-          {/* Option Switcher: Month-on-Month Trend vs PowerBI Hierarchical Tree */}
-          <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="text-xl">⚡</span>
-              <div>
-                <div className="text-xs font-bold text-slate-800 flex items-center gap-2">
-                  <span>DRILL-DOWN DISPLAY OPTION</span>
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/60">
-                    PowerBI Feature Added
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-500 mt-0.5">
-                  Choose how to view SKU drilldown: Multi-Month MoM trend columns OR hierarchical tree (SKU ➔ City ➔ Day).
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1 shrink-0">
-              <button
-                type="button"
-                onClick={() => setSkuDrillOption("mom-trend")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  skuDrillOption === "mom-trend"
-                    ? "bg-white text-slate-900 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <span>📊</span>
-                <span>MoM Trend Matrix</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setSkuDrillOption("powerbi-tree")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  skuDrillOption === "powerbi-tree"
-                    ? "bg-indigo-600 text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <span>🌳</span>
-                <span>PowerBI Drill-Down (SKU ➔ City ➔ Day)</span>
-                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-amber-100 text-amber-800">
-                  NEW
-                </span>
-              </button>
-            </div>
-          </div>
-
           {skuDrillOption === "powerbi-tree" ? (
             <PowerBiDrilldown
               dims={dims}
@@ -3121,12 +2972,11 @@ Action Requested: Please allocate and raise POs for ${opp.canonicalName} in ${op
           selectedCategories={selectedCategories}
           selectedStatuses={selectedStatuses}
           allStatusesList={dims?.status || []}
-          initialCity={activeDrillCity}
+          // Uses this page's City and From/To Month filters instead of
+          // showing a second City / Month / Status filter bar.
+          syncedCities={selectedCities}
+          syncedMonths={filteredMonthsWindow}
           onSelectSkuPopup={(sku) => setPopupSku(sku)}
-          onSwitchToMoM={() => {
-            setActiveTab("city-sku");
-            setSkuDrillOption("mom-trend");
-          }}
         />
       )}
 
@@ -3135,54 +2985,6 @@ Action Requested: Please allocate and raise POs for ${opp.canonicalName} in ${op
           ========================================================================= */}
       {activeTab === "category" && (
         <div className="space-y-6">
-          {/* Option Switcher: Category Cards vs PowerBI Hierarchical Tree */}
-          <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="text-xl">⚡</span>
-              <div>
-                <div className="text-xs font-bold text-slate-800 flex items-center gap-2">
-                  <span>DRILL-DOWN DISPLAY OPTION</span>
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/60">
-                    PowerBI Feature Added
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-500 mt-0.5">
-                  Choose how to view Category insights: Category Overview Cards OR PowerBI hierarchical tree (Category ➔ SKU ➔ City ➔ Month ➔ Day with calendar day names).
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1 shrink-0">
-              <button
-                type="button"
-                onClick={() => setCategoryOption("cards")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  categoryOption === "cards"
-                    ? "bg-white text-slate-900 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <span>📦</span>
-                <span>Category Overview Cards</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setCategoryOption("powerbi-tree")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  categoryOption === "powerbi-tree"
-                    ? "bg-indigo-600 text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <span>🌳</span>
-                <span>PowerBI Drill-Down (Category ➔ SKU ➔ Day)</span>
-                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-amber-100 text-amber-800">
-                  NEW
-                </span>
-              </button>
-            </div>
-          </div>
-
           {categoryOption === "powerbi-tree" ? (
             <PowerBiDrilldown
               dims={dims}
@@ -3204,9 +3006,6 @@ Action Requested: Please allocate and raise POs for ${opp.canonicalName} in ${op
                 <h2 className="text-sm font-black uppercase tracking-wider text-slate-900 dark:text-white">
                   Category-Wise Non-Growing SKUs (All {filteredMonthsWindow.length} Months Evolution)
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Aggregated across all available history months ({filteredMonthsWindow.join(" ➔ ")}).
-                </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -3311,54 +3110,6 @@ Action Requested: Please allocate and raise POs for ${opp.canonicalName} in ${op
           ========================================================================= */}
       {activeTab === "white-space" && (
         <div className="space-y-6">
-          {/* Option Switcher: Near-City Gap Grid vs PowerBI Hierarchical Tree */}
-          <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="text-xl">⚡</span>
-              <div>
-                <div className="text-xs font-bold text-slate-800 flex items-center gap-2">
-                  <span>DRILL-DOWN DISPLAY OPTION</span>
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/60">
-                    PowerBI Feature Added
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-500 mt-0.5">
-                  Choose how to view Near-City Gaps: Peer city opportunity matrix OR PowerBI hierarchical tree (Source City ➔ Peer City ➔ Missing SKUs with daily drill-down).
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1 shrink-0">
-              <button
-                type="button"
-                onClick={() => setNearCityOption("matrix")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  nearCityOption === "matrix"
-                    ? "bg-white text-slate-900 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <span>🗺️</span>
-                <span>Near-City Gap Setup</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setNearCityOption("powerbi-tree")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  nearCityOption === "powerbi-tree"
-                    ? "bg-indigo-600 text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <span>🌳</span>
-                <span>PowerBI Drill-Down (Source ➔ Peer ➔ Gaps)</span>
-                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-amber-100 text-amber-800">
-                  NEW
-                </span>
-              </button>
-            </div>
-          </div>
-
           {nearCityOption === "powerbi-tree" ? (
             <PowerBiDrilldown
               dims={dims}
@@ -3633,54 +3384,6 @@ Action Requested: Please allocate and raise POs for ${opp.canonicalName} in ${op
           ========================================================================= */}
       {activeTab === "mom-drop" && (
         <div className="space-y-6">
-          {/* Option Switcher: Drop Alert Table vs PowerBI Hierarchical Tree */}
-          <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="text-xl">⚡</span>
-              <div>
-                <div className="text-xs font-bold text-slate-800 flex items-center gap-2">
-                  <span>DRILL-DOWN DISPLAY OPTION</span>
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/60">
-                    PowerBI Feature Added
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-500 mt-0.5">
-                  Choose how to view Drop Alerts: Longitudinal cut diagnostics table OR PowerBI hierarchical tree (Drop Severity ➔ SKU ➔ City ➔ Day with calendar day names).
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1 shrink-0">
-              <button
-                type="button"
-                onClick={() => setMomDropOption("table")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  momDropOption === "table"
-                    ? "bg-white text-slate-900 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <span>📉</span>
-                <span>Ordered Qty Drop Alert</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setMomDropOption("powerbi-tree")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  momDropOption === "powerbi-tree"
-                    ? "bg-indigo-600 text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                <span>🌳</span>
-                <span>PowerBI Drill-Down (Severity ➔ SKU ➔ Day)</span>
-                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-amber-100 text-amber-800">
-                  NEW
-                </span>
-              </button>
-            </div>
-          </div>
-
           {momDropOption === "powerbi-tree" ? (
             <PowerBiDrilldown
               dims={dims}
@@ -3703,14 +3406,6 @@ Action Requested: Please allocate and raise POs for ${opp.canonicalName} in ${op
               <h2 className="text-sm font-black uppercase tracking-wider text-slate-900 dark:text-white">
                 All Available Months Ordered Quantity Drop Diagnostics
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Displays ordered quantities across all months ({filteredMonthsWindow.join(", ")}).
-                {inProgressMonthInfo.isPartial && (
-                  <strong className="text-amber-600 dark:text-amber-400 ml-1">
-                    (Drop diagnostics evaluate closed completed months; {inProgressMonthInfo.monthName} has {inProgressMonthInfo.daysRemaining}d remaining).
-                  </strong>
-                )}
-              </p>
             </div>
 
             <div className="flex items-center gap-2">
