@@ -457,6 +457,19 @@ export async function getDataset(forceRefresh = false): Promise<Dataset> {
   if (liveCache && hasGsheetConfig && liveCache.source !== "upload") {
     // Revalidate in background without blocking the caller
     syncFromGSheet().catch(() => {});
+    // On serverless the background sync above may never finish, so a warm
+    // instance would keep serving its old copy forever. Prefer the stored
+    // copy when another instance (or a local sync) has saved newer data.
+    // loadStored only re-downloads the row when its timestamp changed.
+    const stored = await loadStored();
+    if (
+      stored &&
+      stored.data !== liveCache.data &&
+      String(stored.data.meta.generated) > String(liveCache.data.meta.generated)
+    ) {
+      setLiveCache(stored.data, stored.source);
+      return stored.data;
+    }
     return liveCache.data;
   }
 
