@@ -165,7 +165,7 @@ function MultiSelectDropdown({
 
   return (
     <div className="relative" ref={dropdownRef}>
-      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
         {label}
       </label>
       <button
@@ -173,18 +173,18 @@ function MultiSelectDropdown({
         onClick={onToggle}
         className={`w-full flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs font-semibold text-left transition-all cursor-pointer ${isFiltered
             ? `${badgeColor} ring-1 ring-orange-400`
-            : "border-white/10 bg-white/5 text-slate-200 hover:bg-white/10"
+            : "border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100"
           }`}
       >
         <span className="truncate">{buttonLabel}</span>
-        <span className="text-xs text-slate-400 shrink-0">▾</span>
+        <span className="text-xs text-slate-500 shrink-0">▾</span>
       </button>
 
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={onClose} />
           <div
-            className="absolute left-0 top-full mt-1.5 z-50 w-72 max-w-[92vw] bg-[#0c163b] border border-white/20 rounded-2xl shadow-2xl p-3 space-y-2 text-white animate-in fade-in zoom-in-95 duration-100"
+            className="absolute left-0 top-full mt-1.5 z-50 w-72 max-w-[92vw] bg-white border border-slate-200 rounded-2xl shadow-2xl p-3 space-y-2 text-slate-900 animate-in fade-in zoom-in-95 duration-100"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative">
@@ -194,27 +194,27 @@ function MultiSelectDropdown({
                 placeholder={`Search ${label.toLowerCase()}...`}
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                className="w-full pl-8 pr-2.5 py-1.5 rounded-xl border border-white/15 bg-white/10 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                className="w-full pl-8 pr-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
               />
-              <span className="absolute left-2.5 top-1.5 text-xs text-slate-400">🔍</span>
+              <span className="absolute left-2.5 top-1.5 text-xs text-slate-500">🔍</span>
               {q && (
                 <button
                   type="button"
                   onClick={() => setQ("")}
-                  className="absolute right-2.5 top-1.5 text-xs text-slate-400 hover:text-white font-bold cursor-pointer"
+                  className="absolute right-2.5 top-1.5 text-xs text-slate-500 hover:text-slate-900 font-bold cursor-pointer"
                 >
                   ✕
                 </button>
               )}
             </div>
 
-            <div className="flex items-center justify-between text-[11px] px-1 text-slate-400 font-semibold border-b border-white/10 pb-1.5">
+            <div className="flex items-center justify-between text-[11px] px-1 text-slate-500 font-semibold border-b border-slate-200 pb-1.5">
               <span>{filteredOptions.length} options</span>
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => onChange(options.map((o) => o.key))}
-                  className="text-orange-400 hover:underline cursor-pointer"
+                  className="text-orange-600 hover:underline cursor-pointer"
                 >
                   Select All
                 </button>
@@ -222,7 +222,7 @@ function MultiSelectDropdown({
                 <button
                   type="button"
                   onClick={() => onChange([])}
-                  className="text-slate-400 hover:text-white cursor-pointer"
+                  className="text-slate-500 hover:text-slate-900 cursor-pointer"
                 >
                   Clear
                 </button>
@@ -237,22 +237,22 @@ function MultiSelectDropdown({
                     key={opt.key}
                     onClick={() => toggleItem(opt.key)}
                     className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs cursor-pointer select-none transition ${checked
-                        ? "bg-orange-500/20 text-orange-300 font-bold"
-                        : "hover:bg-white/10 text-slate-300"
+                        ? "bg-orange-500/20 text-orange-700 font-bold"
+                        : "hover:bg-slate-100 text-slate-600"
                       }`}
                   >
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() => { }}
-                      className="rounded border-white/30 text-orange-500 focus:ring-orange-400"
+                      className="rounded border-slate-300 text-orange-500 focus:ring-orange-400"
                     />
                     <FilterOptionLabel opt={opt} />
                   </label>
                 );
               })}
               {filteredOptions.length === 0 && (
-                <div className="text-xs text-slate-400 text-center py-4">No matches found</div>
+                <div className="text-xs text-slate-500 text-center py-4">No matches found</div>
               )}
             </div>
           </div>
@@ -1190,24 +1190,24 @@ export default function CustomReportStudioPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#00072D] text-white flex flex-col items-center justify-center p-6 space-y-4">
+      <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col items-center justify-center p-6 space-y-4">
         <div className="w-12 h-12 rounded-2xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center animate-spin text-2xl">
           ⚙️
         </div>
-        <div className="text-base font-bold text-slate-200">Loading Report Studio & Analytics Data…</div>
-        <div className="text-xs text-slate-400">Indexing transactional records, mappings, and city dimensions</div>
+        <div className="text-base font-bold text-slate-800">Loading Report Studio & Analytics Data…</div>
+        <div className="text-xs text-slate-500">Indexing transactional records, mappings, and city dimensions</div>
       </div>
     );
   }
 
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-[#00072D] text-white flex flex-col items-center justify-center p-6 space-y-4">
+      <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col items-center justify-center p-6 space-y-4">
         <div className="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-2xl">
           ⚠️
         </div>
-        <div className="text-base font-bold text-rose-400">Failed to load dataset</div>
-        <div className="text-xs text-slate-400">{error || "No data available"}</div>
+        <div className="text-base font-bold text-rose-600">Failed to load dataset</div>
+        <div className="text-xs text-slate-500">{error || "No data available"}</div>
         <button
           onClick={loadData}
           className="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs cursor-pointer shadow-lg shadow-orange-500/20 transition"
@@ -1221,33 +1221,33 @@ export default function CustomReportStudioPage() {
   const activeFieldDefs = ALL_FIELDS.filter((f) => selectedColumns.includes(f.id));
 
   return (
-    <div className="min-h-screen bg-[#00072D] text-slate-100 p-4 md:p-6 space-y-6">
+    <div className="min-h-screen bg-slate-50 text-slate-800 p-4 md:p-6 space-y-6">
       {/* ── Top Header & Action Controls ── */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#0a1238] border border-white/10 rounded-2xl p-4 md:p-5 shadow-xl">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white border border-slate-200 rounded-2xl p-4 md:p-5 shadow-xl">
         <div>
-          <div className="flex items-center gap-2.5 text-xs text-slate-400 font-semibold mb-1">
-            <Link href="/dashboard/fry-summary" className="hover:text-white transition">Dashboard</Link>
+          <div className="flex items-center gap-2.5 text-xs text-slate-500 font-semibold mb-1">
+            <Link href="/dashboard/fry-summary" className="hover:text-slate-900 transition">Dashboard</Link>
             <span>/</span>
-            <span className="text-orange-400">Report Download Studio</span>
-            <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-black tracking-wider uppercase">
+            <span className="text-orange-600">Report Download Studio</span>
+            <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 border border-emerald-500/30 text-[10px] font-black tracking-wider uppercase">
               LIVE EXPORTER
             </span>
           </div>
-          <h1 className="text-xl md:text-2xl font-black text-white flex items-center gap-3">
+          <h1 className="text-xl md:text-2xl font-black text-slate-900 flex items-center gap-3">
             <span>📥</span> Custom Report &amp; Export Studio
           </h1>
-          <p className="text-xs text-slate-400 mt-1 max-w-2xl">
-            Select what data you need: choose your report structure, apply multi-dimensional filters, pick custom columns, and download in formatted Excel, CSV, PDF, or JSON.
+          <p className="text-xs text-slate-500 mt-1 max-w-2xl">
+            Apply filters, pick the columns you need, and download in formatted Excel, CSV, PDF, or JSON.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <SyncStatus />
-          <UploadButton variant="dark" />
+          <UploadButton variant="light" />
           <button
             onClick={handleResetFilters}
             title="Clear all active filters"
-            className="px-3 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-bold text-slate-300 transition cursor-pointer flex items-center gap-1.5"
+            className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-600 transition cursor-pointer flex items-center gap-1.5"
           >
             <span>🔄</span> Reset Filters
           </button>
@@ -1256,284 +1256,31 @@ export default function CustomReportStudioPage() {
 
       {/* ── Export Feedback Alert ── */}
       {exportFeedback && (
-        <div className="bg-gradient-to-r from-orange-500/20 to-indigo-500/20 border border-orange-500/40 rounded-xl p-3 text-xs font-bold text-white flex items-center justify-between animate-in fade-in slide-in-from-top-2">
+        <div className="bg-gradient-to-r from-orange-500/20 to-indigo-500/20 border border-orange-500/40 rounded-xl p-3 text-xs font-bold text-slate-900 flex items-center justify-between animate-in fade-in slide-in-from-top-2">
           <div className="flex items-center gap-2">
             <span>⚡</span>
             <span>{exportFeedback}</span>
           </div>
           <button
             onClick={() => setExportFeedback(null)}
-            className="text-slate-400 hover:text-white font-bold cursor-pointer"
+            className="text-slate-500 hover:text-slate-900 font-bold cursor-pointer"
           >
             ✕
           </button>
         </div>
       )}
 
-      {/* ── Quick Report Presets Strip ── */}
-      <div className="bg-[#0a1238] border border-white/10 rounded-2xl p-4 space-y-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-base">⚡</span>
-            <span className="text-xs font-black uppercase tracking-wider text-slate-300">
-              Instant Report Presets
-            </span>
-            <span className="text-[10px] text-slate-400 font-medium hidden sm:inline">
-              (Click to configure all fields &amp; filters in 1 click)
-            </span>
-          </div>
-          <button
-            onClick={() => setShowSaveModal(true)}
-            className="text-xs font-bold text-orange-400 hover:text-orange-300 flex items-center gap-1 cursor-pointer"
-          >
-            <span>💾</span> Save Current as Custom Preset
-          </button>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-          {BUILT_IN_PRESETS.map((p) => (
-            <button
-              key={p.id}
-              onClick={() => applyPreset(p)}
-              className="flex flex-col text-left p-2.5 rounded-xl border border-white/10 bg-white/5 hover:bg-orange-500/10 hover:border-orange-500/30 transition group cursor-pointer"
-            >
-              <div className="flex items-center gap-1.5 font-bold text-xs text-white group-hover:text-orange-300">
-                <span>{p.icon}</span>
-                <span className="truncate">{p.name}</span>
-              </div>
-              <div className="text-[10px] text-slate-400 line-clamp-1 mt-0.5">{p.description}</div>
-            </button>
-          ))}
-        </div>
-
-        {/* User-Saved Custom Presets */}
-        {savedPresets.length > 0 && (
-          <div className="pt-2 border-t border-white/5 flex flex-wrap items-center gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-              My Saved Presets:
-            </span>
-            {savedPresets.map((sp) => (
-              <div
-                key={sp.id}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-500/30 text-indigo-200 text-xs font-semibold"
-              >
-                <button
-                  onClick={() => applyPreset(sp as any)}
-                  className="hover:underline cursor-pointer flex items-center gap-1"
-                >
-                  <span>📌</span>
-                  <span>{sp.name}</span>
-                </button>
-                <button
-                  onClick={() => handleDeleteCustomPreset(sp.id)}
-                  title="Delete preset"
-                  className="text-slate-400 hover:text-rose-400 text-xs ml-1 cursor-pointer font-bold"
-                >
-                  ✕
-                </button>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* ── Save Custom Preset Modal ── */}
-      {showSaveModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0c163b] border border-white/20 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl animate-in zoom-in-95">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <h3 className="text-base font-black text-white flex items-center gap-2">
-                <span>💾</span> Save Custom Report Template
-              </h3>
-              <button
-                onClick={() => setShowSaveModal(false)}
-                className="text-slate-400 hover:text-white font-bold cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-            <p className="text-xs text-slate-300">
-              Save your currently selected report mode ({mode}), filters, and {selectedColumns.length} selected columns for quick access anytime.
-            </p>
-            <div>
-              <label className="block text-[11px] font-bold uppercase text-slate-400 mb-1">
-                Template Name
-              </label>
-              <input
-                autoFocus
-                type="text"
-                placeholder="e.g., Weekly South SKU Audit, Paneer Gap Tracker"
-                value={customPresetName}
-                onChange={(e) => setCustomPresetName(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-xs placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500"
-              />
-            </div>
-            <div className="flex justify-end gap-2 pt-2">
-              <button
-                onClick={() => setShowSaveModal(false)}
-                className="px-3 py-1.5 rounded-xl border border-white/15 text-xs text-slate-300 hover:bg-white/10 font-semibold cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleSaveCustomPreset}
-                disabled={!customPresetName.trim()}
-                className="px-4 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white text-xs font-bold shadow-lg shadow-orange-500/20 cursor-pointer"
-              >
-                Save Template
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ── Step 1: Report Structure & Mode Selector ── */}
-      <div className="bg-[#0a1238] border border-white/10 rounded-2xl p-4 md:p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+      {/* ── Step 1: Multi-Dimensional Filter Bar ── */}
+      <div className="bg-white border border-slate-200 rounded-2xl p-4 md:p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
           <div>
-            <div className="text-[10px] font-extrabold uppercase tracking-wider text-orange-400">
+            <div className="text-[10px] font-extrabold uppercase tracking-wider text-orange-600">
               Step 1
             </div>
-            <h2 className="text-base font-black text-white">Choose Report Format &amp; Aggregation</h2>
+            <h2 className="text-base font-black text-slate-900">Filter The Data (Manual Selection)</h2>
           </div>
-          <div className="flex items-center bg-black/30 p-1 rounded-xl border border-white/10">
-            <button
-              onClick={() => handleModeChange("detailed")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${mode === "detailed"
-                  ? "bg-orange-500 text-white shadow-md shadow-orange-500/30"
-                  : "text-slate-400 hover:text-white"
-                }`}
-            >
-              📄 Raw PO Line-Items
-            </button>
-            <button
-              onClick={() => handleModeChange("grouped")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${mode === "grouped"
-                  ? "bg-orange-500 text-white shadow-md shadow-orange-500/30"
-                  : "text-slate-400 hover:text-white"
-                }`}
-            >
-              📊 Grouped Summary
-            </button>
-            <button
-              onClick={() => handleModeChange("matrix")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${mode === "matrix"
-                  ? "bg-orange-500 text-white shadow-md shadow-orange-500/30"
-                  : "text-slate-400 hover:text-white"
-                }`}
-            >
-              🧮 Matrix / Cross-Tab
-            </button>
-          </div>
-        </div>
-
-        {/* Mode Explanations & Grouping Pickers */}
-        {mode === "detailed" && (
-          <div className="text-xs text-slate-300 flex items-center gap-2">
-            <span className="text-emerald-400 font-bold">✓ Full Line-Item Level:</span>
-            <span>Every single Purchase Order item is preserved row-by-row with PO ID, SKU, Date, Qty, Values, and Status.</span>
-          </div>
-        )}
-
-        {mode === "grouped" && (
-          <div className="space-y-3">
-            <div className="text-xs text-slate-300">
-              <span className="text-orange-400 font-bold">Group Data By Dimensions:</span> Select one or more dimensions to roll up totals and calculate aggregate Fill Rates.
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              {GROUP_DIMENSION_OPTIONS.map((dim) => {
-                const active = groupedDims.includes(dim.key);
-                return (
-                  <button
-                    key={dim.key}
-                    onClick={() => {
-                      if (active) {
-                        if (groupedDims.length > 1) setGroupedDims(groupedDims.filter((d) => d !== dim.key));
-                      } else {
-                        setGroupedDims([...groupedDims, dim.key]);
-                      }
-                    }}
-                    className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${active
-                        ? "bg-orange-500/20 border-orange-500/40 text-orange-300 shadow-sm"
-                        : "bg-white/5 border-white/10 text-slate-400 hover:text-slate-200"
-                      }`}
-                  >
-                    <span>{active ? "✓" : "+"}</span>
-                    <span>{dim.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {mode === "matrix" && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
-            <div>
-              <label className="block text-[11px] font-bold uppercase text-slate-400 mb-1">
-                Row Dimension (Left Vertical Axis)
-              </label>
-              <select
-                value={matrixRowDim}
-                onChange={(e) => setMatrixRowDim(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer"
-              >
-                {GROUP_DIMENSION_OPTIONS.map((opt) => (
-                  <option key={opt.key} value={opt.key} className="bg-[#0c163b] text-white">
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-[11px] font-bold uppercase text-slate-400 mb-1">
-                Column Dimension (Top Horizontal Axis)
-              </label>
-              <select
-                value={matrixColDim}
-                onChange={(e) => setMatrixColDim(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer"
-              >
-                {GROUP_DIMENSION_OPTIONS.filter((o) => o.key !== matrixRowDim).map((opt) => (
-                  <option key={opt.key} value={opt.key} className="bg-[#0c163b] text-white">
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-[11px] font-bold uppercase text-slate-400 mb-1">
-                Metric in Cells
-              </label>
-              <select
-                value={matrixMetric}
-                onChange={(e) => setMatrixMetric(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer"
-              >
-                {MATRIX_METRICS.map((opt) => (
-                  <option key={opt.key} value={opt.key} className="bg-[#0c163b] text-white">
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* ── Step 2: Multi-Dimensional Filter Bar ── */}
-      <div className="bg-[#0a1238] border border-white/10 rounded-2xl p-4 md:p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
-          <div>
-            <div className="text-[10px] font-extrabold uppercase tracking-wider text-orange-400">
-              Step 2
-            </div>
-            <h2 className="text-base font-black text-white">Filter The Data (Manual Selection)</h2>
-          </div>
-          <div className="text-xs text-slate-400">
-            Matching <span className="text-orange-400 font-bold">{L(lineItemRecords.length)}</span> records (from {L(data.rows.length)} total)
+          <div className="text-xs text-slate-500">
+            Matching <span className="text-orange-600 font-bold">{L(lineItemRecords.length)}</span> records (from {L(data.rows.length)} total)
           </div>
         </div>
 
@@ -1541,7 +1288,7 @@ export default function CustomReportStudioPage() {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold uppercase text-slate-400">PO Date Range:</span>
+              <span className="text-[11px] font-bold uppercase text-slate-500">PO Date Range:</span>
               <div className="flex flex-wrap items-center gap-1">
                 {["all", "today", "yesterday", "7d", "14d", "30d", "mtd"].map((preset) => (
                   <button
@@ -1549,7 +1296,7 @@ export default function CustomReportStudioPage() {
                     onClick={() => handleDatePreset(preset)}
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${datePreset === preset
                         ? "bg-orange-500 text-white shadow-sm"
-                        : "bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10"
+                        : "bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100"
                       }`}
                   >
                     {preset === "all" ? "All Time" : preset.toUpperCase()}
@@ -1566,9 +1313,9 @@ export default function CustomReportStudioPage() {
                   setStartDate(e.target.value);
                   setDatePreset("custom");
                 }}
-                className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/20 text-white text-xs focus:outline-none focus:ring-1 focus:ring-orange-500 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-900 text-xs focus:outline-none focus:ring-1 focus:ring-orange-500 cursor-pointer"
               />
-              <span className="text-xs text-slate-400">to</span>
+              <span className="text-xs text-slate-500">to</span>
               <input
                 type="date"
                 value={endDate}
@@ -1576,7 +1323,7 @@ export default function CustomReportStudioPage() {
                   setEndDate(e.target.value);
                   setDatePreset("custom");
                 }}
-                className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/20 text-white text-xs focus:outline-none focus:ring-1 focus:ring-orange-500 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-900 text-xs focus:outline-none focus:ring-1 focus:ring-orange-500 cursor-pointer"
               />
             </div>
           </div>
@@ -1646,27 +1393,27 @@ export default function CustomReportStudioPage() {
         </div>
 
         {/* Fulfillment & Threshold Filters */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-white/5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
           <div>
-            <label className="block text-[11px] font-bold uppercase text-slate-400 mb-1">
+            <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
               Fulfillment Health (FR %) Filter
             </label>
             <select
               value={frFilter}
               onChange={(e) => setFrFilter(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer"
+              className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer"
             >
-              <option value="all" className="bg-[#0c163b]">All Fulfillment Rates (0% - 100%)</option>
-              <option value="critical" className="bg-[#0c163b]">🔴 Critical Shortfall (FR &lt; 75%)</option>
-              <option value="low" className="bg-[#0c163b]">🟡 Moderate Gap (FR 75% - 89%)</option>
-              <option value="healthy" className="bg-[#0c163b]">🟢 Healthy Supply (FR ≥ 90%)</option>
-              <option value="zero" className="bg-[#0c163b]">⛔ Zero Supply Orders Only (FR = 0%)</option>
-              <option value="full" className="bg-[#0c163b]">✅ 100% Fully Fulfilled Orders Only</option>
+              <option value="all" className="bg-white">All Fulfillment Rates (0% - 100%)</option>
+              <option value="critical" className="bg-white">🔴 Critical Shortfall (FR &lt; 75%)</option>
+              <option value="low" className="bg-white">🟡 Moderate Gap (FR 75% - 89%)</option>
+              <option value="healthy" className="bg-white">🟢 Healthy Supply (FR ≥ 90%)</option>
+              <option value="zero" className="bg-white">⛔ Zero Supply Orders Only (FR = 0%)</option>
+              <option value="full" className="bg-white">✅ 100% Fully Fulfilled Orders Only</option>
             </select>
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold uppercase text-slate-400 mb-1">
+            <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
               Minimum Gap Value Threshold (₹ Lakhs)
             </label>
             <div className="flex items-center gap-2">
@@ -1677,12 +1424,12 @@ export default function CustomReportStudioPage() {
                 placeholder="0 (Show all)"
                 value={minGapVal || ""}
                 onChange={(e) => setMinGapVal(parseFloat(e.target.value) || 0)}
-                className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-xs focus:outline-none focus:ring-2 focus:ring-orange-500"
+                className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500"
               />
               {minGapVal > 0 && (
                 <button
                   onClick={() => setMinGapVal(0)}
-                  className="text-xs text-slate-400 hover:text-white font-bold cursor-pointer"
+                  className="text-xs text-slate-500 hover:text-slate-900 font-bold cursor-pointer"
                 >
                   ✕
                 </button>
@@ -1691,7 +1438,7 @@ export default function CustomReportStudioPage() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold uppercase text-slate-400 mb-1">
+            <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
               Minimum PO Value Threshold (₹ Lakhs)
             </label>
             <div className="flex items-center gap-2">
@@ -1702,12 +1449,12 @@ export default function CustomReportStudioPage() {
                 placeholder="0 (Show all)"
                 value={minPoVal || ""}
                 onChange={(e) => setMinPoVal(parseFloat(e.target.value) || 0)}
-                className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-xs focus:outline-none focus:ring-2 focus:ring-orange-500"
+                className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500"
               />
               {minPoVal > 0 && (
                 <button
                   onClick={() => setMinPoVal(0)}
-                  className="text-xs text-slate-400 hover:text-white font-bold cursor-pointer"
+                  className="text-xs text-slate-500 hover:text-slate-900 font-bold cursor-pointer"
                 >
                   ✕
                 </button>
@@ -1717,30 +1464,30 @@ export default function CustomReportStudioPage() {
         </div>
       </div>
 
-      {/* ── Step 3: Column & Metric Picker (Only in Detailed & Grouped Modes) ── */}
+      {/* ── Step 2: Column & Metric Picker (Only in Detailed & Grouped Modes) ── */}
       {mode !== "matrix" && (
-        <div className="bg-[#0a1238] border border-white/10 rounded-2xl p-4 md:p-5 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 md:p-5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
             <div>
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-orange-400">
-                Step 3
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-orange-600">
+                Step 2
               </div>
-              <h2 className="text-base font-black text-white">Select Columns &amp; Metrics To Export</h2>
+              <h2 className="text-base font-black text-slate-900">Select Columns &amp; Metrics To Export</h2>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-400">
-                <span className="text-orange-400 font-bold">{selectedColumns.length}</span> of {ALL_FIELDS.length} columns active
+              <span className="text-xs text-slate-500">
+                <span className="text-orange-600 font-bold">{selectedColumns.length}</span> of {ALL_FIELDS.length} columns active
               </span>
               <button
                 onClick={selectAllColumns}
-                className="text-xs text-orange-400 hover:text-orange-300 font-semibold cursor-pointer underline"
+                className="text-xs text-orange-600 hover:text-orange-700 font-semibold cursor-pointer underline"
               >
                 Select All
               </button>
               <span>·</span>
               <button
                 onClick={resetDefaultColumns}
-                className="text-xs text-slate-400 hover:text-white font-semibold cursor-pointer"
+                className="text-xs text-slate-500 hover:text-slate-900 font-semibold cursor-pointer"
               >
                 Reset Default
               </button>
@@ -1753,7 +1500,7 @@ export default function CustomReportStudioPage() {
               const grpFields = ALL_FIELDS.filter((f) => f.group === grp);
               return (
                 <div key={grp} className="space-y-1.5">
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
                     {grp}
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -1764,11 +1511,11 @@ export default function CustomReportStudioPage() {
                           key={field.id}
                           onClick={() => toggleColumn(field.id)}
                           className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition cursor-pointer select-none flex items-center gap-1.5 ${isSelected
-                              ? "bg-orange-500/20 border-orange-500/40 text-white shadow-sm"
-                              : "bg-white/5 border-white/10 text-slate-400 hover:text-slate-200"
+                              ? "bg-orange-500/20 border-orange-500/40 text-slate-900 shadow-sm"
+                              : "bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-800"
                             }`}
                         >
-                          <span className={isSelected ? "text-orange-400 font-bold" : "text-slate-500"}>
+                          <span className={isSelected ? "text-orange-600 font-bold" : "text-slate-400"}>
                             {isSelected ? "✓" : "+"}
                           </span>
                           <span>{field.label}</span>
@@ -1785,70 +1532,70 @@ export default function CustomReportStudioPage() {
 
       {/* ── KPI Summary Cards Strip ── */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div className="bg-[#0a1238] border border-white/10 rounded-2xl p-4 space-y-1">
-          <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-1">
+          <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
             Total Records / POs
           </div>
-          <div className="text-xl font-black text-white">{L(summaryTotals.recordsCount)}</div>
-          <div className="text-[10px] text-slate-400">Lines filtered</div>
+          <div className="text-xl font-black text-slate-900">{L(summaryTotals.recordsCount)}</div>
+          <div className="text-[10px] text-slate-500">Lines filtered</div>
         </div>
 
-        <div className="bg-[#0a1238] border border-white/10 rounded-2xl p-4 space-y-1">
-          <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-1">
+          <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
             Total PO Value
           </div>
-          <div className="text-xl font-black text-white">₹{L2(summaryTotals.poVal)} L</div>
-          <div className="text-[10px] text-slate-400">{LRs(summaryTotals.poVal * 100000)}</div>
+          <div className="text-xl font-black text-slate-900">₹{L2(summaryTotals.poVal)} L</div>
+          <div className="text-[10px] text-slate-500">{LRs(summaryTotals.poVal * 100000)}</div>
         </div>
 
-        <div className="bg-[#0a1238] border border-white/10 rounded-2xl p-4 space-y-1">
-          <div className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-1">
+          <div className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600">
             GRN Delivered Value
           </div>
-          <div className="text-xl font-black text-emerald-300">₹{L2(summaryTotals.grnVal)} L</div>
-          <div className="text-[10px] text-slate-400">{LRs(summaryTotals.grnVal * 100000)}</div>
+          <div className="text-xl font-black text-emerald-700">₹{L2(summaryTotals.grnVal)} L</div>
+          <div className="text-[10px] text-slate-500">{LRs(summaryTotals.grnVal * 100000)}</div>
         </div>
 
-        <div className="bg-[#0a1238] border border-white/10 rounded-2xl p-4 space-y-1">
-          <div className="text-[10px] font-extrabold uppercase tracking-wider text-rose-400">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-1">
+          <div className="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">
             Gap / Shortfall Value
           </div>
-          <div className="text-xl font-black text-rose-300">₹{L2(summaryTotals.gapVal)} L</div>
-          <div className="text-[10px] text-slate-400">{LRs(summaryTotals.gapVal * 100000)}</div>
+          <div className="text-xl font-black text-rose-700">₹{L2(summaryTotals.gapVal)} L</div>
+          <div className="text-[10px] text-slate-500">{LRs(summaryTotals.gapVal * 100000)}</div>
         </div>
 
-        <div className="bg-[#0a1238] border border-white/10 rounded-2xl p-4 space-y-1">
-          <div className="text-[10px] font-extrabold uppercase tracking-wider text-orange-400">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-1">
+          <div className="text-[10px] font-extrabold uppercase tracking-wider text-orange-600">
             Overall Value Fill Rate
           </div>
-          <div className="text-xl font-black text-orange-300">
+          <div className="text-xl font-black text-orange-700">
             {summaryTotals.valFr.toFixed(1)}%
           </div>
-          <div className="text-[10px] text-slate-400">Qty FR: {summaryTotals.qtyFr.toFixed(1)}%</div>
+          <div className="text-[10px] text-slate-500">Qty FR: {summaryTotals.qtyFr.toFixed(1)}%</div>
         </div>
 
-        <div className="bg-[#0a1238] border border-white/10 rounded-2xl p-4 space-y-1">
-          <div className="text-[10px] font-extrabold uppercase tracking-wider text-rose-400">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-1">
+          <div className="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">
             Zero Supply &amp; Critical
           </div>
-          <div className="text-xl font-black text-rose-400">
-            {summaryTotals.zeroCount} <span className="text-xs font-normal text-slate-400">zero</span>
+          <div className="text-xl font-black text-rose-600">
+            {summaryTotals.zeroCount} <span className="text-xs font-normal text-slate-500">zero</span>
           </div>
-          <div className="text-[10px] text-slate-400">{summaryTotals.criticalCount} critical &lt;75%</div>
+          <div className="text-[10px] text-slate-500">{summaryTotals.criticalCount} critical &lt;75%</div>
         </div>
       </div>
 
-      {/* ── Step 4: Live Data Preview & Download Actions ── */}
-      <div className="bg-[#0a1238] border border-white/10 rounded-2xl p-4 md:p-5 space-y-4 shadow-2xl">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-4">
+      {/* ── Step 3: Live Data Preview & Download Actions ── */}
+      <div className="bg-white border border-slate-200 rounded-2xl p-4 md:p-5 space-y-4 shadow-2xl">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-4">
           <div>
-            <div className="text-[10px] font-extrabold uppercase tracking-wider text-orange-400">
-              Step 4
+            <div className="text-[10px] font-extrabold uppercase tracking-wider text-orange-600">
+              Step 3
             </div>
-            <h2 className="text-base font-black text-white flex items-center gap-2">
+            <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
               <span>👀</span> Live Data Preview &amp; Export Center
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-500 mt-0.5">
               Showing {displayRecords.length > 0 ? (page - 1) * pageSize + 1 : 0} to{" "}
               {Math.min(page * pageSize, displayRecords.length)} of {L(displayRecords.length)} rows
             </p>
@@ -1867,7 +1614,7 @@ export default function CustomReportStudioPage() {
             <button
               onClick={handleDownloadCsv}
               disabled={exporting || currentRecords.length === 0}
-              className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-xs transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+              className="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-900 font-bold text-xs transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
             >
               <span>📄</span> Download CSV
             </button>
@@ -1883,7 +1630,7 @@ export default function CustomReportStudioPage() {
             <button
               onClick={handleCopyToClipboard}
               disabled={exporting || currentRecords.length === 0}
-              className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-slate-200 font-bold text-xs transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+              className="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 font-bold text-xs transition cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
               title="Copy formatted table to clipboard for pasting into Excel or Google Sheets"
             >
               <span>📋</span> Copy TSV
@@ -1892,7 +1639,7 @@ export default function CustomReportStudioPage() {
             <button
               onClick={handleDownloadJson}
               disabled={exporting || currentRecords.length === 0}
-              className="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-semibold transition cursor-pointer"
+              className="px-2.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 text-xs font-semibold transition cursor-pointer"
               title="Download structured JSON"
             >
               JSON
@@ -1912,20 +1659,20 @@ export default function CustomReportStudioPage() {
                   setTableSearch(e.target.value);
                   setPage(1);
                 }}
-                className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-white text-xs placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
               />
-              <span className="absolute left-2.5 top-2 text-xs text-slate-400">🔍</span>
+              <span className="absolute left-2.5 top-2 text-xs text-slate-500">🔍</span>
               {tableSearch && (
                 <button
                   onClick={() => setTableSearch("")}
-                  className="absolute right-2.5 top-1.5 text-xs text-slate-400 hover:text-white font-bold cursor-pointer"
+                  className="absolute right-2.5 top-1.5 text-xs text-slate-500 hover:text-slate-900 font-bold cursor-pointer"
                 >
                   ✕
                 </button>
               )}
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-slate-400">
+            <div className="flex items-center gap-2 text-xs text-slate-500">
               <span>Rows per page:</span>
               {[15, 25, 50, 100].map((size) => (
                 <button
@@ -1936,7 +1683,7 @@ export default function CustomReportStudioPage() {
                   }}
                   className={`px-2 py-1 rounded-lg text-xs font-semibold cursor-pointer ${pageSize === size
                       ? "bg-orange-500 text-white"
-                      : "bg-white/5 text-slate-300 hover:bg-white/10"
+                      : "bg-slate-50 text-slate-600 hover:bg-slate-100"
                     }`}
                 >
                   {size}
@@ -1948,27 +1695,27 @@ export default function CustomReportStudioPage() {
 
         {/* ── PREVIEW TABLE (Detailed & Grouped Modes) ── */}
         {mode !== "matrix" && (
-          <div className="overflow-x-auto rounded-xl border border-white/10 custom-scrollbar">
-            <table className="w-full text-xs text-left text-slate-200">
-              <thead className="bg-[#00072D] text-slate-300 uppercase tracking-wider font-extrabold border-b border-white/10 text-[11px] select-none sticky top-0">
+          <div className="overflow-x-auto rounded-xl border border-slate-200 custom-scrollbar">
+            <table className="w-full text-xs text-left text-slate-800">
+              <thead className="bg-slate-100 text-slate-600 uppercase tracking-wider font-extrabold border-b border-slate-200 text-[11px] select-none sticky top-0">
                 <tr>
-                  <th className="py-3 px-3 text-center w-10 text-slate-500">#</th>
+                  <th className="py-3 px-3 text-center w-10 text-slate-400">#</th>
                   {activeFieldDefs.map((col) => {
                     const isSorted = sortField === col.id;
                     return (
                       <th
                         key={col.id}
                         onClick={() => handleSort(col.id)}
-                        className={`py-3 px-3.5 transition cursor-pointer hover:bg-white/5 ${col.align === "right"
+                        className={`py-3 px-3.5 transition cursor-pointer hover:bg-slate-50 ${col.align === "right"
                             ? "text-right"
                             : col.align === "center"
                               ? "text-center"
                               : "text-left"
-                          } ${isSorted ? "text-orange-400 font-black" : ""}`}
+                          } ${isSorted ? "text-orange-600 font-black" : ""}`}
                       >
                         <div className={`inline-flex items-center gap-1 ${col.align === "right" ? "justify-end" : ""}`}>
                           <span>{col.label}</span>
-                          <span className="text-[10px] text-slate-400">
+                          <span className="text-[10px] text-slate-500">
                             {isSorted ? (sortDir === "asc" ? "▲" : "▼") : "⇅"}
                           </span>
                         </div>
@@ -1977,15 +1724,15 @@ export default function CustomReportStudioPage() {
                   })}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-slate-100">
                 {paginatedRecords.map((row, idx) => {
                   const globalIdx = (page - 1) * pageSize + idx + 1;
                   return (
                     <tr
                       key={row._id || globalIdx}
-                      className="hover:bg-white/5 transition group"
+                      className="hover:bg-slate-50 transition group"
                     >
-                      <td className="py-2.5 px-3 text-center text-slate-500 font-mono text-[10px]">
+                      <td className="py-2.5 px-3 text-center text-slate-400 font-mono text-[10px]">
                         {globalIdx}
                       </td>
                       {activeFieldDefs.map((col) => {
@@ -2000,12 +1747,12 @@ export default function CustomReportStudioPage() {
                             <td key={col.id} className="py-2.5 px-3.5 text-center">
                               <span
                                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${isZero
-                                    ? "bg-slate-800 text-rose-300 border-rose-500/40"
+                                    ? "bg-rose-50 text-rose-700 border-rose-500/40"
                                     : isCrit
-                                      ? "bg-rose-500/20 text-rose-300 border-rose-500/40"
+                                      ? "bg-rose-500/20 text-rose-700 border-rose-500/40"
                                       : isMod
-                                        ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
-                                        : "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+                                        ? "bg-amber-500/20 text-amber-700 border-amber-500/40"
+                                        : "bg-emerald-500/20 text-emerald-700 border-emerald-500/40"
                                   }`}
                               >
                                 {val}
@@ -2018,12 +1765,12 @@ export default function CustomReportStudioPage() {
                           const fr = Number(val || 0);
                           const color =
                             fr >= 90
-                              ? "text-emerald-400"
+                              ? "text-emerald-600"
                               : fr >= 75
-                                ? "text-amber-400"
+                                ? "text-amber-600"
                                 : fr > 0
-                                  ? "text-rose-400"
-                                  : "text-slate-500";
+                                  ? "text-rose-600"
+                                  : "text-slate-400";
                           return (
                             <td key={col.id} className={`py-2.5 px-3.5 text-right font-bold ${color}`}>
                               {fr.toFixed(1)}%
@@ -2034,7 +1781,7 @@ export default function CustomReportStudioPage() {
                         if (col.id === "gapValLakh" || col.id === "gapValRs") {
                           const gap = Number(val || 0);
                           return (
-                            <td key={col.id} className={`py-2.5 px-3.5 text-right font-semibold ${gap > 0 ? "text-rose-400" : "text-slate-400"}`}>
+                            <td key={col.id} className={`py-2.5 px-3.5 text-right font-semibold ${gap > 0 ? "text-rose-600" : "text-slate-500"}`}>
                               {col.id === "gapValLakh" ? `₹${L2(gap)} L` : LRs(gap)}
                             </td>
                           );
@@ -2042,7 +1789,7 @@ export default function CustomReportStudioPage() {
 
                         if (col.id === "poValLakh" || col.id === "grnValLakh") {
                           return (
-                            <td key={col.id} className="py-2.5 px-3.5 text-right font-medium text-slate-200">
+                            <td key={col.id} className="py-2.5 px-3.5 text-right font-medium text-slate-800">
                               ₹{L2(Number(val || 0))} L
                             </td>
                           );
@@ -2050,7 +1797,7 @@ export default function CustomReportStudioPage() {
 
                         if (col.id === "poValRs" || col.id === "grnValRs") {
                           return (
-                            <td key={col.id} className="py-2.5 px-3.5 text-right font-medium text-slate-200">
+                            <td key={col.id} className="py-2.5 px-3.5 text-right font-medium text-slate-800">
                               {LRs(Number(val || 0))}
                             </td>
                           );
@@ -2078,7 +1825,7 @@ export default function CustomReportStudioPage() {
                                       mmdCode: row.mmdCode,
                                     })
                                   }
-                                  className="font-medium hover:text-orange-400 cursor-pointer transition truncate max-w-xs"
+                                  className="font-medium hover:text-orange-700 cursor-pointer transition truncate max-w-xs"
                                   title="Click to view SKU details"
                                 >
                                   {val}
@@ -2108,10 +1855,10 @@ export default function CustomReportStudioPage() {
 
                 {paginatedRecords.length === 0 && (
                   <tr>
-                    <td colSpan={activeFieldDefs.length + 1} className="py-12 text-center text-slate-400">
+                    <td colSpan={activeFieldDefs.length + 1} className="py-12 text-center text-slate-500">
                       <div className="text-2xl mb-1">🔍</div>
-                      <div className="text-sm font-bold text-slate-300">No records match your filters</div>
-                      <div className="text-xs text-slate-500 mt-1">Try resetting search or relaxing thresholds</div>
+                      <div className="text-sm font-bold text-slate-600">No records match your filters</div>
+                      <div className="text-xs text-slate-400 mt-1">Try resetting search or relaxing thresholds</div>
                     </td>
                   </tr>
                 )}
@@ -2119,26 +1866,26 @@ export default function CustomReportStudioPage() {
 
               {/* Totals Footer */}
               {displayRecords.length > 0 && (
-                <tfoot className="bg-[#00072D] font-bold text-slate-200 border-t-2 border-white/20 text-xs">
+                <tfoot className="bg-slate-100 font-bold text-slate-800 border-t-2 border-slate-200 text-xs">
                   <tr>
-                    <td className="py-3 px-3 text-center text-orange-400 font-black">∑</td>
+                    <td className="py-3 px-3 text-center text-orange-600 font-black">∑</td>
                     {activeFieldDefs.map((col) => {
                       if (col.id === "poNumber" || col.id === "date" || col.id === "month" || col.id === "rawSku" || col.id === "mmdName") {
-                        return <td key={col.id} className="py-3 px-3.5 text-orange-400 font-black">TOTAL SUMMARY</td>;
+                        return <td key={col.id} className="py-3 px-3.5 text-orange-600 font-black">TOTAL SUMMARY</td>;
                       }
-                      if (col.id === "poValLakh") return <td key={col.id} className="py-3 px-3.5 text-right text-white">₹{L2(summaryTotals.poVal)} L</td>;
-                      if (col.id === "grnValLakh") return <td key={col.id} className="py-3 px-3.5 text-right text-emerald-400">₹{L2(summaryTotals.grnVal)} L</td>;
-                      if (col.id === "gapValLakh") return <td key={col.id} className="py-3 px-3.5 text-right text-rose-400">₹{L2(summaryTotals.gapVal)} L</td>;
-                      if (col.id === "poValRs") return <td key={col.id} className="py-3 px-3.5 text-right text-white">{LRs(summaryTotals.poVal * 100000)}</td>;
-                      if (col.id === "grnValRs") return <td key={col.id} className="py-3 px-3.5 text-right text-emerald-400">{LRs(summaryTotals.grnVal * 100000)}</td>;
-                      if (col.id === "gapValRs") return <td key={col.id} className="py-3 px-3.5 text-right text-rose-400">{LRs(summaryTotals.gapVal * 100000)}</td>;
+                      if (col.id === "poValLakh") return <td key={col.id} className="py-3 px-3.5 text-right text-slate-900">₹{L2(summaryTotals.poVal)} L</td>;
+                      if (col.id === "grnValLakh") return <td key={col.id} className="py-3 px-3.5 text-right text-emerald-600">₹{L2(summaryTotals.grnVal)} L</td>;
+                      if (col.id === "gapValLakh") return <td key={col.id} className="py-3 px-3.5 text-right text-rose-600">₹{L2(summaryTotals.gapVal)} L</td>;
+                      if (col.id === "poValRs") return <td key={col.id} className="py-3 px-3.5 text-right text-slate-900">{LRs(summaryTotals.poVal * 100000)}</td>;
+                      if (col.id === "grnValRs") return <td key={col.id} className="py-3 px-3.5 text-right text-emerald-600">{LRs(summaryTotals.grnVal * 100000)}</td>;
+                      if (col.id === "gapValRs") return <td key={col.id} className="py-3 px-3.5 text-right text-rose-600">{LRs(summaryTotals.gapVal * 100000)}</td>;
                       if (col.id === "poQty") return <td key={col.id} className="py-3 px-3.5 text-right">{L(summaryTotals.poQty)}</td>;
                       if (col.id === "grnQty") return <td key={col.id} className="py-3 px-3.5 text-right">{L(summaryTotals.grnQty)}</td>;
                       if (col.id === "gapQty") return <td key={col.id} className="py-3 px-3.5 text-right">{L(summaryTotals.gapQty)}</td>;
-                      if (col.id === "valFr") return <td key={col.id} className="py-3 px-3.5 text-right text-orange-300">{summaryTotals.valFr.toFixed(1)}%</td>;
-                      if (col.id === "qtyFr") return <td key={col.id} className="py-3 px-3.5 text-right text-orange-300">{summaryTotals.qtyFr.toFixed(1)}%</td>;
+                      if (col.id === "valFr") return <td key={col.id} className="py-3 px-3.5 text-right text-orange-700">{summaryTotals.valFr.toFixed(1)}%</td>;
+                      if (col.id === "qtyFr") return <td key={col.id} className="py-3 px-3.5 text-right text-orange-700">{summaryTotals.qtyFr.toFixed(1)}%</td>;
                       if (col.id === "linesCount") return <td key={col.id} className="py-3 px-3.5 text-right">{L(summaryTotals.recordsCount)}</td>;
-                      return <td key={col.id} className="py-3 px-3.5 text-center text-slate-500">—</td>;
+                      return <td key={col.id} className="py-3 px-3.5 text-center text-slate-400">—</td>;
                     })}
                   </tr>
                 </tfoot>
@@ -2150,20 +1897,20 @@ export default function CustomReportStudioPage() {
         {/* ── MATRIX VIEW TABLE ── */}
         {mode === "matrix" && (
           <div className="space-y-3">
-            <div className="flex items-center justify-between text-xs text-slate-300">
+            <div className="flex items-center justify-between text-xs text-slate-600">
               <div>
-                Displaying 2D Matrix of <span className="text-orange-400 font-bold">{matrixData.rows.length}</span> rows × <span className="text-orange-400 font-bold">{matrixData.cols.length}</span> columns.
+                Displaying 2D Matrix of <span className="text-orange-600 font-bold">{matrixData.rows.length}</span> rows × <span className="text-orange-600 font-bold">{matrixData.cols.length}</span> columns.
               </div>
-              <div className="text-xs text-slate-400">
-                Metric: <span className="text-white font-bold">{MATRIX_METRICS.find((m) => m.key === matrixMetric)?.label}</span>
+              <div className="text-xs text-slate-500">
+                Metric: <span className="text-slate-900 font-bold">{MATRIX_METRICS.find((m) => m.key === matrixMetric)?.label}</span>
               </div>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-white/10 custom-scrollbar max-h-[600px]">
-              <table className="w-full text-xs text-left text-slate-200">
-                <thead className="bg-[#00072D] text-slate-300 uppercase tracking-wider font-extrabold border-b border-white/10 text-[11px] sticky top-0 z-20">
+            <div className="overflow-x-auto rounded-xl border border-slate-200 custom-scrollbar max-h-[600px]">
+              <table className="w-full text-xs text-left text-slate-800">
+                <thead className="bg-slate-100 text-slate-600 uppercase tracking-wider font-extrabold border-b border-slate-200 text-[11px] sticky top-0 z-20">
                   <tr>
-                    <th className="py-3 px-3 sticky left-0 bg-[#00072D] z-30 border-r border-white/10">
+                    <th className="py-3 px-3 sticky left-0 bg-slate-100 z-30 border-r border-slate-200">
                       {GROUP_DIMENSION_OPTIONS.find((o) => o.key === matrixRowDim)?.label}
                     </th>
                     {matrixData.cols.map((c) => (
@@ -2173,10 +1920,10 @@ export default function CustomReportStudioPage() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-slate-100">
                   {matrixData.rows.map((rName) => (
-                    <tr key={rName} className="hover:bg-white/5 transition">
-                      <td className="py-2.5 px-3 font-semibold text-white sticky left-0 bg-[#0a1238] z-10 border-r border-white/10 truncate max-w-[200px]">
+                    <tr key={rName} className="hover:bg-slate-50 transition">
+                      <td className="py-2.5 px-3 font-semibold text-slate-900 sticky left-0 bg-white z-10 border-r border-slate-200 truncate max-w-[200px]">
                         {rName}
                       </td>
                       {matrixData.cols.map((cName) => {
@@ -2191,24 +1938,24 @@ export default function CustomReportStudioPage() {
                         }
 
                         let valStr = "";
-                        let color = "text-slate-300";
+                        let color = "text-slate-600";
                         if (matrixMetric === "valFr") {
                           const fr = cell.poVal > 0 ? (cell.grnVal / cell.poVal) * 100 : 0;
                           valStr = `${fr.toFixed(1)}%`;
-                          color = fr >= 90 ? "text-emerald-400 font-bold" : fr >= 75 ? "text-amber-400 font-bold" : fr > 0 ? "text-rose-400 font-bold" : "text-slate-500";
+                          color = fr >= 90 ? "text-emerald-600 font-bold" : fr >= 75 ? "text-amber-600 font-bold" : fr > 0 ? "text-rose-600 font-bold" : "text-slate-400";
                         } else if (matrixMetric === "gapValLakh") {
                           valStr = `₹${L2(cell.gapVal)}L`;
-                          color = cell.gapVal > 0 ? "text-rose-400 font-bold" : "text-slate-400";
+                          color = cell.gapVal > 0 ? "text-rose-600 font-bold" : "text-slate-500";
                         } else if (matrixMetric === "poValLakh") {
                           valStr = `₹${L2(cell.poVal)}L`;
                         } else if (matrixMetric === "grnValLakh") {
                           valStr = `₹${L2(cell.grnVal)}L`;
-                          color = "text-emerald-400 font-bold";
+                          color = "text-emerald-600 font-bold";
                         } else if (matrixMetric === "poQty") {
                           valStr = L(cell.poQty);
                         } else if (matrixMetric === "gapQty") {
                           valStr = L(cell.gapQty);
-                          color = cell.gapQty > 0 ? "text-rose-400" : "text-slate-400";
+                          color = cell.gapQty > 0 ? "text-rose-600" : "text-slate-500";
                         }
 
                         return (
@@ -2227,43 +1974,43 @@ export default function CustomReportStudioPage() {
 
         {/* Pagination Bar (Detailed & Grouped Modes) */}
         {mode !== "matrix" && displayRecords.length > 0 && (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-white/5 text-xs text-slate-400">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100 text-xs text-slate-500">
             <div>
-              Showing page <span className="text-white font-bold">{page}</span> of{" "}
-              <span className="text-white font-bold">{totalPages}</span>
+              Showing page <span className="text-slate-900 font-bold">{page}</span> of{" "}
+              <span className="text-slate-900 font-bold">{totalPages}</span>
             </div>
 
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => setPage(1)}
                 disabled={page <= 1}
-                className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed text-xs cursor-pointer font-bold"
+                className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-xs cursor-pointer font-bold"
               >
                 « First
               </button>
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page <= 1}
-                className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed text-xs cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-xs cursor-pointer"
               >
                 ‹ Prev
               </button>
 
-              <div className="px-2 font-mono text-white font-bold">
+              <div className="px-2 font-mono text-slate-900 font-bold">
                 {page} / {totalPages}
               </div>
 
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page >= totalPages}
-                className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed text-xs cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-xs cursor-pointer"
               >
                 Next ›
               </button>
               <button
                 onClick={() => setPage(totalPages)}
                 disabled={page >= totalPages}
-                className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed text-xs cursor-pointer font-bold"
+                className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-xs cursor-pointer font-bold"
               >
                 Last »
               </button>
