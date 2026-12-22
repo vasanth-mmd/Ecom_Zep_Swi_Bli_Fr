@@ -13,6 +13,13 @@ export const BLINKIT_PARTIAL = "PO Partially Serviced";
 export const BLINKIT_ZERO = "Zero Fill PO";
 export const BLINKIT_STATUSES = [BLINKIT_FULLY, BLINKIT_PARTIAL, BLINKIT_ZERO];
 
+/**
+ * Blinkit only, set by the website (not in the sheet): a line whose Po Expiry Date is after the
+ * latest Blinkit PO date in the data is still open (see buildFromRecords). Deliberately not in
+ * BLINKIT_STATUSES: those are the statuses fill rate counts, and an open PO isn't final yet.
+ */
+export const BLINKIT_OPEN = "Open PO";
+
 /** Trades whose PO Status filter lists only their own names (no standard OPEN / EXPIRED). */
 export const OWN_STATUS_TRADES = new Set(["Blinkit"]);
 

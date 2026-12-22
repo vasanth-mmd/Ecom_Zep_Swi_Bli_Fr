@@ -5,7 +5,7 @@ import { prisma } from "./prisma";
 import { fetchGsheetRecords } from "./gsheet";
 import { lookupDepoByCity } from "./depo-mapping";
 import { ALWAYS_LISTED_STATUSES } from "./filter-cascade";
-import { blinkitStatusName } from "./po-status";
+import { BLINKIT_FULLY, BLINKIT_OPEN, blinkitStatusName } from "./po-status";
 
 /* ============================================================
    Dataset shape used everywhere:
@@ -267,6 +267,23 @@ export function buildFromRecords(recs: any[]): Dataset {
       expiryYmd,
     ]);
   }
+  // Blinkit only: a line whose expiry is after the latest Blinkit PO date in the data (e.g. data
+  // up to 18 Dec -> expiry 19 Dec or later) is still open, so it is shown as "Open PO". Lines the
+  // sheet already has as Fully Serviced stay as they are, and lines with no expiry date are skipped
+  // (expiry 0). The cutoff is Blinkit's own latest PO date, not the other trades'.
+  const blinkitTrade = maps.trade["Blinkit"];
+  if (blinkitTrade !== undefined) {
+    let cutoff = 0;
+    for (const r of rows) if (r[1] === blinkitTrade && r[11] > cutoff) cutoff = r[11];
+    let openStatus = -1;
+    // No Blinkit PO date at all (cutoff 0) means there is nothing to compare against
+    for (const r of rows) {
+      if (cutoff === 0 || r[1] !== blinkitTrade || r[13] <= cutoff || dims.status[r[5]] === BLINKIT_FULLY) continue;
+      if (openStatus < 0) openStatus = id("status", BLINKIT_OPEN);
+      r[5] = openStatus;
+    }
+  }
+
   // calendar-order the month dim
   const order = dims.month.map((m) => {
     const idx = MONTH_ORDER.indexOf(m);

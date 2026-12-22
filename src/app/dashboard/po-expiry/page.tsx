@@ -70,7 +70,7 @@ type UrgencyKey = (typeof URGENCY)[number]["key"];
    space/dash → underscore) status label so it doesn't matter whether the
    sheet stores "GRN Done", "grn-done", or "GRN_DONE". */
 const STATUS_GROUP_A = new Set(["COMPLETED", "EXPIRED", "GRN_DONE", "PO_FULLY_SERVICED", "PO_PARTIALLY_SERVICED"]);
-const STATUS_GROUP_B = new Set(["OPEN", "PENDING_ACKNOWLEDGEMENT", "ASN_CREATED", "CANCELLED", "ZERO_FILL_PO"]);
+const STATUS_GROUP_B = new Set(["OPEN", "OPEN_PO", "PENDING_ACKNOWLEDGEMENT", "ASN_CREATED", "CANCELLED", "ZERO_FILL_PO"]);
 const normStatus = (s: string) => s.trim().toUpperCase().replace(/[\s-]+/g, "_");
 
 function statusOf(daysLeft: number | null) {
