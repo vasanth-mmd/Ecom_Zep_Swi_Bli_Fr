@@ -119,15 +119,7 @@ function buildFeed_() {
   const values = n > 1 ? sheet.getRange(2, 1, n - 1, width).getValues() : [];
   timing.readMs = Date.now() - t0;
 
-  const tz = ss.getSpreadsheetTimeZone();
-  const rows = [];
-  for (let i = 0; i < values.length; i++) {
-    const r = values[i];
-    if (r.every(isBlank_)) continue;
-    rows.push(r.map(function (v) {
-      return v instanceof Date ? Utilities.formatDate(v, tz, 'yyyy-MM-dd') : v;
-    }));
-  }
+  const rows = formatRows_(values, ss.getSpreadsheetTimeZone());
   timing.rowsMs = Date.now() - t0;
 
   const packed = Utilities.newBlob(JSON.stringify({ headers: headers, rows: rows }), 'application/json');
@@ -141,6 +133,34 @@ function buildFeed_() {
   };
   writeCache_(meta, data);
   return { meta: meta, data: data };
+}
+
+/**
+ * Drops fully blank rows and writes Date cells as yyyy-MM-dd.
+ * Every Utilities.formatDate call is slow (about 0.7 ms) and the tab has ~100,000 date cells but
+ * only a few hundred different dates, so each distinct date is formatted once and reused. Doing it
+ * cell by cell took ~75 s of a ~95 s rebuild, longer than the website waits (45 s) for the feed.
+ */
+function formatRows_(values, tz) {
+  const dateText = {};
+  const rows = [];
+  for (let i = 0; i < values.length; i++) {
+    const r = values[i];
+    if (r.every(isBlank_)) continue;
+    const out = new Array(r.length);
+    for (let j = 0; j < r.length; j++) {
+      const v = r[j];
+      if (v instanceof Date) {
+        const key = v.getTime();
+        if (dateText[key] === undefined) dateText[key] = Utilities.formatDate(v, tz, 'yyyy-MM-dd');
+        out[j] = dateText[key];
+      } else {
+        out[j] = v;
+      }
+    }
+    rows.push(out);
+  }
+  return rows;
 }
 
 function writeCache_(meta, data) {
