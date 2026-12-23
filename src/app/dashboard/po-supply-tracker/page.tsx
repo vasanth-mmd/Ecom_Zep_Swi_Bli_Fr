@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { fmtIN } from "@/lib/format";
 import { loadDataset } from "@/lib/use-dataset";
 import { facetOptions, onlyAvailable } from "@/lib/filter-cascade";
@@ -474,7 +475,8 @@ export default function PoSupplyTrackerPage() {
       const gapQty = Math.max(0, poQty - grnQty);
       const gapVal = Math.max(0, poVal - grnVal);
       const fillRateQty = poQty > 0 ? Math.min(100, Math.round((grnQty / poQty) * 100)) : 0;
-      const fillRateVal = poVal > 0 ? Math.min(100, Math.round((grnVal / poVal) * 100)) : 0;
+      // Fill Rate % = GRN qty / PO qty (fillRateVal is the old field name, kept for the places that read it)
+      const fillRateVal = fillRateQty;
 
       const mmd = lookupMmd(skuStr);
       const mmdCode = mmd?.code || "";
@@ -556,7 +558,7 @@ export default function PoSupplyTrackerPage() {
     return Array.from(map.values()).map((p) => ({
       ...p,
       fillRateQty: p.poQty > 0 ? Math.min(100, Math.round((p.grnQty / p.poQty) * 100)) : 0,
-      fillRateVal: p.poVal > 0 ? Math.min(100, Math.round((p.grnVal / p.poVal) * 100)) : 0,
+      fillRateVal: p.poQty > 0 ? Math.min(100, Math.round((p.grnQty / p.poQty) * 100)) : 0, // = fillRateQty
     }));
   }, [data]);
 
@@ -702,8 +704,9 @@ export default function PoSupplyTrackerPage() {
       }
     }
 
-    const valFR = totalPoVal > 0 ? (totalGrnVal / totalPoVal) * 100 : 0;
-    const qtyFR = totalPoQty > 0 ? (totalGrnQty / totalPoQty) * 100 : 0;
+    // Fill Rate % = GRN qty / PO qty (valFR is the old field name, kept for the places that read it)
+    const qtyFR = fillRatePct(totalGrnQty, totalPoQty);
+    const valFR = qtyFR;
     const avgLead = leadTimeCount > 0 ? (leadTimeSum / leadTimeCount).toFixed(1) : "—";
 
     return {
@@ -1090,7 +1093,7 @@ export default function PoSupplyTrackerPage() {
 
           <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
             <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-              Value Fill Rate %
+              Fill Rate %
             </div>
             <div
               className={`text-xl font-extrabold mt-1 ${kpis.valFR >= 90
@@ -1103,7 +1106,7 @@ export default function PoSupplyTrackerPage() {
               {kpis.valFR.toFixed(1)}%
             </div>
             <div className="text-[11px] text-slate-500 mt-0.5">
-              Qty FR: {kpis.qtyFR.toFixed(1)}%
+              GRN qty ÷ PO qty
             </div>
           </div>
 

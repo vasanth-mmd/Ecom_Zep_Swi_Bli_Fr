@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { fmtIN } from "@/lib/format";
 
 import React, { useState, useMemo } from "react";
@@ -1037,9 +1038,9 @@ export default function FocusedDayBreakdown({
                   </td>
                   <td className="p-2.5 text-center">
                     {(() => {
-                      const poV = filteredFlatRows.reduce((s, x) => s + x.poVal, 0);
-                      const grnV = filteredFlatRows.reduce((s, x) => s + x.grnVal, 0);
-                      const fr = poV > 0 ? (grnV / poV) * 100 : 0;
+                      const poQ = filteredFlatRows.reduce((s, x) => s + x.poQty, 0);
+                      const grnQ = filteredFlatRows.reduce((s, x) => s + x.grnQty, 0);
+                      const fr = fillRatePct(grnQ, poQ); // FR % = GRN qty / PO qty
                       return (
                         <span className={`px-2 py-0.5 rounded-md font-bold text-[10px] ${getFillRatePill(fr)}`}>
                           {fr.toFixed(0)}%

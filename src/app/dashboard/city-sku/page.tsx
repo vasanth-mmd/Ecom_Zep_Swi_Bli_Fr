@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { fmtIN } from "@/lib/format";
 import { loadDataset } from "@/lib/use-dataset";
 import { facetOptions, skuOption, dateRangeFilter } from "@/lib/filter-cascade";
@@ -527,8 +528,9 @@ export default function CitySkuDashboardPage() {
       const skus: SkuRow[] = Array.from(cb.skuMap.values()).map((sb) => {
         const gapQty = Math.max(0, sb.poQty - sb.grnQty);
         const gapVal = Math.max(0, sb.poVal - sb.grnVal);
-        const frVal = sb.poVal > 0 ? (sb.grnVal / sb.poVal) * 100 : 0;
-        const frQty = sb.poQty > 0 ? (sb.grnQty / sb.poQty) * 100 : 0;
+        // Fill Rate % = GRN qty / PO qty (frVal is the old field name, kept for the places that read it)
+        const frQty = fillRatePct(sb.grnQty, sb.poQty);
+        const frVal = frQty;
         const icon = matchSkuIcon(sb.skuName);
         const boxInfo = lookupBoxQty(sb.mmdCode) || lookupBoxQty(sb.skuName);
         const unitsPerBox = boxInfo?.unitsPerBox || null;
@@ -561,8 +563,9 @@ export default function CitySkuDashboardPage() {
 
       const gapQty = Math.max(0, cb.poQty - cb.grnQty);
       const gapVal = Math.max(0, cb.poVal - cb.grnVal);
-      const frVal = cb.poVal > 0 ? (cb.grnVal / cb.poVal) * 100 : 0;
-      const frQty = cb.poQty > 0 ? (cb.grnQty / cb.poQty) * 100 : 0;
+      // Fill Rate % = GRN qty / PO qty (frVal is the old field name, kept for the places that read it)
+      const frQty = fillRatePct(cb.grnQty, cb.poQty);
+      const frVal = frQty;
 
       return {
         city: cb.city,
@@ -626,8 +629,9 @@ export default function CitySkuDashboardPage() {
 
     const gapVal = Math.max(0, poVal - grnVal);
     const gapQty = Math.max(0, poQty - grnQty);
-    const frVal = poVal > 0 ? (grnVal / poVal) * 100 : 0;
-    const frQty = poQty > 0 ? (grnQty / poQty) * 100 : 0;
+    // Fill Rate % = GRN qty / PO qty (frVal is the old field name, kept for the places that read it)
+    const frQty = fillRatePct(grnQty, poQty);
+    const frVal = frQty;
 
     // Highest deficit city
     const worstCity =
@@ -654,29 +658,35 @@ export default function CitySkuDashboardPage() {
   // Ticker broadcast sync
   useEffect(() => {
     if (!d) return;
-    const byStatus = new Map<string, { poVal: number; grnVal: number; gapVal: number; poCount: Set<number> }>();
-    const byTrade = new Map<string, { poVal: number; grnVal: number; gapVal: number }>();
-    const byCity = new Map<string, { poVal: number; grnVal: number; gapVal: number }>();
+    const byStatus = new Map<string, { poQty: number; grnQty: number; poVal: number; grnVal: number; gapVal: number; poCount: Set<number> }>();
+    const byTrade = new Map<string, { poQty: number; grnQty: number; poVal: number; grnVal: number; gapVal: number }>();
+    const byCity = new Map<string, { poQty: number; grnQty: number; poVal: number; grnVal: number; gapVal: number }>();
 
     for (const r of filteredRows) {
       const sName = d.dims.status[r[5]] || "Unknown";
       const tName = d.dims.trade[r[1]] || "Unknown";
       const cName = d.dims.city[r[3]] || "Unknown";
 
-      const sb = byStatus.get(sName) || { poVal: 0, grnVal: 0, gapVal: 0, poCount: new Set<number>() };
+      const sb = byStatus.get(sName) || { poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gapVal: 0, poCount: new Set<number>() };
+      sb.poQty += r[7];
+      sb.grnQty += r[9];
       sb.poVal += r[8];
       sb.grnVal += r[10];
       sb.gapVal += Math.max(0, r[8] - r[10]);
       sb.poCount.add(r[12]);
       byStatus.set(sName, sb);
 
-      const tb = byTrade.get(tName) || { poVal: 0, grnVal: 0, gapVal: 0 };
+      const tb = byTrade.get(tName) || { poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gapVal: 0 };
+      tb.poQty += r[7];
+      tb.grnQty += r[9];
       tb.poVal += r[8];
       tb.grnVal += r[10];
       tb.gapVal += Math.max(0, r[8] - r[10]);
       byTrade.set(tName, tb);
 
-      const cb = byCity.get(cName) || { poVal: 0, grnVal: 0, gapVal: 0 };
+      const cb = byCity.get(cName) || { poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gapVal: 0 };
+      cb.poQty += r[7];
+      cb.grnQty += r[9];
       cb.poVal += r[8];
       cb.grnVal += r[10];
       cb.gapVal += Math.max(0, r[8] - r[10]);
@@ -688,7 +698,7 @@ export default function CitySkuDashboardPage() {
       poVal: val.poVal,
       grnVal: val.grnVal,
       gapVal: val.gapVal,
-      frVal: val.poVal > 0 ? (val.grnVal / val.poVal) * 100 : 0,
+      frVal: fillRatePct(val.grnQty, val.poQty), // FR % = GRN qty / PO qty
       poCount: val.poCount.size,
     }));
 
@@ -699,7 +709,7 @@ export default function CitySkuDashboardPage() {
         poVal: val.poVal,
         grnVal: val.grnVal,
         gapVal: val.gapVal,
-        frVal: val.poVal > 0 ? (val.grnVal / val.poVal) * 100 : 0,
+        frVal: fillRatePct(val.grnQty, val.poQty),
       }))
       .sort((a, b) => b.poVal - a.poVal);
 
@@ -710,7 +720,7 @@ export default function CitySkuDashboardPage() {
         poVal: val.poVal,
         grnVal: val.grnVal,
         gapVal: val.gapVal,
-        frVal: val.poVal > 0 ? (val.grnVal / val.poVal) * 100 : 0,
+        frVal: fillRatePct(val.grnQty, val.poQty),
       }))
       .sort((a, b) => b.gapVal - a.gapVal);
 
@@ -804,8 +814,7 @@ export default function CitySkuDashboardPage() {
         "PO Qty": cg.poQty,
         "GRN Qty": cg.grnQty,
         "Gap Qty": cg.gapQty,
-        "Fill Rate % (Val)": +cg.frVal.toFixed(1),
-        "Fill Rate % (Qty)": +cg.frQty.toFixed(1),
+        "Fill Rate %": +cg.frQty.toFixed(1),
       }));
 
       summaryRows.push({
@@ -821,8 +830,7 @@ export default function CitySkuDashboardPage() {
         "PO Qty": overallKpis.poQty,
         "GRN Qty": overallKpis.grnQty,
         "Gap Qty": overallKpis.gapQty,
-        "Fill Rate % (Val)": +overallKpis.frVal.toFixed(1),
-        "Fill Rate % (Qty)": +overallKpis.frQty.toFixed(1),
+        "Fill Rate %": +overallKpis.frQty.toFixed(1),
       });
 
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summaryRows), "City Summary");
@@ -842,8 +850,7 @@ export default function CitySkuDashboardPage() {
           "GRN Value (₹L)": +s.grnVal.toFixed(2),
           "Gap Qty": s.gapQty,
           "Gap Value (₹L)": +s.gapVal.toFixed(2),
-          "Fill Rate % (Val)": +s.frVal.toFixed(1),
-          "Fill Rate % (Qty)": +s.frQty.toFixed(1),
+          "Fill Rate %": +s.frQty.toFixed(1),
           "Active POs": s.poCount,
         }));
 
@@ -859,8 +866,7 @@ export default function CitySkuDashboardPage() {
           "GRN Value (₹L)": +cg.grnVal.toFixed(2),
           "Gap Qty": cg.gapQty,
           "Gap Value (₹L)": +cg.gapVal.toFixed(2),
-          "Fill Rate % (Val)": +cg.frVal.toFixed(1),
-          "Fill Rate % (Qty)": +cg.frQty.toFixed(1),
+          "Fill Rate %": +cg.frQty.toFixed(1),
           "Active POs": cg.poCount,
         });
 
@@ -896,8 +902,7 @@ export default function CitySkuDashboardPage() {
             "GRN Value (₹L)": +s.grnVal.toFixed(2),
             "Gap Qty": s.gapQty,
             "Gap Value (₹L)": +s.gapVal.toFixed(2),
-            "Fill Rate % (Val)": +s.frVal.toFixed(1),
-            "Fill Rate % (Qty)": +s.frQty.toFixed(1),
+            "Fill Rate %": +s.frQty.toFixed(1),
             "PO Count": s.poCount,
           });
         }
@@ -916,8 +921,7 @@ export default function CitySkuDashboardPage() {
           "GRN Value (₹L)": +cg.grnVal.toFixed(2),
           "Gap Qty": cg.gapQty,
           "Gap Value (₹L)": +cg.gapVal.toFixed(2),
-          "Fill Rate % (Val)": +cg.frVal.toFixed(1),
-          "Fill Rate % (Qty)": +cg.frQty.toFixed(1),
+          "Fill Rate %": +cg.frQty.toFixed(1),
           "PO Count": cg.poCount,
         });
         rowsOut.push({}); // blank line
@@ -937,8 +941,7 @@ export default function CitySkuDashboardPage() {
         "GRN Value (₹L)": +overallKpis.grnVal.toFixed(2),
         "Gap Qty": overallKpis.gapQty,
         "Gap Value (₹L)": +overallKpis.gapVal.toFixed(2),
-        "Fill Rate % (Val)": +overallKpis.frVal.toFixed(1),
-        "Fill Rate % (Qty)": +overallKpis.frQty.toFixed(1),
+        "Fill Rate %": +overallKpis.frQty.toFixed(1),
         "PO Count": overallKpis.poCount,
       });
 
@@ -1112,11 +1115,11 @@ export default function CitySkuDashboardPage() {
     daysMap.forEach((acc) => {
       acc.bGapVal = Math.max(0, acc.bPoVal - acc.bGrnVal);
       acc.bGapQty = Math.max(0, acc.bPoQty - acc.bGrnQty);
-      acc.bFr = acc.bPoVal > 0 ? (acc.bGrnVal / acc.bPoVal) * 100 : 0;
+      acc.bFr = fillRatePct(acc.bGrnQty, acc.bPoQty);
 
       acc.aGapVal = Math.max(0, acc.aPoVal - acc.aGrnVal);
       acc.aGapQty = Math.max(0, acc.aPoQty - acc.aGrnQty);
-      acc.aFr = acc.aPoVal > 0 ? (acc.aGrnVal / acc.aPoVal) * 100 : 0;
+      acc.aFr = fillRatePct(acc.aGrnQty, acc.aPoQty);
 
       acc.deltaGapVal = acc.bGapVal - acc.aGapVal;
       acc.deltaFR = acc.bFr - acc.aFr;
@@ -1371,7 +1374,7 @@ export default function CitySkuDashboardPage() {
               {overallKpis.frVal >= 90 ? "Good" : overallKpis.frVal >= 75 ? "Medium" : "Critical"}
             </span>
           </div>
-          <div className="text-[11px] font-semibold text-slate-500 mt-0.5">Qty FR: {overallKpis.frQty.toFixed(1)}%</div>
+          <div className="text-[11px] font-semibold text-slate-500 mt-0.5">GRN qty ÷ PO qty</div>
         </div>
 
         <div className="bg-white rounded-2xl p-4 border border-purple-200 bg-purple-50/40 shadow-sm">

@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { fmtIN } from "@/lib/format";
 import { loadDataset } from "@/lib/use-dataset";
 import { facetOptions, onlyAvailable } from "@/lib/filter-cascade";
@@ -322,9 +323,9 @@ export default function MonthComparePage() {
   // Trade performance breakdown for Trade Stream bar
   const tradeStats = useMemo(() => {
     if (!d || !d.dims?.trade) return {};
-    const res: Record<string, { rows: number; po: number; grn: number; fr: number }> = {};
+    const res: Record<string, { rows: number; po: number; grn: number; pq: number; gq: number; fr: number }> = {};
     for (const t of d.dims.trade) {
-      res[t] = { rows: 0, po: 0, grn: 0, fr: 0 };
+      res[t] = { rows: 0, po: 0, grn: 0, pq: 0, gq: 0, fr: 0 };
     }
     for (const r of d.rows) {
       const t = d.dims.trade[r[1]];
@@ -332,10 +333,12 @@ export default function MonthComparePage() {
         res[t].rows++;
         res[t].po += r[PO_IDX];
         res[t].grn += r[GRN_IDX];
+        res[t].pq += r[7]; // Fill Rate % is always GRN qty / PO qty, whichever unit the toggle shows
+        res[t].gq += r[9];
       }
     }
     for (const t of Object.keys(res)) {
-      res[t].fr = res[t].po > 0 ? (res[t].grn / res[t].po) * 100 : 0;
+      res[t].fr = fillRatePct(res[t].gq, res[t].pq);
     }
     return res;
   }, [d, PO_IDX, GRN_IDX]);
@@ -690,24 +693,24 @@ export default function MonthComparePage() {
 
   // Aggregate stats — Month A and Month B independently
   const statsA = useMemo(() => {
-    const st = { po: 0, grn: 0, gap: 0, fr: 0, poCount: new Set<number>(), skus: new Set<number>(), cities: new Set<number>() };
+    const st = { po: 0, grn: 0, pq: 0, gq: 0, gap: 0, fr: 0, poCount: new Set<number>(), skus: new Set<number>(), cities: new Set<number>() };
     for (const r of filteredRowsA) {
-      st.po += r[PO_IDX]; st.grn += r[GRN_IDX];
+      st.po += r[PO_IDX]; st.grn += r[GRN_IDX]; st.pq += r[7]; st.gq += r[9];
       st.poCount.add(r[12]); st.skus.add(r[6]); st.cities.add(r[3]);
     }
     st.gap = Math.max(0, st.po - st.grn);
-    st.fr = st.po > 0 ? (st.grn / st.po) * 100 : 0;
+    st.fr = fillRatePct(st.gq, st.pq);
     return st;
   }, [filteredRowsA, PO_IDX, GRN_IDX]);
 
   const statsB = useMemo(() => {
-    const st = { po: 0, grn: 0, gap: 0, fr: 0, poCount: new Set<number>(), skus: new Set<number>(), cities: new Set<number>() };
+    const st = { po: 0, grn: 0, pq: 0, gq: 0, gap: 0, fr: 0, poCount: new Set<number>(), skus: new Set<number>(), cities: new Set<number>() };
     for (const r of filteredRowsB) {
-      st.po += r[PO_IDX]; st.grn += r[GRN_IDX];
+      st.po += r[PO_IDX]; st.grn += r[GRN_IDX]; st.pq += r[7]; st.gq += r[9];
       st.poCount.add(r[12]); st.skus.add(r[6]); st.cities.add(r[3]);
     }
     st.gap = Math.max(0, st.po - st.grn);
-    st.fr = st.po > 0 ? (st.grn / st.po) * 100 : 0;
+    st.fr = fillRatePct(st.gq, st.pq);
     return st;
   }, [filteredRowsB, PO_IDX, GRN_IDX]);
 
@@ -730,10 +733,14 @@ export default function MonthComparePage() {
       subName?: string;
       aPo: number;
       aGrn: number;
+      aPq: number;
+      aGq: number;
       aGap: number;
       aFr: number;
       bPo: number;
       bGrn: number;
+      bPq: number;
+      bGq: number;
       bGap: number;
       bFr: number;
       diffPo: number;
@@ -781,10 +788,14 @@ export default function MonthComparePage() {
           subName,
           aPo: 0,
           aGrn: 0,
+          aPq: 0,
+          aGq: 0,
           aGap: 0,
           aFr: 0,
           bPo: 0,
           bGrn: 0,
+          bPq: 0,
+          bGq: 0,
           bGap: 0,
           bFr: 0,
           diffPo: 0,
@@ -802,6 +813,8 @@ export default function MonthComparePage() {
       const item = ensureItem(r);
       item.aPo += r[PO_IDX];
       item.aGrn += r[GRN_IDX];
+      item.aPq += r[7];
+      item.aGq += r[9];
     }
 
     // Aggregate accurately from date-filtered Month B rows
@@ -809,11 +822,13 @@ export default function MonthComparePage() {
       const item = ensureItem(r);
       item.bPo += r[PO_IDX];
       item.bGrn += r[GRN_IDX];
+      item.bPq += r[7];
+      item.bGq += r[9];
     }
 
     const res: Agg[] = Array.from(map.values()).map((it) => {
-      const aFr = it.aPo > 0 ? (it.aGrn / it.aPo) * 100 : 0;
-      const bFr = it.bPo > 0 ? (it.bGrn / it.bPo) * 100 : 0;
+      const aFr = fillRatePct(it.aGq, it.aPq); // FR % = GRN qty / PO qty
+      const bFr = fillRatePct(it.bGq, it.bPq);
       const aGap = Math.max(0, it.aPo - it.aGrn);
       const bGap = Math.max(0, it.bPo - it.bGrn);
       const diffPo = it.bPo - it.aPo;
@@ -870,10 +885,14 @@ export default function MonthComparePage() {
       trades: Set<string>;
       aPo: number;
       aGrn: number;
+      aPq: number;
+      aGq: number;
       aFr: number;
       aGap: number;
       bPo: number;
       bGrn: number;
+      bPq: number;
+      bGq: number;
       bFr: number;
       bGap: number;
       diffPo: number;
@@ -904,10 +923,14 @@ export default function MonthComparePage() {
           trades: new Set<string>([tradeName]),
           aPo: 0,
           aGrn: 0,
+          aPq: 0,
+          aGq: 0,
           aFr: 0,
           aGap: 0,
           bPo: 0,
           bGrn: 0,
+          bPq: 0,
+          bGq: 0,
           bFr: 0,
           bGap: 0,
           diffPo: 0,
@@ -923,6 +946,8 @@ export default function MonthComparePage() {
       item.trades.add(tradeName);
       item.aPo += r[PO_IDX];
       item.aGrn += r[GRN_IDX];
+      item.aPq += r[7];
+      item.aGq += r[9];
     }
 
     for (const r of filteredRowsB) {
@@ -943,10 +968,14 @@ export default function MonthComparePage() {
           trades: new Set<string>([tradeName]),
           aPo: 0,
           aGrn: 0,
+          aPq: 0,
+          aGq: 0,
           aFr: 0,
           aGap: 0,
           bPo: 0,
           bGrn: 0,
+          bPq: 0,
+          bGq: 0,
           bFr: 0,
           bGap: 0,
           diffPo: 0,
@@ -962,11 +991,13 @@ export default function MonthComparePage() {
       item.trades.add(tradeName);
       item.bPo += r[PO_IDX];
       item.bGrn += r[GRN_IDX];
+      item.bPq += r[7];
+      item.bGq += r[9];
     }
 
     const items = Array.from(map.values()).map((it) => {
-      const aFr = it.aPo > 0 ? (it.aGrn / it.aPo) * 100 : 0;
-      const bFr = it.bPo > 0 ? (it.bGrn / it.bPo) * 100 : 0;
+      const aFr = fillRatePct(it.aGq, it.aPq); // FR % = GRN qty / PO qty
+      const bFr = fillRatePct(it.bGq, it.bPq);
       const aGap = Math.max(0, it.aPo - it.aGrn);
       const bGap = Math.max(0, it.bPo - it.bGrn);
       const diffPo = it.bPo - it.aPo;
@@ -1014,7 +1045,7 @@ export default function MonthComparePage() {
     if (!d || !d.dims.month) return { headers: [], rows: [] };
 
     const monthList = (d.dims.month || []).filter((m) => m && m !== "#N/A" && m !== "General");
-    const map = new Map<string, { name: string; category?: string; months: Record<string, { po: number; grn: number; gap: number; fr: number }> }>();
+    const map = new Map<string, { name: string; category?: string; months: Record<string, { po: number; grn: number; pq: number; gq: number; gap: number; fr: number }> }>();
 
     for (const r of filteredRows) {
       const m = d.dims.month[r[0]];
@@ -1042,9 +1073,9 @@ export default function MonthComparePage() {
       }
 
       if (!map.has(key)) {
-        const monthsObj: Record<string, { po: number; grn: number; gap: number; fr: number }> = {};
+        const monthsObj: Record<string, { po: number; grn: number; pq: number; gq: number; gap: number; fr: number }> = {};
         for (const mon of monthList) {
-          monthsObj[mon] = { po: 0, grn: 0, gap: 0, fr: 0 };
+          monthsObj[mon] = { po: 0, grn: 0, pq: 0, gq: 0, gap: 0, fr: 0 };
         }
         map.set(key, { name, category: cat, months: monthsObj });
       }
@@ -1056,20 +1087,26 @@ export default function MonthComparePage() {
       if (item.months[m]) {
         item.months[m].po += poVal;
         item.months[m].grn += grnVal;
+        item.months[m].pq += r[7];
+        item.months[m].gq += r[9];
       }
     }
 
     const rows = Array.from(map.values()).map((row) => {
       let totalPo = 0;
       let totalGrn = 0;
+      let totalPq = 0;
+      let totalGq = 0;
       for (const m of monthList) {
         const mData = row.months[m];
         mData.gap = Math.max(0, mData.po - mData.grn);
-        mData.fr = mData.po > 0 ? (mData.grn / mData.po) * 100 : 0;
+        mData.fr = fillRatePct(mData.gq, mData.pq);
         totalPo += mData.po;
         totalGrn += mData.grn;
+        totalPq += mData.pq;
+        totalGq += mData.gq;
       }
-      const overallFr = totalPo > 0 ? (totalGrn / totalPo) * 100 : 0;
+      const overallFr = fillRatePct(totalGq, totalPq);
       return {
         ...row,
         totalPo,

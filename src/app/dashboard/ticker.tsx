@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { fmtIN } from "@/lib/format";
 
 import { useEffect, useState } from "react";
@@ -196,12 +197,12 @@ export default function Ticker() {
       poV = 0,
       gQ = 0,
       gV = 0;
-    const trades = (d.dims.trade || []).map((t: string) => ({ t, poV: 0, gV: 0 }));
-    const cities = (d.dims.city || []).map((c: string) => ({ c, poV: 0, gV: 0 }));
+    const trades = (d.dims.trade || []).map((t: string) => ({ t, poV: 0, gV: 0, poQ: 0, gQ: 0 }));
+    const cities = (d.dims.city || []).map((c: string) => ({ c, poV: 0, gV: 0, poQ: 0, gQ: 0 }));
 
     const byStatus = new Map<
       string,
-      { poVal: number; grnVal: number; gapVal: number; poCount: Set<number> }
+      { poQty: number; grnQty: number; poVal: number; grnVal: number; gapVal: number; poCount: Set<number> }
     >();
     const pos = new Set<number>();
 
@@ -227,15 +228,23 @@ export default function Ticker() {
         pos.add(r[12]);
         trades[r[1]].poV += r[8];
         trades[r[1]].gV += r[10];
+        trades[r[1]].poQ += r[7];
+        trades[r[1]].gQ += r[9];
         cities[r[3]].poV += r[8];
         cities[r[3]].gV += r[10];
+        cities[r[3]].poQ += r[7];
+        cities[r[3]].gQ += r[9];
 
         const stb = byStatus.get(statusName) || {
+          poQty: 0,
+          grnQty: 0,
           poVal: 0,
           grnVal: 0,
           gapVal: 0,
           poCount: new Set<number>(),
         };
+        stb.poQty += r[7];
+        stb.grnQty += r[9];
         stb.poVal += r[8];
         stb.grnVal += r[10];
         stb.gapVal += Math.max(0, r[8] - r[10]);
@@ -244,7 +253,7 @@ export default function Ticker() {
       }
     }
 
-    const frV = poV ? (gV / poV) * 100 : 0;
+    const frV = fillRatePct(gQ, poQ); // Fill Rate % = GRN qty / PO qty
     const gapV = Math.max(0, poV - gV);
 
     setTickerBadge("3 STATUSES ACTIVE");
@@ -291,7 +300,7 @@ export default function Ticker() {
         status === "GRN_DONE" ||
         status === "FULLY SUPPLIED";
       const isExp = status === "EXPIRED";
-      const fr = sb.poVal > 0 ? (sb.grnVal / sb.poVal) * 100 : 0;
+      const fr = fillRatePct(sb.grnQty, sb.poQty);
 
       list.push({
         label: `${isDone ? "✓ " : isExp ? "🚨 " : "• "}${status}`,
@@ -306,7 +315,7 @@ export default function Ticker() {
 
     // Add Trades for 3 statuses
     for (const t of trades.filter((t: any) => t.poV > 0).sort((a: any, b: any) => b.poV - a.poV)) {
-      const fr = (t.gV / t.poV) * 100;
+      const fr = fillRatePct(t.gQ, t.poQ);
       list.push({
         label: t.t.toUpperCase(),
         value: L(fr, 1) + "%",
@@ -320,14 +329,14 @@ export default function Ticker() {
 
     // Add Cities for 3 statuses
     for (const c of cities
-      .map((c: any) => ({ c: c.c, gap: c.poV - c.gV, poV: c.poV, gV: c.gV }))
+      .map((c: any) => ({ c: c.c, gap: c.poV - c.gV, poV: c.poV, gV: c.gV, poQ: c.poQ, gQ: c.gQ }))
       .filter((c: any) => c.gap > 0)
       .sort((a: any, b: any) => b.gap - a.gap)
       .slice(0, 5)) {
       list.push({
         label: `${c.c.toUpperCase()} GAP`,
         value: `₹${L2(c.gap)} L`,
-        delta: `${((c.gV / (c.poV || 1)) * 100).toFixed(0)}% FR`,
+        delta: `${fillRatePct(c.gQ, c.poQ).toFixed(0)}% FR`,
         up: false,
         detail: `${c.c} value gap for 3 statuses: ₹${L2(c.gap)} Lakhs`,
       });

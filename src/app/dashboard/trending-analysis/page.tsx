@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { loadDataset } from "@/lib/use-dataset";
 import { facetOptions, onlyAvailable, skuOption } from "@/lib/filter-cascade";
 import { FilterOptionLabel, optionMatches, type FilterOption } from "../filter-option-label";
@@ -394,7 +395,7 @@ export default function TrendingAnalysisDashboard() {
 
     return filteredMonths.map((mName, idx) => {
       const data = monthMap.get(mName) || { demandVal: 0, suppliedVal: 0, poQty: 0, grnQty: 0, poIds: new Set<number>() };
-      const fr = data.demandVal > 0 ? +((data.suppliedVal / data.demandVal) * 100).toFixed(1) : 0;
+      const fr = +fillRatePct(data.grnQty, data.poQty).toFixed(1); // FR % = GRN qty / PO qty
       const gapVal = Math.max(0, data.demandVal - data.suppliedVal);
 
       return {
@@ -446,6 +447,8 @@ export default function TrendingAnalysisDashboard() {
       }
       item.monthly[mName].demandVal += poVal;
       item.monthly[mName].suppliedVal += grnVal;
+      item.monthly[mName].poQty += r[7] || 0;
+      item.monthly[mName].grnQty += r[9] || 0;
     });
 
     const result: SkuTrendRow[] = [];
@@ -463,8 +466,8 @@ export default function TrendingAnalysisDashboard() {
       let lastMonthVal = 0;
 
       filteredMonths.forEach((mName, idx) => {
-        const mData = val.monthly[mName] || { demandVal: 0, suppliedVal: 0 };
-        const fr = mData.demandVal > 0 ? +((mData.suppliedVal / mData.demandVal) * 100).toFixed(1) : 0;
+        const mData = val.monthly[mName] || { demandVal: 0, suppliedVal: 0, poQty: 0, grnQty: 0 };
+        const fr = +fillRatePct(mData.grnQty, mData.poQty).toFixed(1); // FR % = GRN qty / PO qty
         const gapVal = Math.max(0, mData.demandVal - mData.suppliedVal);
 
         stats[mName] = { demandVal: mData.demandVal, suppliedVal: mData.suppliedVal, fr, gapVal };
@@ -532,19 +535,23 @@ export default function TrendingAnalysisDashboard() {
 
     let totDem = 0;
     let totSup = 0;
+    let totPoQty = 0;
+    let totGrnQty = 0;
     let peakDem = 0;
     let peakMonth = monthlyTrends[0].monthName;
 
     monthlyTrends.forEach((m) => {
       totDem += m.demandVal;
       totSup += m.suppliedVal;
+      totPoQty += m.poQty;
+      totGrnQty += m.grnQty;
       if (m.demandVal > peakDem) {
         peakDem = m.demandVal;
         peakMonth = m.monthName;
       }
     });
 
-    const avgFr = totDem > 0 ? +((totSup / totDem) * 100).toFixed(1) : 0;
+    const avgFr = +fillRatePct(totGrnQty, totPoQty).toFixed(1); // FR % = GRN qty / PO qty
     const totalGap = Math.max(0, totDem - totSup);
 
     let growthPct = 0;

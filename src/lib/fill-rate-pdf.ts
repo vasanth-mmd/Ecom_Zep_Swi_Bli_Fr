@@ -95,7 +95,7 @@ export function buildFillRateDoc(data: any, opts: FillRatePdfOpts): jsPDF {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   const periodTxt = isFr ? `${m.periods.curLabel}` : `${m.periods.curLabel} vs ${m.periods.lastLabel} (points)`;
-  doc.text(`${m.basis === "qty" ? "GRN qty ÷ PO qty" : "GRN ₹ ÷ PO ₹"}  ·  ${periodTxt}  ·  ${m.scopeLabel}`, marginX, 40);
+  doc.text(`GRN qty ÷ PO qty  ·  ${periodTxt}  ·  ${m.scopeLabel}`, marginX, 40);
   const summaryTxt = `${m.summary.rowsBelow} of ${m.rows.length} ${dimTitle} rows below ${isFr ? "90%" : "last period"}`;
   doc.setFontSize(9);
   doc.text(summaryTxt, pageW - marginX, 24, { align: "right" });

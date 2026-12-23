@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { fmtIN } from "@/lib/format";
 import { loadDataset } from "@/lib/use-dataset";
 import { facetOptions, skuOption, dateRangeFilter } from "@/lib/filter-cascade";
@@ -280,8 +281,8 @@ const DICTIONARY_FIELDS = [
   {
     name: "Fill Rate % (FR %)",
     type: "Derived Metric",
-    source: "Formula: (GRN Value / PO Value) * 100",
-    description: "Fulfillment percentage by value and by quantity.",
+    source: "Formula: (GRN Qty / PO Qty) * 100",
+    description: "Fulfillment percentage by quantity (units supplied ÷ units ordered).",
     rules: "Color-coded: ≥90% Emerald (Good), 75-89% Amber (Medium), <75% Rose (Critical).",
   },
   {
@@ -474,8 +475,9 @@ export default function DataSourcePage() {
 
     const gapVal = Math.max(0, poVal - grnVal);
     const gapQty = Math.max(0, poQty - grnQty);
-    const frVal = poVal > 0 ? (grnVal / poVal) * 100 : 0;
-    const frQty = poQty > 0 ? (grnQty / poQty) * 100 : 0;
+    // Fill Rate % = GRN qty / PO qty (frVal is the old field name, kept for the places that read it)
+    const frQty = fillRatePct(grnQty, poQty);
+    const frVal = frQty;
 
     return {
       rowCount: filteredRawRows.length,
@@ -577,7 +579,7 @@ export default function DataSourcePage() {
       "GRN Value (Lakhs)",
       "Gap Qty",
       "Gap Value (Lakhs)",
-      "FR Value %",
+      "FR %",
       "PO Date",
       "PO Status",
       "PO Expiry Date",
@@ -590,7 +592,7 @@ export default function DataSourcePage() {
       const g = mmdGroup(sku);
       const gapQty = Math.max(0, r[7] - r[9]);
       const gapVal = Math.max(0, r[8] - r[10]);
-      const frVal = r[8] > 0 ? (r[10] / r[8]) * 100 : 0;
+      const frVal = fillRatePct(r[9], r[7]); // FR % = GRN qty / PO qty
 
       return [
         `"${d.dims.po[r[12]] || ""}"`,
@@ -983,7 +985,7 @@ export default function DataSourcePage() {
                   {filteredKpis.frVal >= 90 ? "Good" : filteredKpis.frVal >= 75 ? "Medium" : "Critical"}
                 </span>
               </div>
-              <div className="text-[11px] font-semibold text-slate-500">Qty FR: {filteredKpis.frQty.toFixed(1)}%</div>
+              <div className="text-[11px] font-semibold text-slate-500">{L(filteredKpis.grnQty, 0)} of {L(filteredKpis.poQty, 0)} units</div>
             </div>
           </div>
 

@@ -38,7 +38,7 @@ export default function FillRateReportPage() {
   // Report controls
   const [breakdown, setBreakdown] = useState<FrBreakdown>("city");
   const [colDim, setColDim] = useState<FrColDim>("category");
-  const [basis, setBasis] = useState<FrBasis>("qty");
+  const basis: FrBasis = "qty"; // Fill rate is always GRN qty ÷ PO qty
   const [metric, setMetric] = useState<FrMetric>("delta");
   // Channels: empty set = all; otherwise the picked ones. Defaults to Swiggy + Zepto.
   const [pickedChannels, setPickedChannels] = useState<Set<string>>(new Set(["Swiggy", "Zepto"]));
@@ -301,7 +301,7 @@ export default function FillRateReportPage() {
     }
     const tag = (data.meta?.date_max || "").replace(/-/g, "");
     const dim = breakdown.charAt(0).toUpperCase() + breakdown.slice(1);
-    const caption = `📊 *MILKY MIST DAIRY FOODS LTD*\n📌 *FILL-RATE HEATMAP — ${dim.toUpperCase()} × ${colDim === "category" ? "CATEGORY" : "CHANNEL"}*\n🗓️ ${frMatrix?.periods.curLabel} vs ${frMatrix?.periods.lastLabel} · ${basis === "qty" ? "by quantity" : "by value"}\n👤 ${c.name} (${c.role})`;
+    const caption = `📊 *MILKY MIST DAIRY FOODS LTD*\n📌 *FILL-RATE HEATMAP — ${dim.toUpperCase()} × ${colDim === "category" ? "CATEGORY" : "CHANNEL"}*\n🗓️ ${frMatrix?.periods.curLabel} vs ${frMatrix?.periods.lastLabel} · by quantity\n👤 ${c.name} (${c.role})`;
     try {
       const res = await fetch("/api/whatsapp-send", {
         method: "POST",
@@ -421,7 +421,7 @@ export default function FillRateReportPage() {
             setSendErrors((p) => ({ ...p, [c.id]: e.message }));
             continue;
           }
-          const caption = `📊 *MILKY MIST DAIRY FOODS LTD*\n📌 *${tr.toUpperCase()} — FILL-RATE ${v.label}*\n🗓️ ${frMatrix?.periods.curLabel} vs ${frMatrix?.periods.lastLabel} · by ${basis === "qty" ? "quantity" : "value"}\n👤 ${c.name} (${c.role})`;
+          const caption = `📊 *MILKY MIST DAIRY FOODS LTD*\n📌 *${tr.toUpperCase()} — FILL-RATE ${v.label}*\n🗓️ ${frMatrix?.periods.curLabel} vs ${frMatrix?.periods.lastLabel} · by quantity\n👤 ${c.name} (${c.role})`;
           try {
             const res = await fetch("/api/whatsapp-send", {
               method: "POST",
@@ -546,11 +546,6 @@ export default function FillRateReportPage() {
               <Pill key={v} active={colDim === v} color="blue" onClick={() => setColDim(v)}>{l}</Pill>
             ))}
           </Control>
-          <Control label="Basis">
-            {([["qty", "By Qty"], ["value", "By Value"]] as [FrBasis, string][]).map(([v, l]) => (
-              <Pill key={v} active={basis === v} color="emerald" onClick={() => setBasis(v)}>{l}</Pill>
-            ))}
-          </Control>
         </div>
 
         {/* Trade / channels — pick individually, or quick presets */}
@@ -628,7 +623,7 @@ export default function FillRateReportPage() {
       <div className="rounded-2xl bg-white dark:bg-[#071727] border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
         <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap text-[11px]">
           <span className="text-slate-500 dark:text-slate-400">
-            {basis === "qty" ? "GRN qty ÷ PO qty" : "GRN ₹ ÷ PO ₹"} · {frMatrix?.scopeLabel} ·{" "}
+            GRN qty ÷ PO qty · {frMatrix?.scopeLabel} ·{" "}
             {metric === "fillrate" ? `fill rate % (${frMatrix?.periods.curLabel})` : "change in points"}
           </span>
           <span className="font-bold text-amber-600 dark:text-amber-400">
@@ -774,7 +769,7 @@ export default function FillRateReportPage() {
         <div>
           <h2 className="font-black text-slate-900 dark:text-white text-sm flex items-center gap-2">📣 Trade-wise comparison broadcast</h2>
           <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-            For each trade, sends two PDFs to every ticked member: a month-on-month <b>City × Category</b> heatmap and a <b>Day-wise</b> comparison (this month vs last), keeping the filters above. {basis === "qty" ? "By quantity." : "By value."}
+            For each trade, sends two PDFs to every ticked member: a month-on-month <b>City × Category</b> heatmap and a <b>Day-wise</b> comparison (this month vs last), keeping the filters above. By quantity.
           </p>
         </div>
 

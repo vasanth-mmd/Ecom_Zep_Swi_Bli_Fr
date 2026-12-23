@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { loadDataset } from "@/lib/use-dataset";
 import { facetOptions, onlyAvailable } from "@/lib/filter-cascade";
 
@@ -398,7 +399,7 @@ export default function WhatsAppReportsPage() {
   const [frOpen, setFrOpen] = useState<boolean>(false);
   const [frBreakdown, setFrBreakdown] = useState<FrBreakdown>("city");
   const [frColDim, setFrColDim] = useState<FrColDim>("category");
-  const [frBasis, setFrBasis] = useState<FrBasis>("qty");
+  const frBasis: FrBasis = "qty"; // Fill rate is always GRN qty ÷ PO qty
   // Channel scope for the heatmap: "sz" = Swiggy + Zepto only, "all" = every channel.
   const [frChannelScope, setFrChannelScope] = useState<"sz" | "all">("sz");
   const [customNote, setCustomNote] = useState<string>("");
@@ -803,7 +804,7 @@ export default function WhatsAppReportsPage() {
         const grnVal = r[10] || 0;
         const gapQty = Math.max(0, poQty - grnQty);
         const gapVal = Math.max(0, poVal - grnVal);
-        const fr = poVal > 0 ? (grnVal / poVal) * 100 : 0;
+        const fr = fillRatePct(r[9] || 0, r[7] || 0); // FR % = GRN qty / PO qty
         const st = isExpired ? "Expired PO" : "Open PO";
 
         csvRows.push([
@@ -875,7 +876,7 @@ export default function WhatsAppReportsPage() {
         const poVal = r[8] || 0;
         const grnVal = r[10] || 0;
         const gapVal = Math.max(0, poVal - grnVal);
-        const fr = poVal > 0 ? (grnVal / poVal) * 100 : 0;
+        const fr = fillRatePct(r[9] || 0, r[7] || 0); // FR % = GRN qty / PO qty
 
         csvRows.push([
           dateStr,
@@ -941,7 +942,7 @@ export default function WhatsAppReportsPage() {
         const poVal = r[8] || 0;
         const grnVal = r[10] || 0;
         const gapVal = Math.max(0, poVal - grnVal);
-        const fr = poVal > 0 ? (grnVal / poVal) * 100 : 0;
+        const fr = fillRatePct(r[9] || 0, r[7] || 0); // FR % = GRN qty / PO qty
 
         csvRows.push([
           weekLabel,
@@ -1005,7 +1006,7 @@ export default function WhatsAppReportsPage() {
         const poVal = r[8] || 0;
         const grnVal = r[10] || 0;
         const gapVal = Math.max(0, poVal - grnVal);
-        const fr = poVal > 0 ? (grnVal / poVal) * 100 : 0;
+        const fr = fillRatePct(r[9] || 0, r[7] || 0); // FR % = GRN qty / PO qty
 
         csvRows.push([
           cycleName,
@@ -1074,7 +1075,7 @@ export default function WhatsAppReportsPage() {
         const cat = data.dims.category[r[4]];
         const poVal = r[8] || 0;
         const grnVal = r[10] || 0;
-        const fr = poVal > 0 ? (grnVal / poVal) * 100 : 0;
+        const fr = fillRatePct(r[9] || 0, r[7] || 0); // FR % = GRN qty / PO qty
         csvRows.push([
           `"${poNumber.replace(/"/g, '""')}"`,
           m,
@@ -1309,7 +1310,7 @@ export default function WhatsAppReportsPage() {
     }
     const dateTag = (selectedDate || data.meta?.date_max || "").replace(/-/g, "");
     const dimName = frBreakdown.charAt(0).toUpperCase() + frBreakdown.slice(1);
-    const caption = `📊 *MILKY MIST DAIRY FOODS LTD*\n📌 *FILL-RATE HEATMAP — ${dimName.toUpperCase()} × CHANNEL*\n🗓️ ${frMatrix?.periods.curLabel} vs ${frMatrix?.periods.lastLabel} · ${frBasis === "qty" ? "by quantity" : "by value"}\n👤 Recipient: *${contact.name}* (${contact.role})`;
+    const caption = `📊 *MILKY MIST DAIRY FOODS LTD*\n📌 *FILL-RATE HEATMAP — ${dimName.toUpperCase()} × CHANNEL*\n🗓️ ${frMatrix?.periods.curLabel} vs ${frMatrix?.periods.lastLabel} · by quantity\n👤 Recipient: *${contact.name}* (${contact.role})`;
     return postWhatsApp(
       contact,
       {
@@ -2975,21 +2976,6 @@ export default function WhatsAppReportsPage() {
                           ))}
                         </div>
                         <div className="flex items-center gap-1">
-                          {([["qty", "By Qty"], ["value", "By Value"]] as [FrBasis, string][]).map(([v, lbl]) => (
-                            <button
-                              key={v}
-                              onClick={() => setFrBasis(v)}
-                              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                                frBasis === v
-                                  ? "bg-emerald-600 text-white shadow-xs"
-                                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200"
-                              }`}
-                            >
-                              {lbl}
-                            </button>
-                          ))}
-                        </div>
-                        <div className="flex items-center gap-1">
                           <span className="text-[10px] font-black text-slate-400 uppercase mr-0.5">Channels:</span>
                           {([["sz", "Swiggy + Zepto"], ["all", "All"]] as ["sz" | "all", string][]).map(([v, lbl]) => (
                             <button
@@ -3017,7 +3003,7 @@ export default function WhatsAppReportsPage() {
                             <span className="text-slate-500 dark:text-slate-400">
                               <b className="text-slate-700 dark:text-slate-200">{frMatrix.periods.curLabel}</b> vs{" "}
                               <b className="text-slate-700 dark:text-slate-200">{frMatrix.periods.lastLabel}</b> ·{" "}
-                              {frBasis === "qty" ? "GRN qty ÷ PO qty" : "GRN ₹ ÷ PO ₹"} · {frMatrix.scopeLabel}
+                              GRN qty ÷ PO qty · {frMatrix.scopeLabel}
                             </span>
                             <span className="font-bold text-amber-600 dark:text-amber-400">
                               {frMatrix.summary.rowsBelow} of {frMatrix.rows.length} below last month

@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { fmtIN } from "@/lib/format";
 import { loadDataset } from "@/lib/use-dataset";
 import { facetOptions, onlyAvailable } from "@/lib/filter-cascade";
@@ -774,17 +775,20 @@ export default function GrowthIntelligencePage() {
       let totalHistoryDemand = 0;
       let totalHistorySupplied = 0;
       let totalHistoryPoQty = 0;
+      let totalHistoryGrnQty = 0;
 
       filteredMonthsWindow.forEach((m, idx) => {
         let d = data.monthlyDemand[m] || 0;
         let s = data.monthlySupplied[m] || 0;
         const q = data.monthlyPoQty[m] || 0;
+        const gq = data.monthlyGrnQty[m] || 0;
 
         totalHistoryDemand += d;
         totalHistorySupplied += s;
         totalHistoryPoQty += q;
+        totalHistoryGrnQty += gq;
 
-        monthlyFr[m] = d > 0 ? +((s / d) * 100).toFixed(1) : 0;
+        monthlyFr[m] = +fillRatePct(gq, q).toFixed(1); // FR % = GRN qty / PO qty
 
         if (idx > 0) {
           const prevM = filteredMonthsWindow[idx - 1];
@@ -845,7 +849,7 @@ export default function GrowthIntelligencePage() {
             : latestProjectedPoQty > 0 ? 100 : 0)
         : latestMoMGrowth;
 
-      const avgFr = totalHistoryDemand > 0 ? +((totalHistorySupplied / totalHistoryDemand) * 100).toFixed(1) : 0;
+      const avgFr = +fillRatePct(totalHistoryGrnQty, totalHistoryPoQty).toFixed(1);
 
       // Classification: Low Growth if negative MoM or negative overall growth
       let classification: "LOW" | "STAGNANT" | "HIGH" = "STAGNANT";
@@ -984,6 +988,7 @@ export default function GrowthIntelligencePage() {
 
       const monthlyFr: Record<string, number> = {};
       let totalPoQty = 0;
+      let totalGrnQty = 0;
       let totalDemandVal = 0;
       let totalGrnVal = 0;
 
@@ -991,12 +996,14 @@ export default function GrowthIntelligencePage() {
         const v = val.monthlyVal[m] || 0;
         const gv = val.monthlyGrnVal[m] || 0;
         const q = val.monthlyQty[m] || 0;
+        const gq = val.monthlyGrnQty[m] || 0;
 
         totalDemandVal += v;
         totalGrnVal += gv;
         totalPoQty += q;
+        totalGrnQty += gq;
 
-        monthlyFr[m] = v > 0 ? +((gv / v) * 100).toFixed(1) : 0;
+        monthlyFr[m] = +fillRatePct(gq, q).toFixed(1); // FR % = GRN qty / PO qty
       });
 
       const firstMonth = filteredMonthsWindow[0];
@@ -1040,7 +1047,7 @@ export default function GrowthIntelligencePage() {
         : compareTargetVal > 0 ? 100 : 0;
 
       const latestFr = monthlyFr[latestMonth] || 0;
-      const avgFr = totalDemandVal > 0 ? +((totalGrnVal / totalDemandVal) * 100).toFixed(1) : 0;
+      const avgFr = +fillRatePct(totalGrnQty, totalPoQty).toFixed(1);
 
       let diagnosis = "";
       if (inProgressMonthInfo.isPartial && latestQty === 0 && (val.monthlyQty[lastClosedMonth] || 0) > 0) {
@@ -1178,6 +1185,7 @@ export default function GrowthIntelligencePage() {
         monthlyQty: Record<string, number>;
         monthlyVal: Record<string, number>;
         monthlyGrnVal: Record<string, number>;
+        monthlyGrnQty: Record<string, number>;
       }>;
     }>();
 
@@ -1198,6 +1206,7 @@ export default function GrowthIntelligencePage() {
       const poVal = r[8] < 1000 ? r[8] * 100000 : r[8];
       const grnVal = r[10] < 1000 ? r[10] * 100000 : r[10];
       const poQty = r[7] || 0;
+      const grnQty = r[9] || 0;
 
       if (!catMap.has(catName)) {
         catMap.set(catName, {
@@ -1216,6 +1225,7 @@ export default function GrowthIntelligencePage() {
           monthlyQty: {},
           monthlyVal: {},
           monthlyGrnVal: {},
+          monthlyGrnQty: {},
         });
       }
 
@@ -1223,6 +1233,7 @@ export default function GrowthIntelligencePage() {
       sEntry.monthlyQty[mName] = (sEntry.monthlyQty[mName] || 0) + poQty;
       sEntry.monthlyVal[mName] = (sEntry.monthlyVal[mName] || 0) + poVal;
       sEntry.monthlyGrnVal[mName] = (sEntry.monthlyGrnVal[mName] || 0) + grnVal;
+      sEntry.monthlyGrnQty[mName] = (sEntry.monthlyGrnQty[mName] || 0) + grnQty;
     });
 
     const result: CategoryMultiMonth[] = [];
@@ -1274,9 +1285,7 @@ export default function GrowthIntelligencePage() {
             ? +(((compareSkuVal - firstSkuVal) / firstSkuVal) * 100).toFixed(1)
             : -100;
 
-          const latestFr = latestSkuVal > 0
-            ? +(((sData.monthlyGrnVal[latestMonth] || 0) / latestSkuVal) * 100).toFixed(1)
-            : 0;
+          const latestFr = +fillRatePct(sData.monthlyGrnQty[latestMonth] || 0, latestSkuQty).toFixed(1); // FR % = GRN qty / PO qty
 
           nonGrowingSkus.push({
             skuName,
@@ -1355,6 +1364,7 @@ export default function GrowthIntelligencePage() {
       monthlyDemand: Record<string, number>;
       monthlyQty: Record<string, number>;
       monthlyGrnVal: Record<string, number>;
+      monthlyGrnQty: Record<string, number>;
       trades: Set<string>;
     }>>();
 
@@ -1383,6 +1393,7 @@ export default function GrowthIntelligencePage() {
       const poVal = r[8] < 1000 ? r[8] * 100000 : r[8];
       const grnVal = r[10] < 1000 ? r[10] * 100000 : r[10];
       const poQty = r[7] || 0;
+      const grnQty = r[9] || 0;
 
       if (!citySkuStats.has(cName)) {
         citySkuStats.set(cName, new Map());
@@ -1394,6 +1405,7 @@ export default function GrowthIntelligencePage() {
           monthlyDemand: {},
           monthlyQty: {},
           monthlyGrnVal: {},
+          monthlyGrnQty: {},
           trades: new Set(),
         });
       }
@@ -1401,6 +1413,7 @@ export default function GrowthIntelligencePage() {
       item.monthlyDemand[mName] = (item.monthlyDemand[mName] || 0) + poVal;
       item.monthlyQty[mName] = (item.monthlyQty[mName] || 0) + poQty;
       item.monthlyGrnVal[mName] = (item.monthlyGrnVal[mName] || 0) + grnVal;
+      item.monthlyGrnQty[mName] = (item.monthlyGrnQty[mName] || 0) + grnQty;
       if (tName) item.trades.add(tName);
     });
 
@@ -1439,7 +1452,8 @@ export default function GrowthIntelligencePage() {
           const mmd = lookupMmd(skuName);
           const icon = matchSkuIcon(mmd?.name || skuName);
           const sourceLatestGrn = sData.monthlyGrnVal[latestMonth] || 0;
-          const sourceLatestFr = sourceLatestDemand > 0 ? +((sourceLatestGrn / (sData.monthlyDemand[latestMonth] || 1)) * 100).toFixed(1) : 0;
+          // FR % = GRN qty / PO qty
+          const sourceLatestFr = +fillRatePct(sData.monthlyGrnQty[latestMonth] || 0, sData.monthlyQty[latestMonth] || 0).toFixed(1);
           const estimatedNearCityVal = Math.round(sourceLatestDemand * 0.65);
 
           opportunities.push({
@@ -1506,6 +1520,7 @@ export default function GrowthIntelligencePage() {
       monthlyQty: Record<string, number>;
       monthlyVal: Record<string, number>;
       monthlyGrnVal: Record<string, number>;
+      monthlyGrnQty: Record<string, number>;
     }>();
 
     rows.forEach((r) => {
@@ -1538,17 +1553,20 @@ export default function GrowthIntelligencePage() {
           monthlyQty: {},
           monthlyVal: {},
           monthlyGrnVal: {},
+          monthlyGrnQty: {},
         });
       }
 
       const poVal = r[8] < 1000 ? r[8] * 100000 : r[8];
       const grnVal = r[10] < 1000 ? r[10] * 100000 : r[10];
       const poQty = r[7] || 0;
+      const grnQty = r[9] || 0;
 
       const item = comboMap.get(key)!;
       item.monthlyQty[mName] = (item.monthlyQty[mName] || 0) + poQty;
       item.monthlyVal[mName] = (item.monthlyVal[mName] || 0) + poVal;
       item.monthlyGrnVal[mName] = (item.monthlyGrnVal[mName] || 0) + grnVal;
+      item.monthlyGrnQty[mName] = (item.monthlyGrnQty[mName] || 0) + grnQty;
     });
 
     const drops: MoMQtyDropMultiMonth[] = [];
@@ -1562,13 +1580,14 @@ export default function GrowthIntelligencePage() {
         const q = item.monthlyQty[m] || 0;
         const v = item.monthlyVal[m] || 0;
         const gv = item.monthlyGrnVal[m] || 0;
+        const gq = item.monthlyGrnQty[m] || 0;
 
         if (q > peakQty) {
           peakQty = q;
           peakMonth = m;
         }
 
-        monthlyFr[m] = v > 0 ? +((gv / v) * 100).toFixed(1) : 0;
+        monthlyFr[m] = +fillRatePct(gq, q).toFixed(1); // FR % = GRN qty / PO qty
       });
 
       const latestQty = item.monthlyQty[latestMonth] || 0;

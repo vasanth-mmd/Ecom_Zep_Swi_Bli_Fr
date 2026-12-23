@@ -1,6 +1,7 @@
 import type { Dataset } from "@/lib/dataset";
 import { mmdGroup } from "@/lib/mmd-mapping";
 import { lookupDepoByCity } from "@/lib/depo-mapping";
+import { fillRatePct } from "@/lib/fr-formula";
 
 /* Server-side equivalent of the 5 tables on the FR Summary dashboard page
    (City / SKU / Trade / Region / Depo), used to build the daily email
@@ -9,7 +10,9 @@ import { lookupDepoByCity } from "@/lib/depo-mapping";
 
 export type ReportRow = {
   name: string; mmdCode: string; mmdName: string;
-  poCount: number; poVal: number; grnVal: number; gap: number; fr: number;
+  poCount: number; poQty: number; grnQty: number; poVal: number; grnVal: number; gap: number;
+  /** Fill Rate % = GRN Qty / PO Qty x 100 (fillRatePct). */
+  fr: number;
 };
 export type ReportTable = { key: string; title: string; nameCol: string; rows: ReportRow[]; total: ReportRow };
 
@@ -66,7 +69,7 @@ export function buildFrTables(d: Dataset, sourceRows: number[][] = d.rows): Repo
   return TABLES.map((t) => {
     const names = t.key === "depo" ? d.dims.city : d.dims[t.key];
     const tableRows = t.key === "depo" && swiggyIdx !== -1 ? sourceRows.filter((r: number[]) => r[1] === swiggyIdx) : sourceRows;
-    type A = { name: string; mmdCode: string; mmdName: string; poVal: number; grnVal: number; pos: Set<number> };
+    type A = { name: string; mmdCode: string; mmdName: string; poQty: number; grnQty: number; poVal: number; grnVal: number; pos: Set<number> };
     const bag = new Map<number | string, A>();
     for (const r of tableRows) {
       const i: number | string = t.key === "sku" ? skuGroupKey[r[t.rowIdx]] : r[t.rowIdx];
@@ -80,23 +83,23 @@ export function buildFrTables(d: Dataset, sourceRows: number[][] = d.rows): Repo
           code = dep?.depo || "—";
           mmdName = dep?.state || "—";
         }
-        a = { name, mmdCode: code, mmdName, poVal: 0, grnVal: 0, pos: new Set() };
+        a = { name, mmdCode: code, mmdName, poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, pos: new Set() };
         bag.set(i, a);
       }
-      a.poVal += r[8]; a.grnVal += r[10]; a.pos.add(r[12]);
+      a.poQty += r[7]; a.grnQty += r[9]; a.poVal += r[8]; a.grnVal += r[10]; a.pos.add(r[12]);
     }
     const rows: ReportRow[] = Array.from(bag.values())
       .map((a) => ({
         name: a.name, mmdCode: a.mmdCode, mmdName: a.mmdName, poCount: a.pos.size,
-        poVal: a.poVal, grnVal: a.grnVal, gap: a.poVal - a.grnVal,
-        fr: a.poVal ? (a.grnVal / a.poVal) * 100 : 0,
+        poQty: a.poQty, grnQty: a.grnQty, poVal: a.poVal, grnVal: a.grnVal, gap: a.poVal - a.grnVal,
+        fr: fillRatePct(a.grnQty, a.poQty),
       }))
       .sort((x, y) => y.poVal - x.poVal);
     const tot = rows.reduce(
-      (acc, a) => ({ poCount: acc.poCount + a.poCount, poVal: acc.poVal + a.poVal, grnVal: acc.grnVal + a.grnVal, gap: acc.gap + a.gap }),
-      { poCount: 0, poVal: 0, grnVal: 0, gap: 0 }
+      (acc, a) => ({ poCount: acc.poCount + a.poCount, poQty: acc.poQty + a.poQty, grnQty: acc.grnQty + a.grnQty, poVal: acc.poVal + a.poVal, grnVal: acc.grnVal + a.grnVal, gap: acc.gap + a.gap }),
+      { poCount: 0, poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gap: 0 }
     );
-    const total: ReportRow = { name: "TOTAL", mmdCode: "", mmdName: "", ...tot, fr: tot.poVal ? (tot.grnVal / tot.poVal) * 100 : 0 };
+    const total: ReportRow = { name: "TOTAL", mmdCode: "", mmdName: "", ...tot, fr: fillRatePct(tot.grnQty, tot.poQty) };
     return { key: t.key, title: t.title, nameCol: t.nameCol, rows, total };
   });
 }

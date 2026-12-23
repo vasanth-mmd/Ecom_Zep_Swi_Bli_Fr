@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { fmtIN } from "@/lib/format";
 import { loadDataset } from "@/lib/use-dataset";
 import { facetOptions, skuOption, dateRangeFilter } from "@/lib/filter-cascade";
@@ -58,7 +59,7 @@ const ALL_FIELDS: FieldDef[] = [
   { id: "poQty", label: "PO Quantity (Cases)", shortLabel: "PO Qty", group: "Quantities", defaultSelectedDetailed: true, defaultSelectedGrouped: true, align: "right", isNumeric: true },
   { id: "grnQty", label: "GRN Received Qty (Cases)", shortLabel: "GRN Qty", group: "Quantities", defaultSelectedDetailed: true, defaultSelectedGrouped: true, align: "right", isNumeric: true },
   { id: "gapQty", label: "Gap / Shortfall Qty (Cases)", shortLabel: "Gap Qty", group: "Quantities", defaultSelectedDetailed: true, defaultSelectedGrouped: true, align: "right", isNumeric: true },
-  { id: "qtyFr", label: "Quantity Fill Rate (%)", shortLabel: "Qty FR %", group: "Quantities", defaultSelectedDetailed: false, defaultSelectedGrouped: false, align: "right", isNumeric: true },
+  { id: "qtyFr", label: "Fill Rate (%) = GRN Qty ÷ PO Qty", shortLabel: "FR %", group: "Quantities", defaultSelectedDetailed: true, defaultSelectedGrouped: true, align: "right", isNumeric: true },
 
   // Financials
   { id: "poValLakh", label: "PO Value (₹ Lakhs)", shortLabel: "PO Val (₹L)", group: "Financials", defaultSelectedDetailed: true, defaultSelectedGrouped: true, align: "right", isNumeric: true },
@@ -67,7 +68,6 @@ const ALL_FIELDS: FieldDef[] = [
   { id: "grnValRs", label: "GRN Value (Actual ₹)", shortLabel: "GRN Val (₹)", group: "Financials", defaultSelectedDetailed: false, defaultSelectedGrouped: false, align: "right", isNumeric: true },
   { id: "gapValLakh", label: "Gap Value (₹ Lakhs)", shortLabel: "Gap Val (₹L)", group: "Financials", defaultSelectedDetailed: true, defaultSelectedGrouped: true, align: "right", isNumeric: true },
   { id: "gapValRs", label: "Gap Value (Actual ₹)", shortLabel: "Gap Val (₹)", group: "Financials", defaultSelectedDetailed: false, defaultSelectedGrouped: false, align: "right", isNumeric: true },
-  { id: "valFr", label: "Value Fill Rate (%)", shortLabel: "Value FR %", group: "Financials", defaultSelectedDetailed: true, defaultSelectedGrouped: true, align: "right", isNumeric: true },
 
   // Performance
   { id: "frBadge", label: "FR Health Status", shortLabel: "FR Health", group: "Performance", defaultSelectedDetailed: true, defaultSelectedGrouped: true, align: "center" },
@@ -89,7 +89,7 @@ const GROUP_DIMENSION_OPTIONS = [
 ];
 
 const MATRIX_METRICS = [
-  { key: "valFr", label: "Value FR % (Fill Rate)", unit: "%" },
+  { key: "qtyFr", label: "Fill Rate % (GRN Qty ÷ PO Qty)", unit: "%" },
   { key: "gapValLakh", label: "Gap Value (₹ Lakhs)", unit: "₹L" },
   { key: "poValLakh", label: "PO Value (₹ Lakhs)", unit: "₹L" },
   { key: "grnValLakh", label: "GRN Value (₹ Lakhs)", unit: "₹L" },
@@ -282,16 +282,16 @@ const BUILT_IN_PRESETS: QuickPreset[] = [
     description: "Every transactional line-item with PO#, SKU, City, Qty, Values, Status and MMD mappings",
     icon: "📦",
     mode: "detailed",
-    columns: ["poNumber", "date", "month", "trade", "region", "city", "category", "status", "mmdCode", "mmdName", "poQty", "grnQty", "gapQty", "poValLakh", "grnValLakh", "gapValLakh", "valFr", "frBadge"],
+    columns: ["poNumber", "date", "month", "trade", "region", "city", "category", "status", "mmdCode", "mmdName", "poQty", "grnQty", "gapQty", "poValLakh", "grnValLakh", "gapValLakh", "qtyFr", "frBadge"],
   },
   {
     id: "sku-gap-perf",
     name: "SKU Gap & Fill Rate Performance",
-    description: "Aggregated SKU-level totals for PO Qty, GRN Qty, Gap Value, and Value FR %",
+    description: "Aggregated SKU-level totals for PO Qty, GRN Qty, Gap Value, and Fill Rate %",
     icon: "🥛",
     mode: "grouped",
     groupedDims: ["sku"],
-    columns: ["category", "mmdCode", "mmdName", "poQty", "grnQty", "gapQty", "poValLakh", "grnValLakh", "gapValLakh", "valFr", "frBadge", "linesCount"],
+    columns: ["category", "mmdCode", "mmdName", "poQty", "grnQty", "gapQty", "poValLakh", "grnValLakh", "gapValLakh", "qtyFr", "frBadge", "linesCount"],
   },
   {
     id: "city-depo-audit",
@@ -300,7 +300,7 @@ const BUILT_IN_PRESETS: QuickPreset[] = [
     icon: "🏙️",
     mode: "grouped",
     groupedDims: ["city", "depo", "state"],
-    columns: ["region", "city", "depo", "state", "linesCount", "poValLakh", "grnValLakh", "gapValLakh", "valFr", "frBadge"],
+    columns: ["region", "city", "depo", "state", "linesCount", "poValLakh", "grnValLakh", "gapValLakh", "qtyFr", "frBadge"],
   },
   {
     id: "critical-shortfall",
@@ -309,7 +309,7 @@ const BUILT_IN_PRESETS: QuickPreset[] = [
     icon: "🚨",
     mode: "detailed",
     frFilter: "critical",
-    columns: ["poNumber", "date", "city", "category", "mmdCode", "mmdName", "poQty", "grnQty", "gapQty", "gapValLakh", "valFr", "status", "frBadge"],
+    columns: ["poNumber", "date", "city", "category", "mmdCode", "mmdName", "poQty", "grnQty", "gapQty", "gapValLakh", "qtyFr", "status", "frBadge"],
   },
   {
     id: "daily-po-tracker",
@@ -318,7 +318,7 @@ const BUILT_IN_PRESETS: QuickPreset[] = [
     icon: "📅",
     mode: "grouped",
     groupedDims: ["date", "city"],
-    columns: ["date", "city", "linesCount", "poQty", "grnQty", "gapQty", "poValLakh", "grnValLakh", "gapValLakh", "valFr", "frBadge"],
+    columns: ["date", "city", "linesCount", "poQty", "grnQty", "gapQty", "poValLakh", "grnValLakh", "gapValLakh", "qtyFr", "frBadge"],
   },
   {
     id: "category-summary",
@@ -327,12 +327,12 @@ const BUILT_IN_PRESETS: QuickPreset[] = [
     icon: "🧀",
     mode: "grouped",
     groupedDims: ["category"],
-    columns: ["category", "linesCount", "poQty", "grnQty", "gapQty", "poValLakh", "grnValLakh", "gapValLakh", "valFr", "frBadge"],
+    columns: ["category", "linesCount", "poQty", "grnQty", "gapQty", "poValLakh", "grnValLakh", "gapValLakh", "qtyFr", "frBadge"],
   },
   {
     id: "sku-city-matrix",
     name: "SKU × City Matrix (Fill Rate %)",
-    description: "2D Cross-tab matrix showing Value FR % for each SKU across all operating cities",
+    description: "2D Cross-tab matrix showing Fill Rate % (GRN Qty ÷ PO Qty) for each SKU across all operating cities",
     icon: "🧮",
     mode: "matrix",
     columns: [],
@@ -350,7 +350,7 @@ export default function CustomReportStudioPage() {
   const [groupedDims, setGroupedDims] = useState<string[]>(["sku"]);
   const [matrixRowDim, setMatrixRowDim] = useState<string>("sku");
   const [matrixColDim, setMatrixColDim] = useState<string>("city");
-  const [matrixMetric, setMatrixMetric] = useState<string>("valFr");
+  const [matrixMetric, setMatrixMetric] = useState<string>("qtyFr");
 
   // Selected Columns
   const [selectedColumns, setSelectedColumns] = useState<string[]>(() =>
@@ -528,7 +528,7 @@ export default function CustomReportStudioPage() {
       const poVal = r[8] || 0;
       const grnVal = r[10] || 0;
       const gapVal = Math.max(0, poVal - grnVal);
-      const fr = poVal > 0 ? (grnVal / poVal) * 100 : 0;
+      const fr = fillRatePct(r[9] || 0, r[7] || 0); // FR % = GRN qty / PO qty
 
       // Threshold filters
       if (minPoVal > 0 && poVal < minPoVal) return false;
@@ -571,16 +571,15 @@ export default function CustomReportStudioPage() {
       const poValRs = poValLakh * 100000;
       const grnValRs = grnValLakh * 100000;
       const gapValRs = gapValLakh * 100000;
-      const valFr = poValLakh > 0 ? (grnValLakh / poValLakh) * 100 : 0;
-      const qtyFr = poQty > 0 ? (grnQty / poQty) * 100 : 0;
+      const qtyFr = fillRatePct(grnQty, poQty); // FR % = GRN qty / PO qty
 
       const mg = mmdGroup(rawSku);
       const depoEntry = lookupDepoByCity(city);
 
       let frBadge = "🟢 Healthy";
-      if (valFr < 0.1 && poValLakh > 0) frBadge = "⛔ Zero Supply";
-      else if (valFr < 75) frBadge = "🔴 Critical";
-      else if (valFr < 90) frBadge = "🟡 Moderate";
+      if (qtyFr < 0.1 && poQty > 0) frBadge = "⛔ Zero Supply";
+      else if (qtyFr < 75) frBadge = "🔴 Critical";
+      else if (qtyFr < 90) frBadge = "🟡 Moderate";
 
       let supplyStatus = "Fully Supplied";
       if (grnQty === 0 && poQty > 0) supplyStatus = "Zero Supply";
@@ -613,7 +612,6 @@ export default function CustomReportStudioPage() {
         grnValRs,
         gapValLakh,
         gapValRs,
-        valFr,
         frBadge,
         supplyStatus,
         linesCount: 1,
@@ -679,13 +677,12 @@ export default function CustomReportStudioPage() {
 
     // Finalize ratios
     return Array.from(map.values()).map((acc) => {
-      const valFr = acc.poValLakh > 0 ? (acc.grnValLakh / acc.poValLakh) * 100 : 0;
-      const qtyFr = acc.poQty > 0 ? (acc.grnQty / acc.poQty) * 100 : 0;
+      const qtyFr = fillRatePct(acc.grnQty, acc.poQty);
 
       let frBadge = "🟢 Healthy";
-      if (valFr < 0.1 && acc.poValLakh > 0) frBadge = "⛔ Zero Supply";
-      else if (valFr < 75) frBadge = "🔴 Critical";
-      else if (valFr < 90) frBadge = "🟡 Moderate";
+      if (qtyFr < 0.1 && acc.poQty > 0) frBadge = "⛔ Zero Supply";
+      else if (qtyFr < 75) frBadge = "🔴 Critical";
+      else if (qtyFr < 90) frBadge = "🟡 Moderate";
 
       let supplyStatus = "Fully Supplied";
       if (acc.grnQty === 0 && acc.poQty > 0) supplyStatus = "Zero Supply";
@@ -693,7 +690,6 @@ export default function CustomReportStudioPage() {
 
       return {
         ...acc,
-        valFr,
         qtyFr,
         frBadge,
         supplyStatus,
@@ -758,12 +754,11 @@ export default function CustomReportStudioPage() {
       poQty += r.poQty;
       grnQty += r.grnQty;
       gapQty += r.gapQty;
-      if (r.valFr < 0.1 && r.poValLakh > 0) zeroCount++;
-      else if (r.valFr < 75) criticalCount++;
+      if (r.qtyFr < 0.1 && r.poQty > 0) zeroCount++;
+      else if (r.qtyFr < 75) criticalCount++;
     }
 
-    const valFr = poVal > 0 ? (grnVal / poVal) * 100 : 0;
-    const qtyFr = poQty > 0 ? (grnQty / poQty) * 100 : 0;
+    const qtyFr = fillRatePct(grnQty, poQty);
 
     return {
       recordsCount: lineItemRecords.length,
@@ -773,7 +768,6 @@ export default function CustomReportStudioPage() {
       poQty,
       grnQty,
       gapQty,
-      valFr,
       qtyFr,
       zeroCount,
       criticalCount,
@@ -853,7 +847,8 @@ export default function CustomReportStudioPage() {
   const applyPreset = (preset: QuickPreset) => {
     setMode(preset.mode);
     if (preset.groupedDims) setGroupedDims(preset.groupedDims);
-    if (preset.columns && preset.columns.length > 0) setSelectedColumns(preset.columns);
+    // Layouts saved before the Value Fill Rate column was removed: show its replacement (the quantity-based FR %) instead
+    if (preset.columns && preset.columns.length > 0) setSelectedColumns(Array.from(new Set(preset.columns.map((c: string) => (c === "valFr" ? "qtyFr" : c)))));
     if (preset.frFilter) setFrFilter(preset.frFilter);
     else setFrFilter("all");
     if (preset.minGapVal !== undefined) setMinGapVal(preset.minGapVal);
@@ -908,7 +903,7 @@ export default function CustomReportStudioPage() {
       const rowObj: Record<string, any> = {};
       for (const f of activeFieldDefs) {
         let val = (r as any)[f.id];
-        if (f.id === "valFr" || f.id === "qtyFr") {
+        if (f.id === "qtyFr") {
           rowObj[f.label] = +Number(val || 0).toFixed(1);
         } else if (f.id === "poValLakh" || f.id === "grnValLakh" || f.id === "gapValLakh") {
           rowObj[f.label] = +Number(val || 0).toFixed(2);
@@ -956,7 +951,7 @@ export default function CustomReportStudioPage() {
         { Parameter: "Total PO Value (₹ Lakhs)", Value: +summaryTotals.poVal.toFixed(2) },
         { Parameter: "Total GRN Value (₹ Lakhs)", Value: +summaryTotals.grnVal.toFixed(2) },
         { Parameter: "Total Gap Value (₹ Lakhs)", Value: +summaryTotals.gapVal.toFixed(2) },
-        { Parameter: "Overall Value Fill Rate %", Value: +summaryTotals.valFr.toFixed(1) },
+        { Parameter: "Overall Fill Rate % (GRN Qty ÷ PO Qty)", Value: +summaryTotals.qtyFr.toFixed(1) },
         { Parameter: "Total PO Quantity", Value: summaryTotals.poQty },
         { Parameter: "Total GRN Quantity", Value: summaryTotals.grnQty },
         { Parameter: "Total Gap Quantity", Value: summaryTotals.gapQty },
@@ -1054,7 +1049,7 @@ export default function CustomReportStudioPage() {
       doc.text("TOTAL PO VALUE", 50, 96);
       doc.text("GRN DELIVERED", 200, 96);
       doc.text("GAP / LOSS VALUE", 350, 96);
-      doc.text("VALUE FILL RATE", 500, 96);
+      doc.text("FILL RATE (QTY)", 500, 96);
       doc.text("TOTAL ORDERS / LINES", 650, 96);
 
       doc.setFontSize(12);
@@ -1064,8 +1059,8 @@ export default function CustomReportStudioPage() {
       doc.text(`₹${L2(summaryTotals.grnVal)} L`, 200, 114);
       doc.setTextColor(239, 68, 68); // Rose
       doc.text(`₹${L2(summaryTotals.gapVal)} L`, 350, 114);
-      doc.setTextColor(summaryTotals.valFr >= 90 ? 16 : summaryTotals.valFr >= 75 ? 217 : 225, summaryTotals.valFr >= 90 ? 185 : summaryTotals.valFr >= 75 ? 119 : 29, summaryTotals.valFr >= 90 ? 129 : summaryTotals.valFr >= 75 ? 6 : 72);
-      doc.text(`${summaryTotals.valFr.toFixed(1)}%`, 500, 114);
+      doc.setTextColor(summaryTotals.qtyFr >= 90 ? 16 : summaryTotals.qtyFr >= 75 ? 217 : 225, summaryTotals.qtyFr >= 90 ? 185 : summaryTotals.qtyFr >= 75 ? 119 : 29, summaryTotals.qtyFr >= 90 ? 129 : summaryTotals.qtyFr >= 75 ? 6 : 72);
+      doc.text(`${summaryTotals.qtyFr.toFixed(1)}%`, 500, 114);
       doc.setTextColor(15, 23, 42);
       doc.text(`${L(summaryTotals.recordsCount)} records`, 650, 114);
 
@@ -1074,7 +1069,7 @@ export default function CustomReportStudioPage() {
       const tableBody = currentRecords.slice(0, 300).map((r) =>
         activeFieldDefs.map((f) => {
           const val = (r as any)[f.id];
-          if (f.id === "valFr" || f.id === "qtyFr") return `${Number(val || 0).toFixed(1)}%`;
+          if (f.id === "qtyFr") return `${Number(val || 0).toFixed(1)}%`;
           if (f.id === "poValLakh" || f.id === "grnValLakh" || f.id === "gapValLakh") return L2(val || 0);
           if (f.id === "poQty" || f.id === "grnQty" || f.id === "gapQty" || f.id === "linesCount") return L(val || 0);
           return String(val ?? "");
@@ -1566,12 +1561,12 @@ export default function CustomReportStudioPage() {
 
         <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-1">
           <div className="text-[10px] font-extrabold uppercase tracking-wider text-orange-600">
-            Overall Value Fill Rate
+            Overall Fill Rate
           </div>
           <div className="text-xl font-black text-orange-700">
-            {summaryTotals.valFr.toFixed(1)}%
+            {summaryTotals.qtyFr.toFixed(1)}%
           </div>
-          <div className="text-[10px] text-slate-500">Qty FR: {summaryTotals.qtyFr.toFixed(1)}%</div>
+          <div className="text-[10px] text-slate-500">GRN qty ÷ PO qty</div>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-1">
@@ -1761,7 +1756,7 @@ export default function CustomReportStudioPage() {
                           );
                         }
 
-                        if (col.id === "valFr" || col.id === "qtyFr") {
+                        if (col.id === "qtyFr") {
                           const fr = Number(val || 0);
                           const color =
                             fr >= 90
@@ -1882,7 +1877,6 @@ export default function CustomReportStudioPage() {
                       if (col.id === "poQty") return <td key={col.id} className="py-3 px-3.5 text-right">{L(summaryTotals.poQty)}</td>;
                       if (col.id === "grnQty") return <td key={col.id} className="py-3 px-3.5 text-right">{L(summaryTotals.grnQty)}</td>;
                       if (col.id === "gapQty") return <td key={col.id} className="py-3 px-3.5 text-right">{L(summaryTotals.gapQty)}</td>;
-                      if (col.id === "valFr") return <td key={col.id} className="py-3 px-3.5 text-right text-orange-700">{summaryTotals.valFr.toFixed(1)}%</td>;
                       if (col.id === "qtyFr") return <td key={col.id} className="py-3 px-3.5 text-right text-orange-700">{summaryTotals.qtyFr.toFixed(1)}%</td>;
                       if (col.id === "linesCount") return <td key={col.id} className="py-3 px-3.5 text-right">{L(summaryTotals.recordsCount)}</td>;
                       return <td key={col.id} className="py-3 px-3.5 text-center text-slate-400">—</td>;
@@ -1939,8 +1933,8 @@ export default function CustomReportStudioPage() {
 
                         let valStr = "";
                         let color = "text-slate-600";
-                        if (matrixMetric === "valFr") {
-                          const fr = cell.poVal > 0 ? (cell.grnVal / cell.poVal) * 100 : 0;
+                        if (matrixMetric === "qtyFr") {
+                          const fr = fillRatePct(cell.grnQty, cell.poQty);
                           valStr = `${fr.toFixed(1)}%`;
                           color = fr >= 90 ? "text-emerald-600 font-bold" : fr >= 75 ? "text-amber-600 font-bold" : fr > 0 ? "text-rose-600 font-bold" : "text-slate-400";
                         } else if (matrixMetric === "gapValLakh") {

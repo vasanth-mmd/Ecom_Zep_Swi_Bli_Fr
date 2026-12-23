@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { fmtIN } from "@/lib/format";
 import { loadDataset } from "@/lib/use-dataset";
 import { facetOptions, selectionFilter } from "@/lib/filter-cascade";
@@ -1030,7 +1031,7 @@ export default function PriorityPoPage() {
 
       const skuGapQty = Math.max(0, r[7] - r[9]);
       const skuGapVal = Math.max(0, r[8] - r[10]);
-      const skuFr = r[8] > 0 ? (r[10] / r[8]) * 100 : 0;
+      const skuFr = fillRatePct(r[9], r[7]); // FR % = GRN qty / PO qty
 
       const g = mmdGroup(skuName);
       entry.skus.push({
@@ -1051,8 +1052,9 @@ export default function PriorityPoPage() {
       .map((item) => {
         const gapQty = Math.max(0, item.poQty - item.grnQty);
         const gapVal = Math.max(0, item.poVal - item.grnVal);
-        const frVal = item.poVal > 0 ? (item.grnVal / item.poVal) * 100 : 0;
-        const frQty = item.poQty > 0 ? (item.grnQty / item.poQty) * 100 : 0;
+        // Fill Rate % = GRN qty / PO qty (the name frVal is kept for the many places that read it)
+        const frVal = fillRatePct(item.grnQty, item.poQty);
+        const frQty = frVal;
 
         // Check if any row in portal says Completed, GRN Done, or Fully Supplied
         const isPortalCompleted = Array.from(item.portalStatuses).some(

@@ -26,6 +26,7 @@
    ============================================================ */
 
 import { mmdGroup } from "./mmd-mapping";
+import { fillRatePct } from "./fr-formula";
 
 type Bucket = { poQty: number; poVal: number; grnQty: number; grnVal: number; pos: Set<number> };
 const mkB = (): Bucket => ({ poQty: 0, poVal: 0, grnQty: 0, grnVal: 0, pos: new Set() });
@@ -33,7 +34,8 @@ const add = (b: Bucket, r: number[]) => {
   b.poQty += r[7]; b.poVal += r[8]; b.grnQty += r[9]; b.grnVal += r[10]; b.pos.add(r[12]);
 };
 const r1 = (n: number) => +(Math.round(n * 10) / 10).toFixed(1);
-const fr = (grn: number, po: number) => (po > 0 ? +((grn / po) * 100).toFixed(1) : 0);
+// Fill Rate % = GRN Qty / PO Qty x 100, 1 decimal. Always pass quantities, never values (see fr-formula.ts).
+const fr = (grnQty: number, poQty: number) => +fillRatePct(grnQty, poQty).toFixed(1);
 const clampPct = (n: number) => Math.max(0, Math.min(100, +n.toFixed(1)));
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
 
@@ -127,7 +129,7 @@ export function buildForecast(d: any) {
       month: `${MONTH_NAMES[(ym % 100) - 1]} ${Math.floor(ym / 100)}`,
       ym, complete,
       poVal: r1(b.poVal), grnVal: r1(b.grnVal), gapVal: r1(b.poVal - b.grnVal),
-      frValPct: fr(b.grnVal, b.poVal), frQtyPct: fr(b.grnQty, b.poQty),
+      frPct: fr(b.grnQty, b.poQty),
       poCount: b.pos.size,
       rampUp: b.poVal < maxPo * RAMP_UP_SHARE,
     };
@@ -141,13 +143,19 @@ export function buildForecast(d: any) {
   /* ---------- current-month run-rate projection ---------- */
   const activeDays = days.filter((x) => yOf(x) * 100 + mOf(x) === curYm);
   const recentDays = activeDays.slice(-14);
-  let rPo = 0, rGrn = 0;
-  for (const dd of recentDays) { const b = byDay.get(dd)!; rPo += b.poVal; rGrn += b.grnVal; }
+  let rPo = 0, rGrn = 0, rPoQty = 0, rGrnQty = 0;
+  for (const dd of recentDays) { const b = byDay.get(dd)!; rPo += b.poVal; rGrn += b.grnVal; rPoQty += b.poQty; rGrnQty += b.grnQty; }
   const perDayPo = recentDays.length ? rPo / recentDays.length : 0;
   const perDayGrn = recentDays.length ? rGrn / recentDays.length : 0;
+  const perDayPoQty = recentDays.length ? rPoQty / recentDays.length : 0;
+  const perDayGrnQty = recentDays.length ? rGrnQty / recentDays.length : 0;
   const remaining = Math.max(0, dim - elapsed);
   const projPo = cur.poVal + perDayPo * remaining;
   const projGrn = cur.grnVal + perDayGrn * remaining;
+  // The fill rate itself is projected from quantities
+  const curBucket = byYm.get(curYm)!;
+  const projPoQty = curBucket.poQty + perDayPoQty * remaining;
+  const projGrnQty = curBucket.grnQty + perDayGrnQty * remaining;
   const scaleToFullMonth = partial && cur.poVal > 0 ? projPo / cur.poVal : 1;
 
   const monthEndProjection = partial
@@ -155,11 +163,11 @@ export function buildForecast(d: any) {
         month: cur.month,
         daysElapsed: elapsed, daysInMonth: dim,
         monthCompletedPct: +((elapsed / dim) * 100).toFixed(1),
-        mtdPoVal: cur.poVal, mtdGrnVal: cur.grnVal, mtdGapVal: cur.gapVal, mtdFrValPct: cur.frValPct,
+        mtdPoVal: cur.poVal, mtdGrnVal: cur.grnVal, mtdGapVal: cur.gapVal, mtdFrPct: cur.frPct,
         projectedPoVal: r1(projPo),
         projectedGrnVal: r1(projGrn),
         projectedGapVal: r1(projPo - projGrn),
-        projectedFrValPct: fr(projGrn, projPo),
+        projectedFrPct: fr(projGrnQty, projPoQty),
         method: `month-to-date + (average of the last ${recentDays.length} active days x ${remaining} remaining days)`,
       }
     : null;
@@ -168,18 +176,18 @@ export function buildForecast(d: any) {
   const last30 = days.slice(-30);
   const dailySeries = last30.map((dd) => {
     const b = byDay.get(dd)!;
-    return { date: fmtDay(dd), frValPct: fr(b.grnVal, b.poVal), poVal: r1(b.poVal) };
+    return { date: fmtDay(dd), frPct: fr(b.grnQty, b.poQty), poVal: r1(b.poVal) };
   });
-  const dFit = ols(dailySeries.map((x) => x.frValPct));
+  const dFit = ols(dailySeries.map((x) => x.frPct));
   const movAvg = (arr: number[], w: number) =>
     arr.map((_, i) => {
       const s = arr.slice(Math.max(0, i - w + 1), i + 1);
       return +(s.reduce((a, b) => a + b, 0) / s.length).toFixed(1);
     });
-  const ma7 = movAvg(dailySeries.map((x) => x.frValPct), 7);
+  const ma7 = movAvg(dailySeries.map((x) => x.frPct), 7);
   const ma7Latest = ma7[ma7.length - 1] ?? 0;
   const dailyReliable = dFit.r2 >= 0.15 && dFit.n >= 10;
-  const dailyVolatility = +stdev(dailySeries.map((x) => x.frValPct)).toFixed(1);
+  const dailyVolatility = +stdev(dailySeries.map((x) => x.frPct)).toFixed(1);
 
   const dailyMomentum = {
     windowDays: dailySeries.length,
@@ -200,15 +208,15 @@ export function buildForecast(d: any) {
   };
 
   /* ---------- next-month forecast ---------- */
-  const curFr = partial ? (monthEndProjection?.projectedFrValPct ?? cur.frValPct) : cur.frValPct;
+  const curFr = partial ? (monthEndProjection?.projectedFrPct ?? cur.frPct) : cur.frPct;
   const prevRep = rep.length >= 2 ? rep[rep.length - 2] : null;
-  const lastMove = prevRep ? +(curFr - prevRep.frValPct).toFixed(1) : 0;
+  const lastMove = prevRep ? +(curFr - prevRep.frPct).toFixed(1) : 0;
 
   let forecastFr: number, band: number, methodName: string, confidence: string,
       trendSlope = 0, fitR2 = 0, nextPo: number;
 
   if (repComplete.length >= 3) {
-    const f = ols(repComplete.map((m) => m.frValPct));
+    const f = ols(repComplete.map((m) => m.frPct));
     const p = ols(repComplete.map((m) => m.poVal));
     const trendNext = clampPct(at(f, f.n));
     forecastFr = clampPct(0.55 * trendNext + 0.45 * curFr);
@@ -229,7 +237,7 @@ export function buildForecast(d: any) {
 
   const nextMonth = {
     month: `${MONTH_NAMES[curM % 12]} ${curM === 12 ? curY + 1 : curY}`,
-    forecastFrValPct: forecastFr,
+    forecastFrPct: forecastFr,
     rangeLowPct: clampPct(forecastFr - band),
     rangeHighPct: clampPct(forecastFr + band),
     forecastPoVal: r1(nextPo),
@@ -249,11 +257,11 @@ export function buildForecast(d: any) {
     const k = weekdayOf(dd);
     let b = wd.get(k); if (!b) { b = mkB(); wd.set(k, b); }
     const s = byDay.get(dd)!;
-    b.poVal += s.poVal; b.grnVal += s.grnVal;
+    b.poVal += s.poVal; b.grnVal += s.grnVal; b.poQty += s.poQty; b.grnQty += s.grnQty;
   }
   const weekdayPattern = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
     .filter((k) => wd.has(k))
-    .map((k) => ({ day: k, frValPct: fr(wd.get(k)!.grnVal, wd.get(k)!.poVal), poVal: r1(wd.get(k)!.poVal) }));
+    .map((k) => ({ day: k, frPct: fr(wd.get(k)!.grnQty, wd.get(k)!.poQty), poVal: r1(wd.get(k)!.poVal) }));
 
   /* ---------- latest vs previous representative month ---------- */
   const repYms = rep.map((m) => m.ym);
@@ -268,8 +276,8 @@ export function buildForecast(d: any) {
     const c = curPeriod != null ? inner?.get(curPeriod) : undefined;
     const p = prevPeriod != null ? inner?.get(prevPeriod) : undefined;
     if (!c || c.poVal <= 0) return null;
-    const nowFr = fr(c.grnVal, c.poVal);
-    const wasFr = p && p.poVal > 0 ? fr(p.grnVal, p.poVal) : null;
+    const nowFr = fr(c.grnQty, c.poQty);
+    const wasFr = p && p.poQty > 0 ? fr(p.grnQty, p.poQty) : null;
     const move = wasFr == null ? 0 : +(nowFr - wasFr).toFixed(1);
     // cap the carried-forward move: one big swing should not extrapolate away
     const proj = clampPct(nowFr + DAMP * clamp(move, -10, 10));
@@ -295,8 +303,8 @@ export function buildForecast(d: any) {
       const c = inner.get(curPeriod);
       const p = inner.get(prevPeriod);
       if (!c || c.poVal < minPoVal || !p || p.poVal <= 0) return;
-      const nowFr = fr(c.grnVal, c.poVal);
-      const wasFr = fr(p.grnVal, p.poVal);
+      const nowFr = fr(c.grnQty, c.poQty);
+      const wasFr = fr(p.grnQty, p.poQty);
       const drop = +(wasFr - nowFr).toFixed(1);
       if (drop <= 1) return;
       const fullMonthPo = c.poVal * scaleToFullMonth;

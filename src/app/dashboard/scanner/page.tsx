@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { loadDataset } from "@/lib/use-dataset";
 
 import { useEffect, useState, useMemo, useCallback, useRef } from "react";
@@ -450,8 +451,9 @@ export default function ScannerDashboardPage() {
       const icon = matchSkuIcon(skuName || rawSkuName);
       const meta = inferProductMeta(skuName || rawSkuName);
 
-      const baseFr = entry.baseVal > 0 ? Math.min(100, (entry.baseGrnVal / entry.baseVal) * 100) : 0;
-      const compFr = entry.compVal > 0 ? Math.min(100, (entry.compGrnVal / entry.compVal) * 100) : 0;
+      // FR % = GRN qty / PO qty
+      const baseFr = Math.min(100, fillRatePct(entry.baseGrnQty, entry.baseQty));
+      const compFr = Math.min(100, fillRatePct(entry.compGrnQty, entry.compQty));
 
       const demandGrowthPct =
         entry.baseVal > 0
@@ -509,16 +511,25 @@ export default function ScannerDashboardPage() {
     let baseGrnVal = 0;
     let compVal = 0;
     let compGrnVal = 0;
+    let baseQty = 0;
+    let baseGrnQty = 0;
+    let compQty = 0;
+    let compGrnQty = 0;
 
     for (const r of momRecords) {
       baseVal += r.basePoVal;
       baseGrnVal += r.baseGrnVal;
       compVal += r.compPoVal;
       compGrnVal += r.compGrnVal;
+      baseQty += r.basePoQty;
+      baseGrnQty += r.baseGrnQty;
+      compQty += r.compPoQty;
+      compGrnQty += r.compGrnQty;
     }
 
-    const baseFr = baseVal > 0 ? (baseGrnVal / baseVal) * 100 : 0;
-    const compFr = compVal > 0 ? (compGrnVal / compVal) * 100 : 0;
+    // FR % = GRN qty / PO qty
+    const baseFr = fillRatePct(baseGrnQty, baseQty);
+    const compFr = fillRatePct(compGrnQty, compQty);
     const demandGrowth = baseVal > 0 ? ((compVal - baseVal) / baseVal) * 100 : 0;
     const frDelta = compFr - baseFr;
     const baseGap = Math.max(0, baseVal - baseGrnVal);

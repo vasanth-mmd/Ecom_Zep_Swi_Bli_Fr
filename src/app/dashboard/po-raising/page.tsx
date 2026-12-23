@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { fmtIN } from "@/lib/format";
 import { loadDataset } from "@/lib/use-dataset";
 import { facetOptions } from "@/lib/filter-cascade";
@@ -335,19 +336,21 @@ export default function DailyPoRaisingDashboard() {
       };
     }
 
-    const dateMap = new Map<number, { poCount: Set<number>; rowCount: number; poVal: number; grnVal: number }>();
+    const dateMap = new Map<number, { poCount: Set<number>; rowCount: number; poVal: number; grnVal: number; poQty: number; grnQty: number }>();
 
     for (const r of data.rows) {
       const dt = r[11];
       if (dt > 0) {
         if (!dateMap.has(dt)) {
-          dateMap.set(dt, { poCount: new Set(), rowCount: 0, poVal: 0, grnVal: 0 });
+          dateMap.set(dt, { poCount: new Set(), rowCount: 0, poVal: 0, grnVal: 0, poQty: 0, grnQty: 0 });
         }
         const entry = dateMap.get(dt)!;
         entry.poCount.add(r[12]);
         entry.rowCount++;
         entry.poVal += r[8] || 0;
         entry.grnVal += r[10] || 0;
+        entry.poQty += r[7] || 0;
+        entry.grnQty += r[9] || 0;
       }
     }
 
@@ -361,7 +364,7 @@ export default function DailyPoRaisingDashboard() {
 
     const stats = sortedDates.map((dt) => {
       const entry = dateMap.get(dt)!;
-      const fr = entry.poVal > 0 ? (entry.grnVal / entry.poVal) * 100 : 0;
+      const fr = fillRatePct(entry.grnQty, entry.poQty); // FR % = GRN qty / PO qty
       const { dateStr, dayName, shortDate } = ymdToDisplayDate(dt);
       return {
         ymd: dt,
@@ -658,7 +661,7 @@ export default function DailyPoRaisingDashboard() {
     const valGrowthPct = prevPoVal > 0 ? (valDiff / prevPoVal) * 100 : 0;
     const poCountDiff = poSet.size - prevPoSet.size;
 
-    const fr = poVal > 0 ? (grnVal / poVal) * 100 : 0;
+    const fr = fillRatePct(grnQty, poQty);
     const gapVal = Math.max(0, poVal - grnVal);
 
     const topCategories = Array.from(catMap.entries())
@@ -710,16 +713,18 @@ export default function DailyPoRaisingDashboard() {
     let poVal = 0;
     let grnVal = 0;
     let poQty = 0;
+    let grnQty = 0;
 
     for (const r of tRows) {
       poSet.add(r[12]);
       poVal += r[8] || 0;
       grnVal += r[10] || 0;
       poQty += r[7] || 0;
+      grnQty += r[9] || 0;
     }
 
     const { dateStr, dayName } = ymdToDisplayDate(effectiveTodayYmd);
-    const fr = poVal > 0 ? (grnVal / poVal) * 100 : 0;
+    const fr = fillRatePct(grnQty, poQty);
 
     return {
       ymd: effectiveTodayYmd,
@@ -788,7 +793,7 @@ export default function DailyPoRaisingDashboard() {
       }
     }
 
-    const overallFR = totalPoVal > 0 ? (totalGrnVal / totalPoVal) * 100 : 0;
+    const overallFR = fillRatePct(totalGrnQty, totalPoQty);
     const totalGapVal = Math.max(0, totalPoVal - totalGrnVal);
 
     return {
@@ -874,7 +879,7 @@ export default function DailyPoRaisingDashboard() {
       .map((c) => ({
         ...c,
         poCount: c.poSet.size,
-        fr: c.poVal > 0 ? (c.grnVal / c.poVal) * 100 : 0,
+        fr: fillRatePct(c.grnQty, c.poQty),
         gapVal: Math.max(0, c.poVal - c.grnVal),
       }))
       .sort((a, b) => b.poVal - a.poVal);
@@ -937,7 +942,7 @@ export default function DailyPoRaisingDashboard() {
       .map((c) => ({
         ...c,
         poCount: c.poSet.size,
-        fr: c.poVal > 0 ? (c.grnVal / c.poVal) * 100 : 0,
+        fr: fillRatePct(c.grnQty, c.poQty),
         gapVal: Math.max(0, c.poVal - c.grnVal),
       }))
       .sort((a, b) => b.poVal - a.poVal);
@@ -965,7 +970,7 @@ export default function DailyPoRaisingDashboard() {
       const grnVal = r[10] || 0;
       const gapQty = Math.max(0, poQty - grnQty);
       const gapVal = Math.max(0, poVal - grnVal);
-      const fr = poVal > 0 ? (grnVal / poVal) * 100 : 0;
+      const fr = fillRatePct(grnQty, poQty);
 
       const daysLeft = expiryYmd > 0 ? diffDays(effectiveTodayYmd, expiryYmd) : null;
       const expiryStatus = getExpiryStatus(daysLeft);
@@ -1108,7 +1113,7 @@ export default function DailyPoRaisingDashboard() {
 
     return Array.from(map.values()).map((p) => ({
       ...p,
-      fr: p.totalPoVal > 0 ? (p.totalGrnVal / p.totalPoVal) * 100 : 0,
+      fr: fillRatePct(p.totalGrnQty, p.totalPoQty),
     }));
   }, [sortedRows]);
 

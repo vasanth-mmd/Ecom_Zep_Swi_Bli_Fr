@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { fmtIN } from "@/lib/format";
 import { loadDataset } from "@/lib/use-dataset";
 
@@ -843,9 +844,9 @@ function UnfulfilledItemsModal({ data, onClose, onOpenSkuLightbox }: Unfulfilled
                       </td>
                       <td className="py-2.5 px-3 text-center">
                         {(() => {
-                          const poV = filteredSkus.reduce((s, x) => s + x.poVal, 0);
-                          const grnV = filteredSkus.reduce((s, x) => s + x.grnVal, 0);
-                          const fr = poV > 0 ? (grnV / poV) * 100 : 0;
+                          const poQ = filteredSkus.reduce((s, x) => s + x.poQty, 0);
+                          const grnQ = filteredSkus.reduce((s, x) => s + x.grnQty, 0);
+                          const fr = fillRatePct(grnQ, poQ); // FR % = GRN qty / PO qty
                           return (
                             <span
                               className={`px-2 py-0.5 rounded-md font-bold text-[10px] ${getFillRatePill(
@@ -1335,8 +1336,9 @@ export default function DailyPoTrackerPage() {
     const totalGapQty = Math.max(0, totalPoQty - totalGrnQty);
     const totalGapVal = Math.max(0, totalPoVal - totalGrnVal);
     const totalGapBoxes = Math.max(0, totalPoBoxes - totalGrnBoxes);
-    const frQty = totalPoQty > 0 ? (totalGrnQty / totalPoQty) * 100 : 0;
-    const frVal = totalPoVal > 0 ? (totalGrnVal / totalPoVal) * 100 : 0;
+    // Fill Rate % = GRN qty / PO qty (frVal is the old field name, kept for the places that read it)
+    const frQty = fillRatePct(totalGrnQty, totalPoQty);
+    const frVal = frQty;
 
     return {
       poCount: poSet.size,
@@ -1360,29 +1362,35 @@ export default function DailyPoTrackerPage() {
   useEffect(() => {
     if (!d || !kpis) return;
     const timer = setTimeout(() => {
-      const byStatus = new Map<string, { poVal: number; grnVal: number; gapVal: number; poCount: Set<number> }>();
-      const byTrade = new Map<string, { poVal: number; grnVal: number; gapVal: number }>();
-      const byCity = new Map<string, { poVal: number; grnVal: number; gapVal: number }>();
+      const byStatus = new Map<string, { poQty: number; grnQty: number; poVal: number; grnVal: number; gapVal: number; poCount: Set<number> }>();
+      const byTrade = new Map<string, { poQty: number; grnQty: number; poVal: number; grnVal: number; gapVal: number }>();
+      const byCity = new Map<string, { poQty: number; grnQty: number; poVal: number; grnVal: number; gapVal: number }>();
 
       for (const r of filteredRows) {
         const sName = d.dims.status[r[5]] || "Unknown";
         const tName = d.dims.trade[r[1]] || "Unknown";
         const cName = d.dims.city[r[3]] || "Unknown";
 
-        const sb = byStatus.get(sName) || { poVal: 0, grnVal: 0, gapVal: 0, poCount: new Set<number>() };
+        const sb = byStatus.get(sName) || { poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gapVal: 0, poCount: new Set<number>() };
+        sb.poQty += r[7];
+        sb.grnQty += r[9];
         sb.poVal += r[8];
         sb.grnVal += r[10];
         sb.gapVal += Math.max(0, r[8] - r[10]);
         sb.poCount.add(r[12]);
         byStatus.set(sName, sb);
 
-        const tb = byTrade.get(tName) || { poVal: 0, grnVal: 0, gapVal: 0 };
+        const tb = byTrade.get(tName) || { poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gapVal: 0 };
+        tb.poQty += r[7];
+        tb.grnQty += r[9];
         tb.poVal += r[8];
         tb.grnVal += r[10];
         tb.gapVal += Math.max(0, r[8] - r[10]);
         byTrade.set(tName, tb);
 
-        const cb = byCity.get(cName) || { poVal: 0, grnVal: 0, gapVal: 0 };
+        const cb = byCity.get(cName) || { poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gapVal: 0 };
+        cb.poQty += r[7];
+        cb.grnQty += r[9];
         cb.poVal += r[8];
         cb.grnVal += r[10];
         cb.gapVal += Math.max(0, r[8] - r[10]);
@@ -1394,7 +1402,7 @@ export default function DailyPoTrackerPage() {
         poVal: val.poVal,
         grnVal: val.grnVal,
         gapVal: val.gapVal,
-        frVal: val.poVal > 0 ? (val.grnVal / val.poVal) * 100 : 0,
+        frVal: fillRatePct(val.grnQty, val.poQty), // FR % = GRN qty / PO qty
         poCount: val.poCount.size,
       }));
 
@@ -1405,7 +1413,7 @@ export default function DailyPoTrackerPage() {
           poVal: val.poVal,
           grnVal: val.grnVal,
           gapVal: val.gapVal,
-          frVal: val.poVal > 0 ? (val.grnVal / val.poVal) * 100 : 0,
+          frVal: fillRatePct(val.grnQty, val.poQty),
         }))
         .sort((a, b) => b.poVal - a.poVal);
 
@@ -1416,7 +1424,7 @@ export default function DailyPoTrackerPage() {
           poVal: val.poVal,
           grnVal: val.grnVal,
           gapVal: val.gapVal,
-          frVal: val.poVal > 0 ? (val.grnVal / val.poVal) * 100 : 0,
+          frVal: fillRatePct(val.grnQty, val.poQty),
         }))
         .sort((a, b) => b.gapVal - a.gapVal);
 
@@ -1499,7 +1507,7 @@ export default function DailyPoTrackerPage() {
         gapQty: Math.max(0, item.poQty - item.grnQty),
         gapVal: Math.max(0, item.poVal - item.grnVal),
         gapBoxes: Math.max(0, item.totalBoxes - item.grnBoxes),
-        frVal: item.poVal > 0 ? (item.grnVal / item.poVal) * 100 : 0,
+        frVal: fillRatePct(item.grnQty, item.poQty), // FR % = GRN qty / PO qty
         poCount: item.poIds.size,
       }))
       .sort((a, b) => b.date - a.date);
@@ -1542,7 +1550,7 @@ export default function DailyPoTrackerPage() {
       totalGapBoxes += day.gapBoxes;
     }
 
-    const frVal = totalPoVal > 0 ? (totalGrnVal / totalPoVal) * 100 : 0;
+    const frVal = fillRatePct(totalGrnQty, totalPoQty); // FR % = GRN qty / PO qty
     return {
       daysCount: dailySummary.length,
       totalPos,
@@ -1660,7 +1668,7 @@ export default function DailyPoTrackerPage() {
 
       const gapQty = Math.max(0, r[7] - r[9]);
       const gapVal = Math.max(0, r[8] - r[10]);
-      const frVal = r[8] > 0 ? (r[10] / r[8]) * 100 : 0;
+      const frVal = fillRatePct(r[9], r[7]); // FR % = GRN qty / PO qty
 
       item.skus.push({
         skuName,
@@ -1685,7 +1693,7 @@ export default function DailyPoTrackerPage() {
         const gapQty = Math.max(0, p.poQty - p.grnQty);
         const gapVal = Math.max(0, p.poVal - p.grnVal);
         const gapBoxes = Math.max(0, p.totalBoxes - p.grnBoxes);
-        const frVal = p.poVal > 0 ? (p.grnVal / p.poVal) * 100 : 0;
+        const frVal = fillRatePct(p.grnQty, p.poQty);
         return {
           ...p,
           gapQty,
@@ -1772,7 +1780,7 @@ export default function DailyPoTrackerPage() {
         const gapQty = Math.max(0, s.poQty - s.grnQty);
         const gapVal = Math.max(0, s.poVal - s.grnVal);
         const gapBoxes = Math.max(0, s.totalBoxes - s.grnBoxes);
-        const frVal = s.poVal > 0 ? (s.grnVal / s.poVal) * 100 : 0;
+        const frVal = fillRatePct(s.grnQty, s.poQty);
         return {
           ...s,
           gapQty,
@@ -1808,7 +1816,7 @@ export default function DailyPoTrackerPage() {
         const gapQty = Math.max(0, r[7] - r[9]);
         const gapVal = Math.max(0, r[8] - r[10]);
         const gapBoxes = Math.max(0, skuBoxes - grnBoxes);
-        const frVal = r[8] > 0 ? (r[10] / r[8]) * 100 : 0;
+        const frVal = fillRatePct(r[9], r[7]);
         const status = d.dims.status[r[5]];
 
         return {
@@ -1919,7 +1927,7 @@ export default function DailyPoTrackerPage() {
 
       const skuGapQty = Math.max(0, r[7] - r[9]);
       const skuGapVal = Math.max(0, r[8] - r[10]);
-      const skuFr = r[8] > 0 ? (r[10] / r[8]) * 100 : 0;
+      const skuFr = fillRatePct(r[9], r[7]);
       const skuGapBoxes = Math.max(0, bQty - gBQty);
 
       if (skuGapQty > 0 || skuGapVal > 0) {
@@ -1946,8 +1954,8 @@ export default function DailyPoTrackerPage() {
         gapQty: Math.max(0, item.poQty - item.grnQty),
         gapVal: Math.max(0, item.poVal - item.grnVal),
         gapBoxes: Math.max(0, item.totalBoxes - item.grnBoxes),
-        frVal: item.poVal > 0 ? (item.grnVal / item.poVal) * 100 : 0,
-        frQty: item.poQty > 0 ? (item.grnQty / item.poQty) * 100 : 0,
+        frVal: fillRatePct(item.grnQty, item.poQty), // FR % = GRN qty / PO qty
+        frQty: fillRatePct(item.grnQty, item.poQty),
         skus: item.skus.sort((a, b) => b.gapVal - a.gapVal),
       }))
       .sort((a, b) => b.date - a.date || b.gapVal - a.gapVal);
@@ -2074,7 +2082,7 @@ export default function DailyPoTrackerPage() {
         const skusList = Array.from(item.skusMap.values())
           .map((s) => ({
             ...s,
-            frVal: s.poVal > 0 ? (s.grnVal / s.poVal) * 100 : 0,
+            frVal: fillRatePct(s.grnQty, s.poQty), // FR % = GRN qty / PO qty
           }))
           .sort((a, b) => b.gapVal - a.gapVal);
 
@@ -2097,8 +2105,8 @@ export default function DailyPoTrackerPage() {
           gapBoxes: Math.max(0, item.totalBoxes - item.grnBoxes),
           gapQty: Math.max(0, item.poQty - item.grnQty),
           gapVal: Math.max(0, item.poVal - item.grnVal),
-          frVal: item.poVal > 0 ? (item.grnVal / item.poVal) * 100 : 0,
-          frQty: item.poQty > 0 ? (item.grnQty / item.poQty) * 100 : 0,
+          frVal: fillRatePct(item.grnQty, item.poQty),
+          frQty: fillRatePct(item.grnQty, item.poQty),
           topGapSkusText: topSkusSorted.join(", ") || "None",
           skusList,
         };
@@ -2143,7 +2151,7 @@ export default function DailyPoTrackerPage() {
         const depo = lookupDepoByCity(d.dims.city[r[3]])?.depo || "—";
         const gapQty = Math.max(0, r[7] - r[9]);
         const gapVal = Math.max(0, r[8] - r[10]);
-        const frVal = r[8] > 0 ? ((r[10] / r[8]) * 100).toFixed(1) : "0";
+        const frVal = fillRatePct(r[9], r[7]).toFixed(1); // FR % = GRN qty / PO qty
         const boxInfo = skuBoxMap[r[6]];
         const upb = boxInfo?.unitsPerBox || null;
         const poBoxes = upb && upb > 0 ? (r[7] / upb).toFixed(1) : "—";
@@ -2351,8 +2359,8 @@ export default function DailyPoTrackerPage() {
             valB = Math.max(0, b[8] - b[10]);
             break;
           case "frVal":
-            valA = a[8] > 0 ? (a[10] / a[8]) * 100 : 0;
-            valB = b[8] > 0 ? (b[10] / b[8]) * 100 : 0;
+            valA = fillRatePct(a[9], a[7]);
+            valB = fillRatePct(b[9], b[7]);
             break;
           case "status":
             valA = d.dims.status[a[5]] || "";
@@ -2767,10 +2775,10 @@ export default function DailyPoTrackerPage() {
           </div>
         </div>
 
-        {/* Value Fill Rate % */}
+        {/* Fill Rate % = GRN Qty ÷ PO Qty */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
           <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-            Fill Rate (Value)
+            Fill Rate (Qty)
           </div>
           <div className="mt-2 text-2xl sm:text-3xl font-black text-slate-900">
             {kpis.frVal.toFixed(1)}%
@@ -2938,7 +2946,7 @@ export default function DailyPoTrackerPage() {
                       className="py-3 px-4 text-center cursor-pointer hover:bg-purple-50 transition-colors min-w-[130px]"
                     >
                       <div className="flex items-center justify-center gap-1.5">
-                        <span>FILL RATE (VALUE)</span>
+                        <span>FILL RATE (QTY)</span>
                         <span className="text-[10px] font-black text-purple-700">
                           {timelineSortKey === "frVal" ? (timelineSortDir === "asc" ? "▲" : "▼") : "⇅"}
                         </span>
@@ -3045,7 +3053,7 @@ export default function DailyPoTrackerPage() {
                           )}
                         </td>
 
-                        {/* Fill Rate (Value) */}
+                        {/* Fill Rate (Qty) */}
                         <td className="py-3 px-4 text-center">
                           <div className="flex flex-col items-center gap-1">
                             <span
@@ -3620,7 +3628,7 @@ export default function DailyPoTrackerPage() {
                     const grnVal = r[10];
                     const gapQty = Math.max(0, poQty - grnQty);
                     const gapVal = Math.max(0, poVal - grnVal);
-                    const frVal = poVal > 0 ? (grnVal / poVal) * 100 : 0;
+                    const frVal = fillRatePct(grnQty, poQty);
                     const skuIcon = matchSkuIcon(skuName || rawSkuName);
 
                     return (

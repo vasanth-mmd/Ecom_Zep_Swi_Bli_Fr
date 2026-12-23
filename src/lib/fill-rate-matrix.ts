@@ -11,8 +11,7 @@ import { resolveSkuIdentity } from "./whatsapp-formatter";
    fill rate between this month-to-date and the same 1st→day range of last
    month, in percentage points. Blue = improved, red = dropped.
 
-   Fill rate here is by quantity: GRN qty ÷ PO qty (basis "value" uses the
-   value columns instead).
+   Fill rate here is always by quantity: GRN qty ÷ PO qty (see fr-formula.ts).
 
    Row layout: [month, trade, region, city, category, status, sku, poQty,
    poVal, grnQty, grnVal, dateYMD, poId, expiryYMD].
@@ -21,7 +20,8 @@ import { resolveSkuIdentity } from "./whatsapp-formatter";
 export type FrBreakdown = "sku" | "city" | "region" | "day";
 /** The column axis of the grid: trade channels, or product categories (like the board). */
 export type FrColDim = "channel" | "category";
-export type FrBasis = "qty" | "value";
+/** Fill rate is always GRN qty ÷ PO qty. (There used to be a "value" basis; it was removed.) */
+export type FrBasis = "qty";
 /** "delta" = change vs last period (points); "fillrate" = the fill rate % itself. */
 export type FrMetric = "delta" | "fillrate";
 
@@ -174,9 +174,9 @@ export function buildFillRateMatrix(
   }
   const periods = { curStart, curEnd, lastStart, lastEnd, curLabel, lastLabel };
 
-  // po/grn selectors by basis
-  const poIdx = basis === "qty" ? 7 : 8;
-  const grnIdx = basis === "qty" ? 9 : 10;
+  // PO Qty and GRN Qty columns of the dataset row
+  const poIdx = 7;
+  const grnIdx = 9;
 
   // rowKey -> columnKey -> Acc ; also track row display labels
   const rowMap = new Map<string, Map<string, Acc>>();

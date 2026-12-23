@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { fmtIN } from "@/lib/format";
 import { loadDataset } from "@/lib/use-dataset";
 import { facetOptions } from "@/lib/filter-cascade";
@@ -480,7 +481,7 @@ export default function OpportunityDashboardPage() {
     const marginFrac = profitMarginPct / 100;
 
     // Month B
-    const bFr = bPoVal > 0 ? (bGrnVal / bPoVal) * 100 : 0;
+    const bFr = fillRatePct(bGrnQty, bPoQty); // FR % = GRN qty / PO qty
     const bGapVal = Math.max(0, bPoVal - bGrnVal);
     const bGapQty = Math.max(0, bPoQty - bGrnQty);
     const bTargetDemand = bPoVal * targetFrFrac;
@@ -488,7 +489,7 @@ export default function OpportunityDashboardPage() {
     const bProfitGain = bRecoverableVal * marginFrac;
 
     // Month A
-    const aFr = aPoVal > 0 ? (aGrnVal / aPoVal) * 100 : 0;
+    const aFr = fillRatePct(aGrnQty, aPoQty);
     const aGapVal = Math.max(0, aPoVal - aGrnVal);
     const aGapQty = Math.max(0, aPoQty - aGrnQty);
     const aTargetDemand = aPoVal * targetFrFrac;
@@ -1228,7 +1229,7 @@ export default function OpportunityDashboardPage() {
       sEntry.grnVal += grnVal;
       sEntry.gapVal = Math.max(0, sEntry.poVal - sEntry.grnVal);
       sEntry.gapQty = Math.max(0, sEntry.poQty - sEntry.grnQty);
-      sEntry.fr = sEntry.poVal > 0 ? (sEntry.grnVal / sEntry.poVal) * 100 : 0;
+      sEntry.fr = fillRatePct(sEntry.grnQty, sEntry.poQty);
 
       // Accumulate City
       let cEntry = citiesMap.get(city);
@@ -1242,7 +1243,7 @@ export default function OpportunityDashboardPage() {
       cEntry.grnVal += grnVal;
       cEntry.gapVal = Math.max(0, cEntry.poVal - cEntry.grnVal);
       cEntry.gapQty = Math.max(0, cEntry.poQty - cEntry.grnQty);
-      cEntry.fr = cEntry.poVal > 0 ? (cEntry.grnVal / cEntry.poVal) * 100 : 0;
+      cEntry.fr = fillRatePct(cEntry.grnQty, cEntry.poQty);
 
       // Accumulate Status
       let stEntry = statusesMap.get(status);
@@ -1915,7 +1916,7 @@ export default function OpportunityDashboardPage() {
 
           <div className="mt-3 flex items-baseline justify-between">
             <div>
-              <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Value FR %</div>
+              <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Fill Rate %</div>
               <div className="flex items-baseline gap-1.5 mt-0.5">
                 <span className={`text-3xl font-black ${frColor(overallMetrics.bFr)}`}>
                   {overallMetrics.bFr.toFixed(1)}%
@@ -1923,9 +1924,9 @@ export default function OpportunityDashboardPage() {
               </div>
             </div>
             <div className="text-right">
-              <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Qty FR %</div>
+              <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">GRN / PO Qty</div>
               <div className="text-lg font-black text-purple-600 dark:text-purple-400 mt-0.5">
-                {overallMetrics.bPoQty > 0 ? ((overallMetrics.bGrnQty / overallMetrics.bPoQty) * 100).toFixed(1) : "0.0"}%
+                {L(overallMetrics.bGrnQty, 0)} / {L(overallMetrics.bPoQty, 0)}
               </div>
               <div className="text-[10px] text-slate-400 font-medium">{overallMetrics.bPoCount} PO Lines</div>
             </div>
@@ -2776,7 +2777,7 @@ export default function OpportunityDashboardPage() {
             </div>
             <div className="space-y-3">
               {topGapCategories.map((c) => {
-                const suppliedPct = c.bPoVal > 0 ? (c.bGrnVal / c.bPoVal) * 100 : 0;
+                const suppliedPct = fillRatePct(c.bGrnQty, c.bPoQty); // same quantity-based FR as the badge above
                 const gapPct = 100 - suppliedPct;
                 return (
                   <div

@@ -1,5 +1,6 @@
 import { mmdGroup } from "./mmd-mapping";
 import { lookupBoxQty, formatBoxBadge } from "./box-mapping";
+import { fillRatePct } from "./fr-formula";
 
 export interface WhatsAppContact {
   id: string;
@@ -627,7 +628,7 @@ export function formatWhatsAppReport(
   }
 
   const gapVal = Math.max(0, totalPoVal - totalGrnVal);
-  const frPct = totalPoVal > 0 ? (totalGrnVal / totalPoVal) * 100 : 0;
+  const frPct = fillRatePct(totalGrnQty, totalPoQty); // FR % = GRN qty / PO qty
   const recipientGreeting = contact ? `Hello *${contact.name}* (${contact.role})` : "Team";
 
   const isYogurtReport = config.type === "city_yogurt_po";
@@ -873,7 +874,7 @@ export function formatWhatsAppReport(
     catLines.push("━━━━━━━━━━━━━━━━━━━━━━━━━");
 
     sortedCats.forEach((cg, idx) => {
-      const cFr = cg.poVal > 0 ? (cg.grnVal / cg.poVal) * 100 : 0;
+      const cFr = fillRatePct(cg.grnQty, cg.poQty);
       const cGap = Math.max(0, cg.poVal - cg.grnVal);
       const pos = Array.from(cg.poMap.values()).sort((a, b) => b.poVal - a.poVal);
 
@@ -889,7 +890,7 @@ export function formatWhatsAppReport(
       const poDisplayList = showSkus ? pos : pos.slice(0, 10);
 
       poDisplayList.forEach((p) => {
-        const pFr = p.poVal > 0 ? (p.grnVal / p.poVal) * 100 : 0;
+        const pFr = fillRatePct(p.grnQty, p.poQty);
         const frEmoji = pFr >= 95 ? "🟢" : pFr >= 80 ? "🟡" : "🔴";
         catLines.push(
           `  • *${p.poNumber}* (${p.city})`
@@ -961,7 +962,7 @@ export function formatWhatsAppReport(
     lines.push("📦 *CATEGORY BREAKDOWN*");
     lines.push("━━━━━━━━━━━━━━━━━━━━━━━━━");
     for (const [cat, v] of Array.from(catMap.entries()).slice(0, 8)) {
-      const cFr = v.poVal > 0 ? (v.grnVal / v.poVal) * 100 : 0;
+      const cFr = fillRatePct(v.grnQty, v.poQty);
       lines.push(`*${cat}*: ₹${v.poVal.toFixed(2)}L (${v.pos.size} POs) · FR: *${cFr.toFixed(1)}%*`);
     }
     lines.push("");

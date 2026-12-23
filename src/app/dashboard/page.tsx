@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { fmtIN } from "@/lib/format";
 import { BLINKIT_STATUSES } from "@/lib/po-status";
 import { loadDataset } from "@/lib/use-dataset";
@@ -112,50 +113,56 @@ export default function OverviewPage() {
   const calc = useMemo(() => {
     if (!d) return null;
     let po = 0, grn = 0, poV = 0, grnV = 0;
+    // Fill Rate % is always GRN qty / PO qty, whichever unit the Value / Qty toggle shows
+    let pQ = 0, gQ = 0;
     const pos = new Set<number>();
-    const byMonth = d.dims.month.map(() => ({ po: 0, grn: 0 }));
-    const byTrade = d.dims.trade.map((t) => ({ name: t, po: 0, grn: 0 }));
-    const byRegion = d.dims.region.map((t) => ({ name: t, po: 0, grn: 0 }));
-    const bySku = new Map<string, { name: string; po: number; grn: number }>();
-    const byDate = new Map<number, { po: number; grn: number }>();
-    const byStatus = new Map<string, { poVal: number; grnVal: number; gapVal: number; poCount: Set<number> }>();
-    const byCity = new Map<string, { poVal: number; grnVal: number; gapVal: number }>();
+    const byMonth = d.dims.month.map(() => ({ po: 0, grn: 0, pq: 0, gq: 0 }));
+    const byTrade = d.dims.trade.map((t) => ({ name: t, po: 0, grn: 0, pq: 0, gq: 0 }));
+    const byRegion = d.dims.region.map((t) => ({ name: t, po: 0, grn: 0, pq: 0, gq: 0 }));
+    const bySku = new Map<string, { name: string; po: number; grn: number; pq: number; gq: number }>();
+    const byDate = new Map<number, { po: number; grn: number; pq: number; gq: number }>();
+    const byStatus = new Map<string, { poQty: number; grnQty: number; poVal: number; grnVal: number; gapVal: number; poCount: Set<number> }>();
+    const byCity = new Map<string, { poQty: number; grnQty: number; poVal: number; grnVal: number; gapVal: number }>();
 
     for (const r of rows) {
-      po += r[PO]; grn += r[GRN]; poV += r[8]; grnV += r[10];
+      po += r[PO]; grn += r[GRN]; poV += r[8]; grnV += r[10]; pQ += r[7]; gQ += r[9];
       pos.add(r[12]);
-      byMonth[r[0]].po += r[PO]; byMonth[r[0]].grn += r[GRN];
-      byTrade[r[1]].po += r[PO]; byTrade[r[1]].grn += r[GRN];
-      byRegion[r[2]].po += r[PO]; byRegion[r[2]].grn += r[GRN];
+      byMonth[r[0]].po += r[PO]; byMonth[r[0]].grn += r[GRN]; byMonth[r[0]].pq += r[7]; byMonth[r[0]].gq += r[9];
+      byTrade[r[1]].po += r[PO]; byTrade[r[1]].grn += r[GRN]; byTrade[r[1]].pq += r[7]; byTrade[r[1]].gq += r[9];
+      byRegion[r[2]].po += r[PO]; byRegion[r[2]].grn += r[GRN]; byRegion[r[2]].pq += r[7]; byRegion[r[2]].gq += r[9];
       const g = mmdGroup(d.dims.sku[r[6]]);
-      const sb = bySku.get(g.key) || { name: g.name, po: 0, grn: 0 };
-      sb.po += r[PO]; sb.grn += r[GRN];
+      const sb = bySku.get(g.key) || { name: g.name, po: 0, grn: 0, pq: 0, gq: 0 };
+      sb.po += r[PO]; sb.grn += r[GRN]; sb.pq += r[7]; sb.gq += r[9];
       bySku.set(g.key, sb);
       if (r[11] > 0) {
-        const e = byDate.get(r[11]) || { po: 0, grn: 0 };
-        e.po += r[PO]; e.grn += r[GRN];
+        const e = byDate.get(r[11]) || { po: 0, grn: 0, pq: 0, gq: 0 };
+        e.po += r[PO]; e.grn += r[GRN]; e.pq += r[7]; e.gq += r[9];
         byDate.set(r[11], e);
       }
 
       const statusName = d.dims.status[r[5]] || "Unknown";
       const cityName = d.dims.city[r[3]] || "Unknown";
 
-      const stb = byStatus.get(statusName) || { poVal: 0, grnVal: 0, gapVal: 0, poCount: new Set<number>() };
+      const stb = byStatus.get(statusName) || { poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gapVal: 0, poCount: new Set<number>() };
+      stb.poQty += r[7];
+      stb.grnQty += r[9];
       stb.poVal += r[8];
       stb.grnVal += r[10];
       stb.gapVal += Math.max(0, r[8] - r[10]);
       stb.poCount.add(r[12]);
       byStatus.set(statusName, stb);
 
-      const cb = byCity.get(cityName) || { poVal: 0, grnVal: 0, gapVal: 0 };
+      const cb = byCity.get(cityName) || { poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gapVal: 0 };
+      cb.poQty += r[7];
+      cb.grnQty += r[9];
       cb.poVal += r[8];
       cb.grnVal += r[10];
       cb.gapVal += Math.max(0, r[8] - r[10]);
       byCity.set(cityName, cb);
     }
 
-    const fr = po ? (grn / po) * 100 : 0;
-    const mFr = byMonth.map((m) => (m.po ? (m.grn / m.po) * 100 : 0));
+    const fr = fillRatePct(gQ, pQ);
+    const mFr = byMonth.map((m) => fillRatePct(m.gq, m.pq));
     const withData = mFr.map((v, i) => ({ v, i })).filter((x) => byMonth[x.i].po > 0);
     const mom =
       withData.length > 1
@@ -163,32 +170,34 @@ export default function OverviewPage() {
         : 0;
     const mkPerf = (arr: any[]) =>
       arr.filter((x) => x.po > 0)
-        .map((x) => ({ name: x.name, fr: (x.grn / x.po) * 100, po: x.po, grn: x.grn, gap: x.po - x.grn }))
+        .map((x) => ({ name: x.name, fr: fillRatePct(x.gq, x.pq), po: x.po, grn: x.grn, pq: x.pq, gq: x.gq, gap: x.po - x.grn }))
         .sort((a, b) => b.gap - a.gap);
     const tradesPerf = mkPerf(byTrade);
     const regionsPerf = mkPerf(byRegion);
     const perfTotal = (rows2: any[]) => {
       const po = rows2.reduce((a, r) => a + r.po, 0);
       const grn = rows2.reduce((a, r) => a + r.grn, 0);
-      return { po, grn, gap: po - grn, fr: po ? (grn / po) * 100 : 0 };
+      const pq = rows2.reduce((a, r) => a + r.pq, 0);
+      const gq = rows2.reduce((a, r) => a + r.gq, 0);
+      return { po, grn, gap: po - grn, fr: fillRatePct(gq, pq) };
     };
     const skuRank = Array.from(bySku.values())
       .filter((s) => s.po > 0)
-      .map((s) => ({ name: s.name, fr: (s.grn / s.po) * 100, gap: s.po - s.grn, po: s.po }));
+      .map((s) => ({ name: s.name, fr: fillRatePct(s.gq, s.pq), gap: s.po - s.grn, po: s.po }));
     const sig = skuRank.filter((s) => s.po >= (metric === "val" ? 10 : 1000));
     const pool = sig.length >= 10 ? sig : skuRank;
     const gainers = [...pool].sort((a, b) => b.fr - a.fr).slice(0, 20);
     const losers = [...pool].sort((a, b) => a.fr - b.fr).slice(0, 20);
     const daily = [...byDate.entries()]
       .sort((a, b) => a[0] - b[0])
-      .map(([ymd, v]) => ({ ymd, fr: v.po ? (v.grn / v.po) * 100 : 0, po: v.po }));
+      .map(([ymd, v]) => ({ ymd, fr: fillRatePct(v.gq, v.pq), po: v.po }));
 
     const statusBreakdown = Array.from(byStatus.entries()).map(([status, val]) => ({
       status,
       poVal: val.poVal,
       grnVal: val.grnVal,
       gapVal: val.gapVal,
-      frVal: val.poVal > 0 ? (val.grnVal / val.poVal) * 100 : 0,
+      frVal: fillRatePct(val.grnQty, val.poQty), // FR % = GRN qty / PO qty
       poCount: val.poCount.size,
     }));
 
@@ -198,7 +207,7 @@ export default function OverviewPage() {
         poVal: val.poVal,
         grnVal: val.grnVal,
         gapVal: val.gapVal,
-        frVal: val.poVal > 0 ? (val.grnVal / val.poVal) * 100 : 0,
+        frVal: fillRatePct(val.grnQty, val.poQty),
       }))
       .filter((c) => c.gapVal > 0)
       .sort((a, b) => b.gapVal - a.gapVal);
@@ -206,6 +215,8 @@ export default function OverviewPage() {
     return {
       po,
       grn,
+      pQ,
+      gQ,
       gap: po - grn,
       fr,
       mom,
@@ -234,11 +245,11 @@ export default function OverviewPage() {
       activeViewTitle: selectedStatuses.length > 0 ? `${selectedStatuses.length} STATUSES ACTIVE` : "OVERVIEW LIVE",
       selectedStatuses,
       poVal: calc.poV,
-      poQty: calc.po,
+      poQty: calc.pQ,
       grnVal: calc.grnV,
-      grnQty: calc.grn,
+      grnQty: calc.gQ,
       gapVal: calc.gapV,
-      frVal: calc.poV ? (calc.grnV / calc.poV) * 100 : 0,
+      frVal: calc.fr, // Fill Rate % = GRN qty / PO qty
       frQty: calc.fr,
       poCount: calc.poCount,
       statusBreakdown: calc.statusBreakdown,
@@ -467,7 +478,7 @@ export default function OverviewPage() {
       <Section title="KEY METRICS" icon="📊">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <BigCard icon="🎯" iconBg="bg-indigo-50" iconColor="text-indigo-600"
-            label={"FILL RATE (" + (metric === "val" ? "VALUE" : "QTY") + ")"}
+            label="FILL RATE (QTY)"
             value={L(calc.fr) + "%"}
             delta={(calc.mom >= 0 ? "▲ " : "▼ ") + L(Math.abs(calc.mom)) + "% MoM"}
             up={calc.mom >= 0} accentClass={frClass(calc.fr)}
@@ -484,7 +495,7 @@ export default function OverviewPage() {
             delta={"GRN " + (metric === "val" ? "₹" : "") + L(calc.grn, 0) + (metric === "val" ? " L" : "")} up={null}
             accentClass="text-sky-700"
             barPct={calc.po ? (calc.grn / calc.po) * 100 : 0} barClass="bg-sky-500"
-            barLabel="supplied" />
+            barLabel={metric === "val" ? "supplied (₹)" : "supplied (qty)"} />
         </div>
       </Section>
 

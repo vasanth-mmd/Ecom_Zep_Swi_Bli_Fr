@@ -5,7 +5,7 @@ const L = (n: number, d = 1) =>
   fmtIN(n, 0, d);
 const L2 = (n: number) => fmtIN(n, 2, 2);
 
-// same thresholds as frPill() on the dashboard: green >=90, amber >=75, red <75
+// FR % = GRN QTY / PO QTY (see fr-formula.ts). Same thresholds as frPill() on the dashboard: green >=90, amber >=75, red <75
 function frColors(fr: number) {
   if (fr >= 90) return { bg: "#d1fae5", fg: "#047857" };
   if (fr >= 75) return { bg: "#fef3c7", fg: "#b45309" };
@@ -31,7 +31,12 @@ function tableHtml(t: ReportTable): string {
     : isDepo
     ? `<th align="left" style="${HEAD_CELL}">City</th><th align="left" style="${HEAD_CELL}">Depo</th><th align="left" style="${HEAD_CELL}">State</th>`
     : `<th align="left" style="${HEAD_CELL}">${t.nameCol}</th>`;
-  const totalCells = isSku || isDepo ? `<td style="${CELL}"></td><td style="${CELL}"></td>` : `<td style="${CELL}"></td>`;
+  // The TOTAL row's label cell takes the first name column; blank cells fill the other name columns
+  // (SKU has 2 name columns, Depo has 3, the rest 1) so every number sits under its own heading.
+  const blank = `<td style="${CELL}"></td>`;
+  const totalCells = isDepo ? blank + blank : isSku ? blank : "";
+  // name columns + PO COUNT, PO QTY, GRN QTY, PO ₹L, GRN ₹L, GAP ₹L, FR %
+  const colCount = (isSku ? 2 : isDepo ? 3 : 1) + 7;
   const rows = t.rows
     .map((r, i) => {
       const nameCells = isSku
@@ -43,6 +48,8 @@ function tableHtml(t: ReportTable): string {
       return `<tr style="background:${bg};border-top:1px solid #e2e8f0;">
         ${nameCells}
         <td align="right" style="${CELL}">${L(r.poCount, 0)}</td>
+        <td align="right" style="${CELL}">${L(r.poQty, 0)}</td>
+        <td align="right" style="${CELL}">${L(r.grnQty, 0)}</td>
         <td align="right" style="${CELL}">${L2(r.poVal)}</td>
         <td align="right" style="${CELL}">${L2(r.grnVal)}</td>
         <td align="right" style="${CELL}color:#e11d48;font-weight:600;">${L2(r.gap)}</td>
@@ -53,10 +60,12 @@ function tableHtml(t: ReportTable): string {
 
   return `
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:12px;margin-bottom:28px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
-    <tr><td colspan="7" style="background:#f1f5f9;padding:10px 12px;font-weight:700;font-size:13px;line-height:16px;mso-line-height-rule:exactly;color:#0f172a;border-bottom:1px solid #e2e8f0;">${t.title}</td></tr>
+    <tr><td colspan="${colCount}" style="background:#f1f5f9;padding:10px 12px;font-weight:700;font-size:13px;line-height:16px;mso-line-height-rule:exactly;color:#0f172a;border-bottom:1px solid #e2e8f0;">${t.title}</td></tr>
     <tr style="background:#f8fafc;color:#475569;text-align:left;">
       ${head}
       <th align="right" style="${HEAD_CELL}">PO COUNT</th>
+      <th align="right" style="${HEAD_CELL}">PO QTY</th>
+      <th align="right" style="${HEAD_CELL}">GRN QTY</th>
       <th align="right" style="${HEAD_CELL}">PO ₹L</th>
       <th align="right" style="${HEAD_CELL}">GRN ₹L</th>
       <th align="right" style="${HEAD_CELL}">GAP ₹L</th>
@@ -66,6 +75,8 @@ function tableHtml(t: ReportTable): string {
       <td style="${CELL}">TOTAL</td>
       ${totalCells}
       <td align="right" style="${CELL}">${L(t.total.poCount, 0)}</td>
+      <td align="right" style="${CELL}">${L(t.total.poQty, 0)}</td>
+      <td align="right" style="${CELL}">${L(t.total.grnQty, 0)}</td>
       <td align="right" style="${CELL}">${L2(t.total.poVal)}</td>
       <td align="right" style="${CELL}">${L2(t.total.grnVal)}</td>
       <td align="right" style="${CELL}color:#e11d48;">${L2(t.total.gap)}</td>

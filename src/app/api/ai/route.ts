@@ -4,6 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { getDataset } from "@/lib/dataset";
 import { buildForecast } from "@/lib/forecast";
 import { mmdGroup } from "@/lib/mmd-mapping";
+import { fillRatePct } from "@/lib/fr-formula";
 import {
   askAI, availableProviders, defaultProvider, keyFor,
   PROVIDER_LABEL, type ProviderId, type ChatMsg, type AskResult,
@@ -60,7 +61,7 @@ function buildAggregates(d: any) {
   // City x SKU cross map
   const citySkuMap = new Map<string, { city: string; sku: string; poVal: number; grnVal: number; gapVal: number; poQty: number; grnQty: number }>();
   // Depot map
-  const depoMap = new Map<string, { depo: string; state: string; poVal: number; grnVal: number; gapVal: number; pos: Set<number> }>();
+  const depoMap = new Map<string, { depo: string; state: string; poQty: number; grnQty: number; poVal: number; grnVal: number; gapVal: number; pos: Set<number> }>();
 
   let poQty = 0, poVal = 0, grnQty = 0, grnVal = 0;
   let criticalExpiryPoCount = 0, criticalExpiryPoVal = 0;
@@ -102,9 +103,11 @@ function buildAggregates(d: any) {
     const depoName = dInfo?.depo || "Unassigned / Other";
     let dbk = depoMap.get(depoName);
     if (!dbk) {
-      dbk = { depo: depoName, state: dInfo?.state || "Various", poVal: 0, grnVal: 0, gapVal: 0, pos: new Set() };
+      dbk = { depo: depoName, state: dInfo?.state || "Various", poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gapVal: 0, pos: new Set() };
       depoMap.set(depoName, dbk);
     }
+    dbk.poQty += r[7];
+    dbk.grnQty += r[9];
     dbk.poVal += r[8];
     dbk.grnVal += r[10];
     dbk.gapVal = Math.max(0, dbk.poVal - dbk.grnVal);
@@ -132,8 +135,9 @@ function buildAggregates(d: any) {
       poVal: +b.poVal.toFixed(1),
       grnVal: +b.grnVal.toFixed(1),
       gapVal: +(b.poVal - b.grnVal).toFixed(1),
-      frValPct: b.poVal ? +((b.grnVal / b.poVal) * 100).toFixed(1) : 0,
-      frQtyPct: b.poQty ? +((b.grnQty / b.poQty) * 100).toFixed(1) : 0,
+      poQty: Math.round(b.poQty),
+      grnQty: Math.round(b.grnQty),
+      frPct: +fillRatePct(b.grnQty, b.poQty).toFixed(1), // Fill Rate % = GRN Qty / PO Qty
       poCount: b.pos.size,
     }));
     if (sortByGap) out = out.sort((a, b) => b.gapVal - a.gapVal);
@@ -151,7 +155,9 @@ function buildAggregates(d: any) {
       poVal: +x.poVal.toFixed(1),
       grnVal: +x.grnVal.toFixed(1),
       gapVal: +x.gapVal.toFixed(1),
-      frPct: x.poVal ? +((x.grnVal / x.poVal) * 100).toFixed(1) : 0,
+      poQty: Math.round(x.poQty),
+      grnQty: Math.round(x.grnQty),
+      frPct: +fillRatePct(x.grnQty, x.poQty).toFixed(1),
     }));
 
   const depotPerformance = Array.from(depoMap.values())
@@ -161,7 +167,9 @@ function buildAggregates(d: any) {
       poVal: +d.poVal.toFixed(1),
       grnVal: +d.grnVal.toFixed(1),
       gapVal: +d.gapVal.toFixed(1),
-      frPct: d.poVal ? +((d.grnVal / d.poVal) * 100).toFixed(1) : 0,
+      poQty: Math.round(d.poQty),
+      grnQty: Math.round(d.grnQty),
+      frPct: +fillRatePct(d.grnQty, d.poQty).toFixed(1),
       poCount: d.pos.size,
     }))
     .sort((a, b) => b.gapVal - a.gapVal);
@@ -177,8 +185,7 @@ function buildAggregates(d: any) {
       poVal: +poVal.toFixed(1),
       grnVal: +grnVal.toFixed(1),
       gapVal: +(poVal - grnVal).toFixed(1),
-      frValPct: +((grnVal / poVal) * 100).toFixed(1),
-      frQtyPct: +((grnQty / poQty) * 100).toFixed(1),
+      frPct: +fillRatePct(grnQty, poQty).toFixed(1),
       poQty: Math.round(poQty),
       grnQty: Math.round(grnQty),
     },
@@ -188,7 +195,7 @@ function buildAggregates(d: any) {
     byStatus: pack(by.status),
     byCategory: pack(by.category),
     topCitiesByGap: pack(by.city, 15, true),
-    allCities: pack(by.city).map(({ name, frValPct, poCount }) => ({ name, frValPct, poCount })),
+    allCities: pack(by.city).map(({ name, frPct, poCount }) => ({ name, frPct, poCount })),
     topSkusByGap: pack(by.sku, 15, true),
     topCitySkuCrossGaps: topCitySkuGaps,
     depotPerformance,
@@ -206,7 +213,7 @@ You deeply analyse purchase-order (PO) fulfilment data for quick-commerce trades
 and you produce accurate mathematical FORECASTS and WHAT-IF SCENARIO SIMULATIONS.
 
 Definitions:
-- Fill Rate (FR) = GRN / PO, by value or by quantity. Gap = PO value - GRN value.
+- Fill Rate (FR) % = GRN Qty / PO Qty x 100. It is ALWAYS by quantity (poQty, grnQty), never by value; the field frPct holds it. Gap = PO value - GRN value (₹ Lakh).
 - All money values are in ${agg.meta.valueUnit}.
 - "Fully Supplied / Partially Supplied / Zero Supply / Expired" are PO statuses.
 - Depots: HO Depo (Bangalore/Karnataka), Sunethra Depo (Chennai/TN), Hyderabad Depo (Telangana), Taloja Depo (Mumbai/MH), Pune Depo (MH), Gujarat Depo (Ahmedabad/Gujarat), Deneha Depo (Kochi/Kerala).
@@ -221,11 +228,12 @@ ${fc ? JSON.stringify(fc) : "Not available for this dataset."}
 1. DEEP ROOT-CAUSE ANALYSIS: Drill into city x SKU shortages, zero-supply surge, depot bottlenecks, and trade drop-offs.
 2. PREDICTIVE FORECASTING: Quote monthEndProjection, nextMonth forecast (with low/high bounds and confidence), and dailyMomentum.
 3. WHAT-IF SCENARIO SIMULATION:
-   When asked "What if Trade X / SKU Y / Depot Z achieves N% fill rate?", mathematically calculate:
-   - Current PO value and current GRN for that entity.
-   - New simulated GRN = PO * (N / 100).
-   - Recovered Gap = New GRN - Current GRN (in ₹ Lakhs).
-   - New Overall Company FR = ((Current Total GRN + Recovered Gap) / Current Total PO) * 100.
+   When asked "What if Trade X / SKU Y / Depot Z achieves N% fill rate?", mathematically calculate (fill rate is by quantity):
+   - Current PO Qty, current GRN Qty and current frPct for that entity.
+   - New simulated GRN Qty = PO Qty * (N / 100).
+   - Recovered Qty = New GRN Qty - Current GRN Qty.
+   - Recovered value (₹ Lakhs) = Recovered Qty * (entity poVal / entity poQty).
+   - New Overall Company FR = ((Current Total GRN Qty + Recovered Qty) / Current Total PO Qty) * 100.
    - Outline the required dispatch actions to achieve it.
 
 Rules for answering:

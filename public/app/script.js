@@ -89,14 +89,14 @@ function agg(rows){
     if(r[C.status]===fullyIdx) fully++;
   }
   return {poV:poV,grnV:grnV,poQ:poQ,grnQ:grnQ,gapV:poV-grnV,lines:lines,fully:fully,
-          frV:pct(grnV,poV),frQ:pct(grnQ,poQ)};
+          frQ:pct(grnQ,poQ)};   // Fill Rate % = GRN qty / PO qty (never GRN value / PO value)
 }
 function groupBy(rows,col){
   var m={};
   for(var i=0;i<rows.length;i++){
     var r=rows[i], k=r[col];
-    var g=m[k]||(m[k]={poV:0,grnV:0,lines:0});
-    g.poV+=r[C.poVal]; g.grnV+=r[C.grnVal]; g.lines++;
+    var g=m[k]||(m[k]={poV:0,grnV:0,poQ:0,grnQ:0,lines:0});
+    g.poV+=r[C.poVal]; g.grnV+=r[C.grnVal]; g.poQ+=r[C.poQty]; g.grnQ+=r[C.grnQty]; g.lines++;
   }
   return m;
 }
@@ -109,9 +109,8 @@ function render(){
   var a=agg(rows);
 
   // hero
-  document.getElementById('heroFR').innerHTML=a.frV+'<small>%</small>';
   document.getElementById('heroFRqty').innerHTML=a.frQ+'<small>%</small>';
-  document.getElementById('splitFill').style.width=Math.min(a.frV,100)+'%';
+  document.getElementById('splitFill').style.width=Math.min(a.frQ,100)+'%';
   document.getElementById('splitSupplied').textContent='₹'+fmt(a.grnV)+' L';
   document.getElementById('splitGap').textContent='₹'+fmt(a.gapV)+' L';
 
@@ -172,15 +171,14 @@ function renderActiveFilters(){
 
 /* ----- trend by month ----- */
 function drawTrend(){
-  var months=DATA.dims.month, frV=[], frQ=[];
+  var months=DATA.dims.month, frQ=[];
   for(var mi=0;mi<months.length;mi++){
     // respect all slicers except we still want the month axis, so filter by month value
     var rows=activeRows('month').filter(function(r){return r[C.month]===mi;});
-    var a=agg(rows); frV.push(a.frV); frQ.push(a.frQ);
+    var a=agg(rows); frQ.push(a.frQ);
   }
   upsertLine('chTrend',months,[
-    {label:'Value FR %',data:frV,color:'#14406E',fill:true},
-    {label:'Qty FR %',data:frQ,color:'#1FA97A',fill:false}
+    {label:'Fill Rate % (GRN qty ÷ PO qty)',data:frQ,color:'#1FA97A',fill:true}
   ]);
 }
 
@@ -215,7 +213,7 @@ function drawDimBar(canvasId,col,key){
   var rows=activeRows(key), g=groupBy(rows,col), names=DATA.dims[key];
   var sel=SEL[key];
   var arr=Object.keys(g).map(function(k){
-    return {di:parseInt(k,10),name:names[k],fr:pct(g[k].grnV,g[k].poV),
+    return {di:parseInt(k,10),name:names[k],fr:pct(g[k].grnQ,g[k].poQ),
             poV:g[k].poV,gap:g[k].poV-g[k].grnV};
   }).sort(function(x,y){return y.poV-x.poV;});
   var anySel=sel && sel.size>0;
@@ -332,7 +330,7 @@ function drawTable(){
   var rows=activeRows(null), g={};
   function bucket(k,nm,sub,mmdCode,mmdName){
     var o=g[k];
-    if(!o){ o={name:nm,sub:sub||'',mmdCode:mmdCode||'',mmdName:mmdName||'',poV:0,grnV:0,lines:0}; g[k]=o; }
+    if(!o){ o={name:nm,sub:sub||'',mmdCode:mmdCode||'',mmdName:mmdName||'',poV:0,grnV:0,poQ:0,grnQ:0,lines:0}; g[k]=o; }
     return o;
   }
   for(var i=0;i<rows.length;i++){
@@ -348,17 +346,17 @@ function drawTable(){
     } else {
       o=bucket(r[col],names[r[col]]);
     }
-    o.poV+=r[oCol];o.grnV+=r[gCol];o.lines++;
+    o.poV+=r[oCol];o.grnV+=r[gCol];o.poQ+=r[C.poQty];o.grnQ+=r[C.grnQty];o.lines++;
   }
   var arr=Object.keys(g).map(function(k){
     var o=g[k];
     return {name:o.name,sub:o.sub,mmdCode:o.mmdCode,mmdName:o.mmdName,
-            poV:o.poV,grnV:o.grnV,gap:o.poV-o.grnV,
-            fr:pct(o.grnV,o.poV),lines:o.lines};
+            poV:o.poV,grnV:o.grnV,poQ:o.poQ,grnQ:o.grnQ,gap:o.poV-o.grnV,
+            fr:pct(o.grnQ,o.poQ),lines:o.lines};   // FR % = GRN qty / PO qty
   });
-  var TOT={poV:0,grnV:0,gap:0,lines:0};
-  arr.forEach(function(d){TOT.poV+=d.poV;TOT.grnV+=d.grnV;TOT.gap+=d.gap;TOT.lines+=d.lines;});
-  TOT.fr=pct(TOT.grnV,TOT.poV);
+  var TOT={poV:0,grnV:0,poQ:0,grnQ:0,gap:0,lines:0};
+  arr.forEach(function(d){TOT.poV+=d.poV;TOT.grnV+=d.grnV;TOT.poQ+=d.poQ;TOT.grnQ+=d.grnQ;TOT.gap+=d.gap;TOT.lines+=d.lines;});
+  TOT.fr=pct(TOT.grnQ,TOT.poQ);
   var sc=sortState.col,dir=sortState.dir;
   arr.sort(function(x,y){return (x[sc]<y[sc]?-1:x[sc]>y[sc]?1:0)*dir;});
   arr=arr.slice(0,25);

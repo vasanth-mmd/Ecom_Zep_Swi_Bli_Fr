@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { fmtIN } from "@/lib/format";
 import { loadDataset } from "@/lib/use-dataset";
 import { facetOptions, skuOption, dateRangeFilter } from "@/lib/filter-cascade";
@@ -369,9 +370,9 @@ export default function ReportsPage() {
       grnQ = 0,
       grnV = 0;
     const poSet = new Set<number>();
-    const byStatus = new Map<string, { poVal: number; grnVal: number; gapVal: number; poCount: Set<number> }>();
-    const byTrade = new Map<string, { poVal: number; grnVal: number; gapVal: number }>();
-    const byCity = new Map<string, { poVal: number; grnVal: number; gapVal: number }>();
+    const byStatus = new Map<string, { poQty: number; grnQty: number; poVal: number; grnVal: number; gapVal: number; poCount: Set<number> }>();
+    const byTrade = new Map<string, { poQty: number; grnQty: number; poVal: number; grnVal: number; gapVal: number }>();
+    const byCity = new Map<string, { poQty: number; grnQty: number; poVal: number; grnVal: number; gapVal: number }>();
 
     for (const r of rows) {
       poQ += r[7];
@@ -384,20 +385,26 @@ export default function ReportsPage() {
       const tName = d.dims.trade[r[1]] || "Unknown";
       const cName = d.dims.city[r[3]] || "Unknown";
 
-      const sb = byStatus.get(sName) || { poVal: 0, grnVal: 0, gapVal: 0, poCount: new Set<number>() };
+      const sb = byStatus.get(sName) || { poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gapVal: 0, poCount: new Set<number>() };
+      sb.poQty += r[7];
+      sb.grnQty += r[9];
       sb.poVal += r[8];
       sb.grnVal += r[10];
       sb.gapVal += Math.max(0, r[8] - r[10]);
       sb.poCount.add(r[12]);
       byStatus.set(sName, sb);
 
-      const tb = byTrade.get(tName) || { poVal: 0, grnVal: 0, gapVal: 0 };
+      const tb = byTrade.get(tName) || { poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gapVal: 0 };
+      tb.poQty += r[7];
+      tb.grnQty += r[9];
       tb.poVal += r[8];
       tb.grnVal += r[10];
       tb.gapVal += Math.max(0, r[8] - r[10]);
       byTrade.set(tName, tb);
 
-      const cb = byCity.get(cName) || { poVal: 0, grnVal: 0, gapVal: 0 };
+      const cb = byCity.get(cName) || { poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gapVal: 0 };
+      cb.poQty += r[7];
+      cb.grnQty += r[9];
       cb.poVal += r[8];
       cb.grnVal += r[10];
       cb.gapVal += Math.max(0, r[8] - r[10]);
@@ -405,15 +412,16 @@ export default function ReportsPage() {
     }
 
     const gapVal = Math.max(0, poV - grnV);
-    const frVal = poV > 0 ? (grnV / poV) * 100 : 0;
-    const frQty = poQ > 0 ? (grnQ / poQ) * 100 : 0;
+    // Fill Rate % = GRN qty / PO qty (frVal is the old field name, kept for the places that read it)
+    const frQty = fillRatePct(grnQ, poQ);
+    const frVal = frQty;
 
     const statusBreakdown = Array.from(byStatus.entries()).map(([status, val]) => ({
       status,
       poVal: val.poVal,
       grnVal: val.grnVal,
       gapVal: val.gapVal,
-      frVal: val.poVal > 0 ? (val.grnVal / val.poVal) * 100 : 0,
+      frVal: fillRatePct(val.grnQty, val.poQty), // FR % = GRN qty / PO qty
       poCount: val.poCount.size,
     }));
 
@@ -424,7 +432,7 @@ export default function ReportsPage() {
         poVal: val.poVal,
         grnVal: val.grnVal,
         gapVal: val.gapVal,
-        frVal: val.poVal > 0 ? (val.grnVal / val.poVal) * 100 : 0,
+        frVal: fillRatePct(val.grnQty, val.poQty),
       }))
       .sort((a, b) => b.poVal - a.poVal);
 
@@ -435,7 +443,7 @@ export default function ReportsPage() {
         poVal: val.poVal,
         grnVal: val.grnVal,
         gapVal: val.gapVal,
-        frVal: val.poVal > 0 ? (val.grnVal / val.poVal) * 100 : 0,
+        frVal: fillRatePct(val.grnQty, val.poQty),
       }))
       .sort((a, b) => b.gapVal - a.gapVal);
 
@@ -515,7 +523,7 @@ export default function ReportsPage() {
       sub: a.sub,
       mmdCode: a.mmdCode,
       mmdName: a.mmdName,
-      fr: a.poVal ? (a.grnVal / a.poVal) * 100 : 0,
+      fr: fillRatePct(a.grnQty, a.poQty), // FR % = GRN qty / PO qty
       poVal: a.poVal,
       grnVal: a.grnVal,
       gap: a.poVal - a.grnVal,
@@ -552,14 +560,16 @@ export default function ReportsPage() {
     if (!gapTable) return null;
     const t = gapTable.reduce(
       (acc, r) => ({
+        poQty: acc.poQty + r.poQty,
+        grnQty: acc.grnQty + r.grnQty,
         poVal: acc.poVal + r.poVal,
         grnVal: acc.grnVal + r.grnVal,
         gap: acc.gap + r.gap,
         lines: acc.lines + r.lines,
       }),
-      { poVal: 0, grnVal: 0, gap: 0, lines: 0 }
+      { poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gap: 0, lines: 0 }
     );
-    return { ...t, fr: t.poVal ? (t.grnVal / t.poVal) * 100 : 0 };
+    return { ...t, fr: fillRatePct(t.grnQty, t.poQty) };
   }, [gapTable]);
 
   const cityPo = useMemo(() => {
@@ -650,7 +660,7 @@ export default function ReportsPage() {
         group.push({
           Report: label,
           [dimLabel]: "TOTAL",
-          "FR %": tot.po ? +((tot.grn / tot.po) * 100).toFixed(1) : 0,
+          "FR %": +fillRatePct(tot.grnQ, tot.poQ).toFixed(1), // FR % = GRN qty / PO qty
           "PO Value (₹L)": +tot.po.toFixed(2),
           "GRN Value (₹L)": +tot.grn.toFixed(2),
           "Gap (₹L)": +tot.gap.toFixed(2),
@@ -703,7 +713,7 @@ export default function ReportsPage() {
         );
         rowsOut.push({
           [label]: "TOTAL",
-          "FR %": tot.po ? +((tot.grn / tot.po) * 100).toFixed(1) : 0,
+          "FR %": +fillRatePct(tot.grnQ, tot.poQ).toFixed(1), // FR % = GRN qty / PO qty
           "PO Value (₹L)": +tot.po.toFixed(2),
           "GRN Value (₹L)": +tot.grn.toFixed(2),
           "Gap (₹L)": +tot.gap.toFixed(2),

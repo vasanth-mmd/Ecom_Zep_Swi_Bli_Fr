@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { fmtIN } from "@/lib/format";
 import { loadDataset } from "@/lib/use-dataset";
 import { facetOptions, skuOption, dateRangeFilter } from "@/lib/filter-cascade";
@@ -375,8 +376,9 @@ export default function FullDashboardPage() {
 
     const gapV = Math.max(0, poV - grnV);
     const gapQ = Math.max(0, poQ - grnQ);
-    const frVal = poV > 0 ? (grnV / poV) * 100 : 0;
-    const frQty = poQ > 0 ? (grnQ / poQ) * 100 : 0;
+    // Fill Rate % = GRN qty / PO qty (frVal is the old field name, kept for the places that read it)
+    const frQty = fillRatePct(grnQ, poQ);
+    const frVal = frQty;
 
     return {
       poQ,
@@ -395,29 +397,35 @@ export default function FullDashboardPage() {
   // Synchronize with live scrolling ticker
   useEffect(() => {
     if (!d || !kpis) return;
-    const byStatus = new Map<string, { poVal: number; grnVal: number; gapVal: number; poCount: Set<number> }>();
-    const byTrade = new Map<string, { poVal: number; grnVal: number; gapVal: number }>();
-    const byCity = new Map<string, { poVal: number; grnVal: number; gapVal: number }>();
+    const byStatus = new Map<string, { poQty: number; grnQty: number; poVal: number; grnVal: number; gapVal: number; poCount: Set<number> }>();
+    const byTrade = new Map<string, { poQty: number; grnQty: number; poVal: number; grnVal: number; gapVal: number }>();
+    const byCity = new Map<string, { poQty: number; grnQty: number; poVal: number; grnVal: number; gapVal: number }>();
 
     for (const r of filteredRows) {
       const sName = d.dims.status[r[5]] || "Unknown";
       const tName = d.dims.trade[r[1]] || "Unknown";
       const cName = d.dims.city[r[3]] || "Unknown";
 
-      const sb = byStatus.get(sName) || { poVal: 0, grnVal: 0, gapVal: 0, poCount: new Set<number>() };
+      const sb = byStatus.get(sName) || { poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gapVal: 0, poCount: new Set<number>() };
+      sb.poQty += r[7];
+      sb.grnQty += r[9];
       sb.poVal += r[8];
       sb.grnVal += r[10];
       sb.gapVal += Math.max(0, r[8] - r[10]);
       sb.poCount.add(r[12]);
       byStatus.set(sName, sb);
 
-      const tb = byTrade.get(tName) || { poVal: 0, grnVal: 0, gapVal: 0 };
+      const tb = byTrade.get(tName) || { poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gapVal: 0 };
+      tb.poQty += r[7];
+      tb.grnQty += r[9];
       tb.poVal += r[8];
       tb.grnVal += r[10];
       tb.gapVal += Math.max(0, r[8] - r[10]);
       byTrade.set(tName, tb);
 
-      const cb = byCity.get(cName) || { poVal: 0, grnVal: 0, gapVal: 0 };
+      const cb = byCity.get(cName) || { poQty: 0, grnQty: 0, poVal: 0, grnVal: 0, gapVal: 0 };
+      cb.poQty += r[7];
+      cb.grnQty += r[9];
       cb.poVal += r[8];
       cb.grnVal += r[10];
       cb.gapVal += Math.max(0, r[8] - r[10]);
@@ -429,7 +437,7 @@ export default function FullDashboardPage() {
       poVal: val.poVal,
       grnVal: val.grnVal,
       gapVal: val.gapVal,
-      frVal: val.poVal > 0 ? (val.grnVal / val.poVal) * 100 : 0,
+      frVal: fillRatePct(val.grnQty, val.poQty), // FR % = GRN qty / PO qty
       poCount: val.poCount.size,
     }));
 
@@ -440,7 +448,7 @@ export default function FullDashboardPage() {
         poVal: val.poVal,
         grnVal: val.grnVal,
         gapVal: val.gapVal,
-        frVal: val.poVal > 0 ? (val.grnVal / val.poVal) * 100 : 0,
+        frVal: fillRatePct(val.grnQty, val.poQty),
       }))
       .sort((a, b) => b.poVal - a.poVal);
 
@@ -451,7 +459,7 @@ export default function FullDashboardPage() {
         poVal: val.poVal,
         grnVal: val.grnVal,
         gapVal: val.gapVal,
-        frVal: val.poVal > 0 ? (val.grnVal / val.poVal) * 100 : 0,
+        frVal: fillRatePct(val.grnQty, val.poQty),
       }))
       .sort((a, b) => b.gapVal - a.gapVal);
 
@@ -579,8 +587,9 @@ export default function FullDashboardPage() {
     const res = Array.from(map.values()).map((row) => {
       const gapVal = Math.max(0, row.poVal - row.grnVal);
       const gapQty = Math.max(0, row.poQty - row.grnQty);
-      const frVal = row.poVal > 0 ? (row.grnVal / row.poVal) * 100 : 0;
-      const frQty = row.poQty > 0 ? (row.grnQty / row.poQty) * 100 : 0;
+      // Fill Rate % = GRN qty / PO qty (frVal is the old field name, kept for the places that read it)
+      const frQty = fillRatePct(row.grnQty, row.poQty);
+      const frVal = frQty;
 
       return {
         ...row,
@@ -631,8 +640,7 @@ export default function FullDashboardPage() {
       "PO Qty",
       "Filled Qty",
       "Gap Qty",
-      "Fill Rate % (Value)",
-      "Fill Rate % (Qty)",
+      "Fill Rate % (GRN Qty ÷ PO Qty)",
       "PO Orders Count",
       "PO Lines",
     ];
@@ -648,7 +656,6 @@ export default function FullDashboardPage() {
       r.poQty,
       r.grnQty,
       r.gapQty,
-      r.frVal.toFixed(1) + "%",
       r.frQty.toFixed(1) + "%",
       r.poIds.size,
       r.lineCount,
@@ -863,15 +870,9 @@ export default function FullDashboardPage() {
           <div className="my-2 flex items-baseline gap-6">
             <div>
               <div className="text-4xl sm:text-5xl font-black text-slate-900">
-                {kpis.frVal.toFixed(0)}%
-              </div>
-              <div className="text-xs font-bold text-slate-500 uppercase mt-0.5">By Value</div>
-            </div>
-            <div className="border-l border-slate-200 pl-6">
-              <div className="text-4xl sm:text-5xl font-black text-purple-900">
                 {kpis.frQty.toFixed(0)}%
               </div>
-              <div className="text-xs font-bold text-slate-500 uppercase mt-0.5">By Qty</div>
+              <div className="text-xs font-bold text-slate-500 uppercase mt-0.5">GRN Qty ÷ PO Qty</div>
             </div>
           </div>
 
@@ -880,11 +881,11 @@ export default function FullDashboardPage() {
             <div className="h-3 w-full bg-slate-100 rounded-full overflow-hidden flex">
               <div
                 className="bg-emerald-500 h-full rounded-l-full transition-all duration-500"
-                style={{ width: `${Math.min(100, kpis.frVal)}%` }}
+                style={{ width: `${Math.min(100, kpis.frQty)}%` }}
               />
               <div
                 className="bg-rose-500 h-full rounded-r-full transition-all duration-500"
-                style={{ width: `${Math.max(0, 100 - kpis.frVal)}%` }}
+                style={{ width: `${Math.max(0, 100 - kpis.frQty)}%` }}
               />
             </div>
             <div className="flex items-center justify-between text-xs font-bold mt-1.5">
@@ -1066,7 +1067,7 @@ export default function FullDashboardPage() {
               ) : (
                 paginatedTabRows.map((r, idx) => {
                   const globalIdx = (page - 1) * pageSize + idx + 1;
-                  const fr = metric === "val" ? r.frVal : r.frQty;
+                  const fr = r.frQty; // Fill Rate % is always by quantity, whichever unit the toggle shows
 
                   return (
                     <tr key={r.key} className="hover:bg-purple-50/40 transition-colors">

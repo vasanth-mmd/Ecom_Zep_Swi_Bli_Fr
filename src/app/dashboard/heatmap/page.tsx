@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { loadDataset } from "@/lib/use-dataset";
 import { facetOptions, onlyAvailable } from "@/lib/filter-cascade";
 
@@ -916,7 +917,7 @@ export default function HeatmapTrendsPage() {
     });
 
     const gapVal = Math.max(0, totalPoVal - totalGrnVal);
-    const fr = totalPoVal > 0 ? (totalGrnVal / totalPoVal) * 100 : 0;
+    const fr = fillRatePct(totalGrnQty, totalPoQty); // FR % = GRN qty / PO qty
 
     let peakDay = 0;
     let peakDayVal = 0;
@@ -1034,7 +1035,7 @@ export default function HeatmapTrendsPage() {
         poVal,
         grnVal,
         gapVal: Math.max(0, poVal - grnVal),
-        fr: poVal > 0 ? (grnVal / poVal) * 100 : 0,
+        fr: fillRatePct(grnQty, poQty),
         status,
         city,
         day,
@@ -1046,7 +1047,7 @@ export default function HeatmapTrendsPage() {
     const finalizeCell = (cell: CellData) => {
       cell.gapVal = Math.max(0, cell.poVal - cell.grnVal);
       cell.poCount = cell.poSet.size;
-      cell.fr = cell.poVal > 0 ? (cell.grnVal / cell.poVal) * 100 : 0;
+      cell.fr = fillRatePct(cell.grnQty, cell.poQty);
     };
 
     let rowKeys: string[] = [];
@@ -1274,7 +1275,7 @@ export default function HeatmapTrendsPage() {
     if (!cell) return 0;
     switch (metric) {
       case "fr":
-        return cell.poVal > 0 ? (cell.grnVal / cell.poVal) * 100 : 0;
+        return fillRatePct(cell.grnQty, cell.poQty);
       case "poVal":
         return cell.poVal;
       case "grnVal":

@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { fmtIN } from "@/lib/format";
 import { loadDataset } from "@/lib/use-dataset";
 
@@ -277,7 +278,7 @@ export default function PoExpiryAlertPage() {
       const depo = lookupDepoByCity(d.dims.city[p.city] || "");
       return {
         ...p, gapVal, gapQty: p.poQty - p.grnQty,
-        fr: p.poVal ? (p.grnVal / p.poVal) * 100 : 0,
+        fr: fillRatePct(p.grnQty, p.poQty), // FR % = GRN qty / PO qty
         daysLeft, skuNames, skuDetails, depo: depo?.depo || null,
         statusLabel: d.dims.status[p.status] || "—",
       };

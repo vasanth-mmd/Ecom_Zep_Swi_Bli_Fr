@@ -1,4 +1,5 @@
 "use client";
+import { fillRatePct } from "@/lib/fr-formula";
 import { loadDataset } from "@/lib/use-dataset";
 import { facetOptions, onlyAvailable, dateRangeFilter } from "@/lib/filter-cascade";
 
@@ -330,6 +331,7 @@ export default function CategoryPoDetailsPage() {
     let grandVal = 0;
     let grandGrn = 0;
     let grandQty = 0;
+    let grandGrnQty = 0;
     let grandBoxes = 0;
     const grandPoSet = new Set<number>();
 
@@ -352,6 +354,7 @@ export default function CategoryPoDetailsPage() {
       grandVal += poVal;
       grandGrn += grnVal;
       grandQty += poQty;
+      grandGrnQty += grnQty;
       grandBoxes += skuBoxes;
       grandPoSet.add(poId);
 
@@ -402,7 +405,7 @@ export default function CategoryPoDetailsPage() {
       poItem.grnQty += grnQty;
       poItem.grnVal += grnVal;
       poItem.boxes += skuBoxes;
-      poItem.fr = poItem.poVal > 0 ? (poItem.grnVal / poItem.poVal) * 100 : 0;
+      poItem.fr = fillRatePct(poItem.grnQty, poItem.poQty); // FR % = GRN qty / PO qty
       poItem.skus.push({
         sku: g.name,
         code: g.code,
@@ -445,7 +448,7 @@ export default function CategoryPoDetailsPage() {
       pos.sort((a, b) => b.poVal - a.poVal);
 
       if (pos.length > 0 || (selectedCategory === catName && !deferredSearchPoQuery)) {
-        const catFr = val.poVal > 0 ? (val.grnVal / val.poVal) * 100 : 0;
+        const catFr = fillRatePct(val.grnQty, val.poQty);
         categories.push({
           category: catName,
           poCount: pos.length,
@@ -464,7 +467,7 @@ export default function CategoryPoDetailsPage() {
 
     categories.sort((a, b) => b.poVal - a.poVal);
 
-    const overallFr = grandVal > 0 ? (grandGrn / grandVal) * 100 : 0;
+    const overallFr = fillRatePct(grandGrnQty, grandQty); // FR % = GRN qty / PO qty
 
     return {
       categories,
@@ -651,7 +654,7 @@ export default function CategoryPoDetailsPage() {
               "PO Value (₹ Lakhs)": s.poVal.toFixed(2),
               "Supplied Units (GRN)": s.grnQty,
               "GRN Value (₹ Lakhs)": s.grnVal.toFixed(2),
-              "Fill Rate %": s.poVal > 0 ? ((s.grnVal / s.poVal) * 100).toFixed(1) + "%" : "0.0%",
+              "Fill Rate %": fillRatePct(s.grnQty, s.poQty).toFixed(1) + "%",
             });
           });
         } else {
@@ -1309,7 +1312,7 @@ export default function CategoryPoDetailsPage() {
                                           </thead>
                                           <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-sans">
                                             {po.skus.map((s, sIdx) => {
-                                              const sFr = s.poVal > 0 ? (s.grnVal / s.poVal) * 100 : 0;
+                                              const sFr = fillRatePct(s.grnQty, s.poQty);
                                               return (
                                                 <tr key={sIdx} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/40">
                                                   <td className="p-2 pl-3 font-mono font-bold text-slate-600 dark:text-slate-400">
